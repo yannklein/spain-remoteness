@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { DEFAULTS, decodeGems, decodeView, encodeGems, formatHash, judge, parseHash, type GemFilters } from './gems'
+import { DEFAULTS, decodeGems, decodeView, decodeViewCode, encodeGems, encodeViewCode, formatHash, judge, parseHash, type GemFilters } from './gems'
 
 const PINNED_DEFAULTS_CODE = '1IfMQ' // never update this: links already shared use it
 
@@ -291,5 +291,19 @@ describe('short code with the map view', () => {
     for (const v of [{ lng: 25.479, lat: 36.399, zoom: 10 }, { lng: -17.9, lat: 28.1, zoom: 5.5 }]) {
       expect(decodeView(encodeGems(DEFAULTS, v))).toEqual(v)
     }
+  })
+})
+
+describe('view code (the other maps)', () => {
+  it('round-trips a view in about 6 characters', () => {
+    const v = { lng: -3.703, lat: 40.417, zoom: 8.5 }
+    expect(encodeViewCode(v).length).toBeLessThanOrEqual(7)
+    expect(encodeViewCode(v)).toMatch(/^[A-Za-z0-9_-]+$/)
+    expect(decodeViewCode(encodeViewCode(v))).toEqual(v)
+  })
+  it('rejects garbage and codes out of range', () => {
+    expect(decodeViewCode('')).toBeNull()
+    expect(decodeViewCode('a b')).toBeNull()
+    expect(decodeViewCode('_'.repeat(8))).toBeNull()
   })
 })

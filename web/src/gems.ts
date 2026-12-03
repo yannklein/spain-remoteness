@@ -360,36 +360,60 @@ function viewIndex(v: View): bigint {
   return (BigInt(z) * BigInt(NLAT) + BigInt(y)) * BigInt(NLNG) + BigInt(x)
 }
 
+function toB64(n: bigint): string {
+  let out = ''
+  do {
+    out = B64[Number(n % 64n)] + out
+    n /= 64n
+  } while (n > 0n)
+  return out
+}
+
+function fromB64(s: string): bigint | null {
+  let n = 0n
+  for (const ch of s) {
+    const d = B64.indexOf(ch)
+    if (d < 0) return null
+    n = n * 64n + BigInt(d)
+  }
+  return n
+}
+
+function viewOf(index: bigint): View {
+  const i = Number(index)
+  const x = i % NLNG
+  const y = Math.floor(i / NLNG) % NLAT
+  const z = Math.floor(i / NLNG / NLAT)
+  return { lng: (GRID.lng[0] * 1000 + x) / 1000, lat: (GRID.lat[0] * 1000 + y) / 1000, zoom: GRID.zoom[0] + z / 2 }
+}
+
+/** The map view alone (links to the other maps): about 6 characters. */
+export function encodeViewCode(v: View): string {
+  return toB64(viewIndex(v))
+}
+
+export function decodeViewCode(code: string): View | null {
+  const n = code.length > 0 && code.length <= 8 ? fromB64(code) : null
+  return n !== null && n < VIEWS ? viewOf(n) : null
+}
+
 /** The filter (and the map view, if given) as a short URL-safe code; values off the choice lists snap
  * to the nearest choice. */
 export function encodeGems(f: GemFilters, view?: View | null): string {
   let n = 0n
   for (const field of [...FIELDS].reverse()) n = n * BigInt(field.radix) + BigInt(field.put(f as unknown as F))
   if (view) n = n * VIEWS + viewIndex(view)
-  let out = ''
-  do {
-    out = B64[Number(n % 64n)] + out
-    n /= 64n
-  } while (n > 0n)
-  return (view ? WITH_VIEW : VERSION) + out
+  return (view ? WITH_VIEW : VERSION) + toB64(n)
 }
 
 function unpack(code: string): { f: GemFilters; view: View | null } | null {
   if ((code[0] !== VERSION && code[0] !== WITH_VIEW) || code.length < 2 || code.length > 20) return null
-  let n = 0n
-  for (const ch of code.slice(1)) {
-    const d = B64.indexOf(ch)
-    if (d < 0) return null
-    n = n * 64n + BigInt(d)
-  }
+  let n = fromB64(code.slice(1))
+  if (n === null) return null
   let view: View | null = null
   if (code[0] === WITH_VIEW) {
-    const i = Number(n % VIEWS)
+    view = viewOf(n % VIEWS)
     n /= VIEWS
-    const x = i % NLNG
-    const y = Math.floor(i / NLNG) % NLAT
-    const z = Math.floor(i / NLNG / NLAT)
-    view = { lng: (GRID.lng[0] * 1000 + x) / 1000, lat: (GRID.lat[0] * 1000 + y) / 1000, zoom: GRID.zoom[0] + z / 2 }
   }
   const f = { ...DEFAULTS } as unknown as F
   for (const field of FIELDS) {

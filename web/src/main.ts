@@ -101,7 +101,9 @@ import {
   TIME_CHOICES,
   decodeGems,
   decodeView,
+  decodeViewCode,
   encodeGems,
+  encodeViewCode,
   formatHash,
   judge,
   neededData,
@@ -222,15 +224,15 @@ const FALLBACK_STYLE: StyleSpecification = {
 const $ = <T extends HTMLElement>(sel: string) => document.querySelector(sel) as T
 
 const MODES: Mode[] = ['cities', 'airports', 'internet', 'hospitals', 'housing', 'climate', 'incentives', 'setting', 'gems']
-// hash: "#fr/hospitals", "#es/airports", "#fr/gems?pop=20000&…", short gem links "#fr/g/1IfMQ";
-// old links ("#airports") mean Spain
+// hash: "#fr/hospitals", "#es/airports", "#fr/gems?pop=20000&…"; short links (the Copy link button):
+// gems "#fr/g/<filter and view>", other maps "#fr/airports/@<view>"; old links ("#airports") mean Spain
 const [hashPath, hashQuery = ''] = location.hash.slice(1).split('?')
 const [hashCountry, hashMode, hashCode = ''] = hashPath.includes('/') ? hashPath.split('/') : ['es', hashPath]
 let country: Country = hashCountry === 'fr' || hashCountry === 'gr' ? hashCountry : 'es'
 setDataCountry(country)
 let mode: Mode = hashMode === 'g' ? 'gems' : MODES.find((m) => m === hashMode) ?? 'cities'
 const tiers: Record<Mode, Tier> = { cities: 2, airports: 2, internet: 1, hospitals: 2, housing: 1, climate: 1, incentives: 1, setting: 1, gems: 2 }
-const sharedView = hashMode === 'g' ? decodeView(hashCode) : null
+const sharedView = hashMode === 'g' ? decodeView(hashCode) : hashCode.startsWith('@') ? decodeViewCode(hashCode.slice(1)) : null
 let gemFilters: GemFilters =
   hashMode === 'g' ? decodeGems(hashCode) ?? { ...GEM_DEFAULTS } : mode === 'gems' ? parseHash(hashQuery) : { ...GEM_DEFAULTS }
 let tier: Tier = tiers[mode]
@@ -1036,6 +1038,38 @@ function gemTooltip(p: Record<string, unknown>): string {
 
 let panelPadding: () => maplibregl.PaddingOptions = () => ({ top: 0, bottom: 0, left: 0, right: 0 })
 
+/** Short link to what is on screen: the map, the gem filter and the view. */
+function shortLink(map: maplibregl.Map): string {
+  const c = map.getCenter()
+  const view = { lng: c.lng, lat: c.lat, zoom: map.getZoom() }
+  const path = mode === 'gems' ? `g/${encodeGems(readGemControls(), view)}` : `${mode}/@${encodeViewCode(view)}`
+  return `${location.origin}${location.pathname}#${country}/${path}`
+}
+
+const LINK_ICON = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">' +
+  '<path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg>'
+
+function shareControl(map: maplibregl.Map): HTMLElement {
+  const box = document.createElement('div')
+  box.className = 'maplibregl-ctrl maplibregl-ctrl-group share-ctrl'
+  box.innerHTML = `<button type="button" id="share" title="Copy a short link to this map, its settings and this view">${LINK_ICON}<span>Copy link</span></button>`
+  const button = box.querySelector('button')!
+  const label = button.querySelector('span')!
+  let timer = 0
+  button.addEventListener('click', async () => {
+    const url = shortLink(map)
+    try {
+      await navigator.clipboard.writeText(url)
+      label.textContent = 'Link copied'
+      clearTimeout(timer)
+      timer = window.setTimeout(() => { label.textContent = 'Copy link' }, 2000)
+    } catch {
+      window.prompt('Copy this link:', url)
+    }
+  })
+  return box
+}
+
 function writeHash() {
   const plain = location.pathname + location.search
   const hash = mode === 'gems' ? `#${country}/gems?${formatHash(gemFilters)}` : `#${country}/${mode}`
@@ -1191,6 +1225,7 @@ async function main() {
   })
   if (sharedView) map.jumpTo({ center: [sharedView.lng, sharedView.lat], zoom: sharedView.zoom })
   else map.fitBounds(VIEWS[country][0].bounds, { padding: padding(), animate: false })
+  map.addControl({ onAdd: () => shareControl(map), onRemove: () => $('#share')?.parentElement?.remove() }, 'top-right')
   map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right')
 
   map.on('load', () => {
@@ -1347,18 +1382,6 @@ async function main() {
     gemFilters = { ...GEM_DEFAULTS }
     writeHash()
     refresh(map)
-  })
-  $('#g-share').addEventListener('click', async () => {
-    const button = $('#g-share')
-    const c = map.getCenter()
-    const url = `${location.origin}${location.pathname}#${country}/g/${encodeGems(readGemControls(), { lng: c.lng, lat: c.lat, zoom: map.getZoom() })}`
-    try {
-      await navigator.clipboard.writeText(url)
-      button.textContent = 'Link copied'
-      setTimeout(() => { button.textContent = 'Copy short link' }, 2000)
-    } catch {
-      window.prompt('Copy this link:', url)
-    }
   })
   $('#collapse').addEventListener('click', () => {
     $('#panel').classList.toggle('collapsed')
