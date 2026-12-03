@@ -23,6 +23,7 @@ import json
 import math
 import re
 import sys
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -317,7 +318,6 @@ def count_merimee(rows, codes, locate):
 
 def sparql(query, tries=6):
     """Wikidata query; waits and retries when rate-limited (HTTP 429)."""
-    import time
     url = "https://query.wikidata.org/sparql?" + urllib.parse.urlencode({"query": query, "format": "json"})
     req = urllib.request.Request(url, headers=dict(UA, Accept="application/sparql-results+json"))
     for attempt in range(tries):
@@ -411,13 +411,26 @@ def parse_traditional(wikitext):
     out, inside = [], False
     for line in wikitext.split("\n"):
         if line.startswith("=="):
-            inside = line.strip("= ").startswith("Νομός")
+            if not line.startswith("==="):   # sub-headings (islands, districts) stay inside their prefecture
+                inside = line.strip("= \t").startswith("Νομός")
             continue
         if inside and line.lstrip().startswith("*"):
             for title in re.findall(r"\[\[([^\]|#]+)(?:\|[^\]]*)?\]\]", line):
                 if ":" not in title:
                     out.append(title.strip())
     return out
+
+
+def wiki_get(url, tries=6):
+    """Wikipedia API call; waits and retries when rate-limited (HTTP 429)."""
+    for attempt in range(tries):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=120) as r:
+                return json.load(r)
+        except urllib.error.HTTPError as e:
+            if e.code != 429 or attempt == tries - 1:
+                raise
+            time.sleep(int(e.headers.get("Retry-After") or 0) or 10 * (attempt + 1))
 
 
 def wiki_coordinates(titles):
@@ -428,8 +441,8 @@ def wiki_coordinates(titles):
         url = "https://el.wikipedia.org/w/api.php?" + urllib.parse.urlencode(
             {"action": "query", "prop": "coordinates", "titles": "|".join(batch), "redirects": 1, "format": "json",
              "colimit": "max"})
-        with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=120) as r:
-            q = json.load(r)["query"]
+        q = wiki_get(url)["query"]
+        time.sleep(1)
         back = {x["to"]: x["from"] for x in q.get("redirects", []) + q.get("normalized", [])}
         for page in q.get("pages", {}).values():
             if page.get("coordinates"):
@@ -446,8 +459,7 @@ def character_gr(p, munis, locate):
     if not wiki_f.exists():
         url = "https://el.wikipedia.org/w/api.php?" + urllib.parse.urlencode(
             {"action": "parse", "page": "Κατάλογος παραδοσιακών οικισμών της Ελλάδας", "prop": "wikitext", "format": "json"})
-        with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=120) as r:
-            titles = parse_traditional(json.load(r)["parse"]["wikitext"]["*"])
+        titles = parse_traditional(wiki_get(url)["parse"]["wikitext"]["*"])
         dump_json({t: list(c) for t, c in wiki_coordinates(titles).items()} | {"_titles": titles}, wiki_f)
     got = load_json(wiki_f)
     titles = got.pop("_titles")
