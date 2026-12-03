@@ -263,3 +263,109 @@ export function neededData(f: GemFilters): Dataset[] {
   if (f.nature !== null || f.rural !== null || f.green !== null || f.char || f.relief !== null || f.water) out.push('setting')
   return out
 }
+
+// ---- short code -------------------------------------------------------------------------------
+// The whole filter as one number: each setting is a digit whose base is its number of choices
+// (mixed radix), written in URL-safe base64 after a version character. About 66 bits: 12 characters
+// at most; settings that are off are 0 digits, so most codes are shorter.
+// Shared links depend on version 1: never reorder FIELDS or change a choice list without a version 2.
+// A new setting can go at the end of FIELDS when its digit 0 means "off" (old codes have a 0 there).
+
+const VERSION = '1'
+const B64 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_'
+const NET_KINDS: NetKind[] = ['fixed', 'mobile', 'either']
+const HOME_KINDS: HomeKind[] = ['house', 'flat']
+const INCENT_KINDS: IncentiveKind[] = ['tax', 'grant', 'business', 'any']
+
+type F = Record<string, unknown>
+interface Field { radix: number; put: (f: F) => number; take: (d: number, f: F) => void }
+
+const nearest = (choices: number[], v: number) =>
+  choices.reduce((best, c, i) => (Math.abs(c - v) < Math.abs(choices[best] - v) ? i : best), 0)
+
+/** off, or one of the choices */
+const optional = (key: string, choices: number[]): Field => ({
+  radix: choices.length + 1,
+  put: (f) => (f[key] === null ? 0 : 1 + nearest(choices, f[key] as number)),
+  take: (d, f) => { f[key] = d === 0 ? null : choices[d - 1] },
+})
+
+const flag = (key: string): Field => ({ radix: 2, put: (f) => (f[key] ? 1 : 0), take: (d, f) => { f[key] = d === 1 } })
+
+/** off, or a kind (tier, home or connection type) with one of the choices */
+function pair<K>(key: string, kinds: K[], choices: number[], k: string, n: string): Field {
+  return {
+    radix: 1 + kinds.length * choices.length,
+    put: (f) => {
+      const v = f[key] as F | null
+      return v ? 1 + kinds.indexOf(v[k] as K) * choices.length + nearest(choices, v[n] as number) : 0
+    },
+    take: (d, f) => {
+      f[key] = d === 0 ? null : { [k]: kinds[Math.floor((d - 1) / choices.length)], [n]: choices[(d - 1) % choices.length] }
+    },
+  }
+}
+
+const TIERS: Tier[] = [1, 2, 3]
+const FIELDS: Field[] = [
+  {
+    radix: POP_CHOICES.length + 1,
+    put: (f) => (f.pop === null ? POP_CHOICES.length : nearest(POP_CHOICES, f.pop as number)),
+    take: (d, f) => { f.pop = d === POP_CHOICES.length ? null : POP_CHOICES[d] },
+  },
+  pair('net', NET_KINDS, NET_CHOICES, 'kind', 'min'),
+  flag('est'),
+  pair('city', TIERS, TIME_CHOICES, 'tier', 'max'),
+  pair('air', TIERS, TIME_CHOICES, 'tier', 'max'),
+  flag('summer'),
+  pair('hosp', TIERS, HOSP_TIME_CHOICES, 'tier', 'max'),
+  pair('rent', HOME_KINDS, RENT_CHOICES, 'kind', 'max'),
+  pair('buy', HOME_KINDS, BUY_CHOICES, 'kind', 'max'),
+  optional('heat', HEAT_CHOICES),
+  optional('frost', FROST_CHOICES),
+  {
+    radix: INCENT_KINDS.length + 1,
+    put: (f) => (f.incent === null ? 0 : 1 + INCENT_KINDS.indexOf(f.incent as IncentiveKind)),
+    take: (d, f) => { f.incent = d === 0 ? null : INCENT_KINDS[d - 1] },
+  },
+  optional('nature', NATURE_CHOICES),
+  optional('rural', RURAL_CHOICES),
+  optional('green', GREEN_CHOICES),
+  flag('char'),
+  optional('relief', RELIEF_CHOICES),
+  flag('water'),
+  {
+    radix: 2 ** CRITS.length,
+    put: (f) => CRITS.reduce((bits, c, i) => bits + ((f.must as Crit[]).includes(c) ? 2 ** i : 0), 0),
+    take: (d, f) => { f.must = CRITS.filter((_, i) => Math.floor(d / 2 ** i) % 2 === 1) },
+  },
+]
+
+/** The filter as a short URL-safe code (values off the choice lists snap to the nearest choice). */
+export function encodeGems(f: GemFilters): string {
+  let n = 0n
+  for (const field of [...FIELDS].reverse()) n = n * BigInt(field.radix) + BigInt(field.put(f as unknown as F))
+  let out = ''
+  do {
+    out = B64[Number(n % 64n)] + out
+    n /= 64n
+  } while (n > 0n)
+  return VERSION + out
+}
+
+/** The filter of a short code, or null when the code is not one. */
+export function decodeGems(code: string): GemFilters | null {
+  if (code[0] !== VERSION || code.length < 2 || code.length > 16) return null
+  let n = 0n
+  for (const ch of code.slice(1)) {
+    const d = B64.indexOf(ch)
+    if (d < 0) return null
+    n = n * 64n + BigInt(d)
+  }
+  const f = { ...DEFAULTS } as unknown as F
+  for (const field of FIELDS) {
+    field.take(Number(n % BigInt(field.radix)), f)
+    n /= BigInt(field.radix)
+  }
+  return n === 0n ? (f as unknown as GemFilters) : null
+}

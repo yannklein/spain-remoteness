@@ -99,6 +99,8 @@ import {
   NET_CHOICES,
   POP_CHOICES,
   TIME_CHOICES,
+  decodeGems,
+  encodeGems,
   formatHash,
   judge,
   neededData,
@@ -219,14 +221,16 @@ const FALLBACK_STYLE: StyleSpecification = {
 const $ = <T extends HTMLElement>(sel: string) => document.querySelector(sel) as T
 
 const MODES: Mode[] = ['cities', 'airports', 'internet', 'hospitals', 'housing', 'climate', 'incentives', 'setting', 'gems']
-// hash: "#fr/hospitals", "#es/airports", "#fr/gems?pop=20000&…"; old links ("#airports") mean Spain
+// hash: "#fr/hospitals", "#es/airports", "#fr/gems?pop=20000&…", short gem links "#fr/g/1IfMQ";
+// old links ("#airports") mean Spain
 const [hashPath, hashQuery = ''] = location.hash.slice(1).split('?')
-const [hashCountry, hashMode] = hashPath.includes('/') ? hashPath.split('/') : ['es', hashPath]
+const [hashCountry, hashMode, hashCode = ''] = hashPath.includes('/') ? hashPath.split('/') : ['es', hashPath]
 let country: Country = hashCountry === 'fr' || hashCountry === 'gr' ? hashCountry : 'es'
 setDataCountry(country)
-let mode: Mode = MODES.find((m) => m === hashMode) ?? 'cities'
+let mode: Mode = hashMode === 'g' ? 'gems' : MODES.find((m) => m === hashMode) ?? 'cities'
 const tiers: Record<Mode, Tier> = { cities: 2, airports: 2, internet: 1, hospitals: 2, housing: 1, climate: 1, incentives: 1, setting: 1, gems: 2 }
-let gemFilters: GemFilters = mode === 'gems' ? parseHash(hashQuery) : { ...GEM_DEFAULTS }
+let gemFilters: GemFilters =
+  hashMode === 'g' ? decodeGems(hashCode) ?? { ...GEM_DEFAULTS } : mode === 'gems' ? parseHash(hashQuery) : { ...GEM_DEFAULTS }
 let tier: Tier = tiers[mode]
 let summer = false
 let data: Remoteness | null = null
@@ -1340,6 +1344,17 @@ async function main() {
     gemFilters = { ...GEM_DEFAULTS }
     writeHash()
     refresh(map)
+  })
+  $('#g-share').addEventListener('click', async () => {
+    const button = $('#g-share')
+    const url = `${location.origin}${location.pathname}#${country}/g/${encodeGems(readGemControls())}`
+    try {
+      await navigator.clipboard.writeText(url)
+      button.textContent = 'Link copied'
+      setTimeout(() => { button.textContent = 'Copy short link' }, 2000)
+    } catch {
+      window.prompt('Copy this link:', url)
+    }
   })
   $('#collapse').addEventListener('click', () => {
     $('#panel').classList.toggle('collapsed')

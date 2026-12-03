@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import { DEFAULTS, formatHash, judge, parseHash, type GemFilters } from './gems'
+import { DEFAULTS, decodeGems, encodeGems, formatHash, judge, parseHash, type GemFilters } from './gems'
+
+const PINNED_DEFAULTS_CODE = '1IfMQ' // never update this: links already shared use it
 
 // a small village that meets every default threshold
 const good = (): Record<string, unknown> => ({
@@ -229,5 +231,38 @@ describe('datasets a filter needs', () => {
     expect(neededData({ ...DEFAULTS, net: null, heat: 5, incent: 'any' }).sort()).toEqual(['airports', 'cities', 'climate', 'hospitals', 'incentives'])
     expect(neededData({ ...DEFAULTS, rent: { kind: 'house', max: 8 } })).toContain('housing')
     expect(neededData({ ...DEFAULTS, water: true })).toContain('setting')
+  })
+})
+
+describe('short code', () => {
+  it('round-trips the defaults, under 12 characters', () => {
+    const code = encodeGems(DEFAULTS)
+    expect(code.length).toBeLessThanOrEqual(12)
+    expect(code).toMatch(/^[A-Za-z0-9_-]+$/)
+    expect(decodeGems(code)).toEqual(DEFAULTS)
+  })
+  it('round-trips every criterion set to choice values', () => {
+    const x: GemFilters = {
+      pop: null, net: { kind: 'either', min: 300 }, est: false, city: { tier: 3, max: 180 }, air: null, summer: true,
+      hosp: { tier: 1, max: 15 }, rent: { kind: 'flat', max: 15 }, buy: { kind: 'house', max: 500 }, heat: 50, frost: 1,
+      incent: 'any', nature: 90, rural: 70, green: 0.7, char: true, relief: 800, water: true,
+      must: ['net', 'city', 'air', 'hosp', 'rent', 'buy', 'heat', 'frost', 'incent', 'nature', 'rural', 'green', 'char', 'relief', 'water'],
+    }
+    expect(decodeGems(encodeGems(x))).toEqual(x)
+    const off: GemFilters = { ...x, net: null, city: null, hosp: null, rent: null, buy: null, heat: null, frost: null,
+      incent: null, nature: null, rural: null, green: null, relief: null, pop: 1000, must: [] }
+    expect(decodeGems(encodeGems(off))).toEqual(off)
+  })
+  it('never changes for a given filter: shared links must keep working', () => {
+    expect(encodeGems(DEFAULTS)).toBe(PINNED_DEFAULTS_CODE)
+  })
+  it('snaps a value that is not a choice to the nearest one', () => {
+    expect(decodeGems(encodeGems({ ...DEFAULTS, pop: 18000, heat: 6 }))).toEqual({ ...DEFAULTS, pop: 20000, heat: 5 })
+  })
+  it('rejects garbage, an unknown version and codes too long', () => {
+    expect(decodeGems('')).toBeNull()
+    expect(decodeGems('1a b')).toBeNull()
+    expect(decodeGems('9' + encodeGems(DEFAULTS).slice(1))).toBeNull()
+    expect(decodeGems(encodeGems(DEFAULTS) + 'AAAAAAAA')).toBeNull()
   })
 })
