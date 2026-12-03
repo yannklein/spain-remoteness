@@ -421,11 +421,11 @@ def parse_traditional(wikitext):
     return out
 
 
-def wiki_get(url, tries=6):
-    """Wikipedia API call; waits and retries when rate-limited (HTTP 429)."""
+def wiki_get(url, tries=6, data=None):
+    """Wikipedia API call (POST when data is given); waits and retries when rate-limited (HTTP 429)."""
     for attempt in range(tries):
         try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=120) as r:
+            with urllib.request.urlopen(urllib.request.Request(url, data=data, headers=UA), timeout=120) as r:
                 return json.load(r)
         except urllib.error.HTTPError as e:
             if e.code != 429 or attempt == tries - 1:
@@ -438,10 +438,9 @@ def wiki_coordinates(titles):
     out = {}
     for i in range(0, len(titles), 50):
         batch = titles[i:i + 50]
-        url = "https://el.wikipedia.org/w/api.php?" + urllib.parse.urlencode(
-            {"action": "query", "prop": "coordinates", "titles": "|".join(batch), "redirects": 1, "format": "json",
-             "colimit": "max"})
-        q = wiki_get(url)["query"]
+        body = urllib.parse.urlencode({"action": "query", "prop": "coordinates", "titles": "|".join(batch),
+                                       "redirects": 1, "format": "json", "colimit": "max"}).encode()
+        q = wiki_get("https://el.wikipedia.org/w/api.php", data=body)["query"]   # POST: long Greek titles
         time.sleep(1)
         back = {x["to"]: x["from"] for x in q.get("redirects", []) + q.get("normalized", [])}
         for page in q.get("pages", {}).values():

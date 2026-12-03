@@ -543,7 +543,7 @@ function renderLegend() {
     COLORS.map((c, i) => item(c, labels[i])).join('') +
     (mode === 'cities' ? item(URBAN, 'City of the selected tier') : '') +
     (gateways?.length
-      ? `<div class="wide"><i class="hatched" style="background-color:${COLORS[3]}"></i>Hatched: across the border, estimated through a border station</div>`
+      ? `<div class="wide"><i class="hatched" style="background-color:${COLORS[3]}"></i>Hatched: ${country === 'gr' ? 'estimated through a rail or bus station (line missing from the data)' : 'across the border, estimated through a border station'}</div>`
       : '')
 }
 

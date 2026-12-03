@@ -1,0 +1,173 @@
+{
+ "PVK": {
+  "unattachable_at": [
+   38.9255,
+   20.7653
+  ]
+ },
+ "CHQ": {
+  "lat": 35.533497,
+  "lng": 24.1497,
+  "exact": true,
+  "source": "nudged200",
+  "note": "moved 200 m so TravelTime attaches; 15 min from Mouzourás"
+ },
+ "KLX": {
+  "lat": 37.071893,
+  "lng": 22.0255,
+  "exact": true,
+  "source": "nudged400",
+  "note": "moved 400 m so TravelTime attaches; 14 min from Mikrománi"
+ },
+ "AOK": {
+  "unattachable_at": [
+   35.4214,
+   27.146
+  ]
+ },
+ "KVA": {
+  "unattachable_at": [
+   40.9133,
+   24.6192
+  ]
+ },
+ "EFL": {
+  "unattachable_at": [
+   38.1201,
+   20.5005
+  ]
+ },
+ "KGS": {
+  "lat": 36.795097,
+  "lng": 27.0917,
+  "exact": true,
+  "source": "nudged200",
+  "note": "moved 200 m so TravelTime attaches; 65 min from Antimácheia"
+ },
+ "RHO": {
+  "lat": 36.4054,
+  "lng": 28.088432,
+  "exact": true,
+  "source": "nudged200",
+  "note": "moved 200 m so TravelTime attaches; 22 min from Paradeísi"
+ },
+ "GPA": {
+  "unattachable_at": [
+   38.1511,
+   21.4256
+  ]
+ },
+ "VOL": {
+  "unattachable_at": [
+   39.2196,
+   22.7943
+  ]
+ },
+ "AXD": {
+  "lat": 40.857697,
+  "lng": 25.9563,
+  "exact": true,
+  "source": "nudged200",
+  "note": "moved 200 m so TravelTime attaches; 64 min from Alexandroupoli"
+ },
+ "JTY": {
+  "unattachable_at": [
+   36.5799,
+   26.3758
+  ]
+ },
+ "JIK": {
+  "unattachable_at": [
+   37.6827,
+   26.3471
+  ]
+ },
+ "IOA": {
+  "lat": 39.69513,
+  "lng": 20.824151,
+  "exact": true,
+  "source": "nudged200",
+  "note": "moved 200 m so TravelTime attaches; 19 min from Ágios Ioánnis"
+ },
+ "JKL": {
+  "unattachable_at": [
+   36.9633,
+   26.9406
+  ]
+ },
+ "KSJ": {
+  "lat": 35.4214,
+  "lng": 26.914409,
+  "exact": true,
+  "source": "nudged400",
+  "note": "moved 400 m so TravelTime attaches; 14 min from Fry"
+ },
+ "KZS": {
+  "unattachable_at": [
+   36.1417,
+   29.5764
+  ]
+ },
+ "KSO": {
+  "unattachable_at": [
+   40.4463,
+   21.2822
+  ]
+ },
+ "KZI": {
+  "lat": 40.287897,
+  "lng": 21.8408,
+  "exact": true,
+  "source": "nudged200",
+  "note": "moved 200 m so TravelTime attaches; 155 min from Petraná"
+ },
+ "KIT": {
+  "unattachable_at": [
+   36.2742,
+   23.017
+  ]
+ },
+ "LXS": {
+  "unattachable_at": [
+   39.9171,
+   25.2363
+  ]
+ },
+ "LRS": {
+  "unattachable_at": [
+   37.1849,
+   26.8003
+  ]
+ },
+ "MLO": {
+  "unattachable_at": [
+   36.6969,
+   24.4769
+  ]
+ },
+ "JNX": {
+  "unattachable_at": [
+   37.0811,
+   25.3681
+  ]
+ },
+ "PAS": {
+  "unattachable_at": [
+   37.0103,
+   25.1281
+  ]
+ },
+ "SKU": {
+  "unattachable_at": [
+   38.9676,
+   24.4872
+  ]
+ },
+ "JSY": {
+  "lat": 37.42153,
+  "lng": 24.9493,
+  "exact": true,
+  "source": "nudged200",
+  "note": "moved 200 m so TravelTime attaches; 3 min from Mánna"
+ }
+}

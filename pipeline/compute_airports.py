@@ -23,6 +23,7 @@ from common import (AIRPORT_CACHE_DIR, AIRPORTS_CSV, AIRPORTS_OUTPUT_FILE, PLACE
 from compute_times import (ARRIVAL_TIMES, MAX_SECONDS, TIERS, Client, cache_dir,
                            compute_all)
 
+CC = "es"   # country being computed (configure)
 COUNTRY = {"ES": "Spain", "PT": "Portugal", "FR": "France", "GI": "Gibraltar"}
 
 # (municipality, airport) pairs printed after every run: cross-border links
@@ -70,6 +71,9 @@ def build_output(places, airports, rows, results):
     reach = reach_counts(airports, results)
     dead = [f"{a['name']} ({a['iata']})" for a in airports if not reach[a["code"]]]
     notes = list(airport_list.NOTES)
+    xb = crossborder.config(CC)
+    if xb and getattr(xb, "NOTE", None):
+        notes.append(xb.NOTE)
     if dead:
         notes.append("No public transport link in TravelTime's data, so never the nearest: "
                      + ", ".join(dead) + ".")
@@ -128,7 +132,8 @@ def print_border_checks(munis, results):
 def configure(cc):
     import compute_times
     compute_times.TIMEZONE = compute_times.COUNTRY_TIMEZONES[cc]   # local arrival times
-    global AIRPORT_CACHE_DIR, AIRPORTS_CSV, AIRPORTS_OUTPUT_FILE, PLACES_FILE, airport_list
+    global CC, AIRPORT_CACHE_DIR, AIRPORTS_CSV, AIRPORTS_OUTPUT_FILE, PLACES_FILE, airport_list
+    CC = cc
     p = paths(cc)
     AIRPORT_CACHE_DIR, AIRPORTS_CSV, AIRPORTS_OUTPUT_FILE, PLACES_FILE = (
         p.airports_cache, p.airports_csv, p.airports_json, p.places)

@@ -333,7 +333,9 @@ def main():
 
     cities, rows, slots = aggregate_with_border(munis, dests + foreign, results, xb)
     notes = list(places["meta"].get("notes", []))
-    if xb:
+    if xb and getattr(xb, "NOTE", None):
+        notes.append(xb.NOTE)
+    elif xb:
         notes.append(f"Cities across the border count too: TravelTime has almost no cross-border public transport, "
                      f"so they are reached through border stations (time to the station + the scheduled ride + "
                      f"{crossborder.TRANSFER_MIN} min to change); those times are estimates.")

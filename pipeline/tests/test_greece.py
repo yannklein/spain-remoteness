@@ -37,3 +37,21 @@ def test_tiers():
         {"code": "F", "pop": 2000, "province": "P4", "seat": None, "tier1": False},
     ]
     assert bg.tiers(comms) == {"A": 1, "B": 2, "C": 2, "D": 2, "E": 2}
+
+
+def test_gateway_hops_reach_known_destinations():
+    """Greece's gateways patch rail and bus lines missing from TravelTime: every hop starts at a listed
+    station and ends at Athens, Thessaloniki or Athens airport, within the 3 h cap."""
+    import json
+    from common import paths
+    from countries import gr_airports, gr_crossborder as xb
+    tier1 = {m["code"] for m in json.load(open(paths("gr").places))["municipalities"] if m["tier"] == 1}
+    airports = {"AIR:" + a[0] for a in gr_airports.AIRPORTS}
+    assert len(tier1) == 2
+    for gw, dest, ride, service, source in xb.HOPS:
+        assert gw in xb.GATEWAYS
+        assert dest in tier1 | airports, dest
+        assert 0 < ride + 10 < 180 and service and source
+    assert xb.FOREIGN_CITIES == {}
+    assert {h[0] for h in xb.HOPS} == set(xb.GATEWAYS)
+    assert "station" in xb.NOTE

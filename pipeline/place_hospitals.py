@@ -306,8 +306,12 @@ def main():
     from common import add_country_arg
     ap = argparse.ArgumentParser()
     add_country_arg(ap)
-    if ap.parse_args().country == "fr":
+    cc = ap.parse_args().country
+    if cc == "fr":
         return main_fr()
+    if cc == "gr":
+        import hospitals_gr
+        return hospitals_gr.main_gr()
     places = {m["code"]: m for m in load_json(PLACES_FILE)["municipalities"]}
     hosps = [h for h in catalogue.read_catalogue(catalogue.fetch_catalogue()) if h["tier"]]
     index = MuniIndex(load_municipalities())

@@ -65,6 +65,8 @@ def nudge(cc):
     from common import HTTPStatusError
     from geo import MuniIndex, load_municipalities
     from nudge_hospitals import first_reachable, ring
+    import compute_times
+    compute_times.TIMEZONE = compute_times.COUNTRY_TIMEZONES[cc]   # local arrival times
     p = paths(cc)
     out = load_json(p.airports_json)
     points = load_json(p.data / "airport_points.json") if (p.data / "airport_points.json").exists() else {}
