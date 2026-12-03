@@ -374,7 +374,7 @@ CSV makes QGIS read `code` as text, so `01001` keeps its leading zero.
 ### Hosting on Coolify
 
 The repo root has a `Dockerfile`: it builds `web/` with Node and serves the static
-result with nginx (`nginx.conf`: gzip, long cache on hashed assets, 1 h on data).
+result with nginx (`nginx.conf`: gzip, long cache on hashed assets, data revalidated on every load).
 
 1. Coolify → New resource → Public/GitHub repository → `yannklein/spain-remoteness`, branch `main`.
 2. Build pack: **Dockerfile**. Ports exposes: **80**. No environment variables needed.
