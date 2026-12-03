@@ -32,3 +32,8 @@ export type Gateway = [string, string, number, number]
 export function viaText(gateways: Gateway[] | undefined, g: unknown): string {
   return typeof g === 'number' && g >= 0 && gateways?.[g] ? ` <span class="muted">via ${gateways[g][1]} (estimate)</span>` : ''
 }
+
+/** Google Maps search for a place by name and country, centred where it was clicked (tells namesakes apart). */
+export function googleMapsUrl(name: string, countryName: string, lng: number, lat: number): string {
+  return `https://www.google.com/maps/search/${encodeURIComponent(`${name}, ${countryName}`)}/@${lat.toFixed(5)},${lng.toFixed(5)},13z`
+}

@@ -84,7 +84,7 @@ import {
   loadHousing,
   type HousingData,
 } from './housing'
-import { dataUrl, setDataCountry, viaText, withCountry, type Country, type Gateway } from './country'
+import { dataUrl, googleMapsUrl, setDataCountry, viaText, withCountry, type Country, type Gateway } from './country'
 import {
   DEFAULTS as GEM_DEFAULTS,
   BUY_CHOICES,
@@ -1258,24 +1258,33 @@ async function main() {
       hovered = id
       if (id !== undefined) map.setFeatureState({ source: 'munis', id }, { hover: true })
     }
+    const mouse = window.matchMedia('(hover: hover)').matches
+    const MAPS_HINT = '<br><span class="muted">Click to open in Google Maps</span>'
+    const TAP_HINT = mouse ? MAPS_HINT : '<br><span class="muted">Tap again to open in Google Maps</span>'
     map.on('mousemove', 'muni-fill', (e) => {
       const f = e.features?.[0]
       if (!f) return
-      map.getCanvas().style.cursor = 'crosshair'
+      map.getCanvas().style.cursor = 'pointer'
       setHover(f.id)
-      showTooltip(e.point.x, e.point.y, tooltipHTML(f.properties as Record<string, unknown>, [e.lngLat.lng, e.lngLat.lat]))
+      showTooltip(e.point.x, e.point.y, tooltipHTML(f.properties as Record<string, unknown>, [e.lngLat.lng, e.lngLat.lat]) + MAPS_HINT)
     })
     map.on('mouseleave', 'muni-fill', () => {
       map.getCanvas().style.cursor = ''
       setHover(undefined)
       hideTooltip()
     })
-    // touch: tap shows the tooltip
+    // click opens the place in Google Maps in a new tab; touch: the first tap shows the tooltip, a second tap
+    // on the same place opens Google Maps
     map.on('click', 'muni-fill', (e) => {
       const f = e.features?.[0]
       if (!f) return
+      const name = String(f.properties?.name ?? '')
+      if (name && (mouse || hovered === f.id)) {
+        window.open(googleMapsUrl(name, COUNTRY_NAME[country], e.lngLat.lng, e.lngLat.lat), '_blank', 'noopener')
+        if (mouse) return
+      }
       setHover(f.id)
-      showTooltip(e.point.x, e.point.y, tooltipHTML(f.properties as Record<string, unknown>, [e.lngLat.lng, e.lngLat.lat]))
+      showTooltip(e.point.x, e.point.y, tooltipHTML(f.properties as Record<string, unknown>, [e.lngLat.lng, e.lngLat.lat]) + TAP_HINT)
     })
     map.on('movestart', hideTooltip)
     refresh(map) // layers exist now: estimate hatching, and gem feature-states, need them
