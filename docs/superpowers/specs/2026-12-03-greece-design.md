@@ -27,3 +27,17 @@ Date: 2026-12-03 · Status: approved 2026-12-03 ("A local unit", "ok go ahead")
 | Cross-border | Only real bus or train links (Florina → Bitola, Thessaloniki → Skopje / Sofia) |
 
 Views: Mainland, Crete, Aegean, Ionian.
+
+## As built (2026-12-03)
+- **Network gaps were bigger than the probe suggested.** The Proastiakos and many KTEL intercity lines are missing
+  (Mégara, Kiato, Thiva: no route to Athens; Serres, Drama, Kozani: none to Thessaloniki). 18 stations patch trips into
+  Athens, Thessaloniki and Athens airport through the border-station machinery (`gr_crossborder.py`, all times
+  "verify"). Village buses stay unpatched: about 1,100 of 6,141 communities (78% of people) reach a city within 3 h.
+- **Cross-border:** none. No foreign link is useful within 3 h, and TravelTime has none.
+- **Hospitals:** the Greek Wikipedia list (112 kept: 14 major, 92 public, 6 private), placed by article
+  coordinates or Nominatim with a name and 25 km check; 25 at town level, 4 still unattached after nudging.
+- **Airports:** 39 curated; 18 small island airports have no public transport in the data.
+- **Housing:** no map (no open per-area figures).
+- **Incentives:** ENFIA cut in small settlements, island VAT, relocation grant (11 border regional units). Art. 5C
+  income tax break is nationwide, so it is not mapped.
+- **Character:** 772 traditional settlements (731 located, 547 communities) and Wikidata monuments.

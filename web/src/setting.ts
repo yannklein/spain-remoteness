@@ -15,6 +15,10 @@ export const SETTING_TEXT: Record<Tier, { label: string; noun: string; help: str
   3: { label: 'Setting', noun: 'relief', help: 'Height difference within 5 km: hills and mountains around.' },
 }
 
+/** Greece: designated traditional settlements stand in for protected historic centres. */
+export const historicText = () => (dataCountry() === 'gr' ? 'Traditional settlement' : 'Protected historic centre')
+const listedNoun = () => (dataCountry() === 'gr' ? 'monument' : 'listed building')
+
 export const LABELS: Record<string, string> = {
   pmb: 'Los Pueblos más Bonitos de España',
   pbvf: 'Plus Beaux Villages de France',
@@ -79,9 +83,11 @@ export function settingFill(tier: Tier, measure: NatureMeasure, colors: string[]
 
 export function settingLegend(tier: Tier, measure: NatureMeasure, colors: string[]): [string, string][] {
   if (tier === 2) {
-    const head: [string, string][] = [['#d99a00', 'Beautiful-village label'], ['#0d366b', 'Protected historic centre']]
+    const head: [string, string][] = dataCountry() === 'gr'
+      ? [['#0d366b', historicText()]]   // no beautiful-village label in Greece
+      : [['#d99a00', 'Beautiful-village label'], ['#0d366b', historicText()]]
     if (dataCountry() === 'es') return [...head, ['#e7e5e0', 'Neither']]
-    return [...head, ['#3987e5', '5+ listed buildings'], ['#9ec5f4', '1-4 listed buildings'], ['#e7e5e0', 'None']]
+    return [...head, ['#3987e5', `5+ listed ${listedNoun()}s`], ['#9ec5f4', `1-4 listed ${listedNoun()}s`], ['#e7e5e0', 'None']]
   }
   const key = settingKey(tier, measure)
   const b = BINS[key]
@@ -106,9 +112,9 @@ export function settingTooltip(p: Record<string, unknown>): string {
     typeof p.sr === 'number' ? `Relief within 5 km: <b>${p.sr} m</b>${typeof p.se === 'number' ? ` <span class="muted">(village at ${p.se} m)</span>` : ''}` : '',
     typeof p.sw === 'number' && (p.sw as number) >= 1 ? `Water within 3 km: <b>${pct(p.sw)}</b> (lake, wide river or sea)` : '',
     p.sl ? `<b>${LABELS[String(p.sl)] ?? p.sl}</b>` : '',
-    p.sh === 1 ? 'Protected historic centre' : '',
+    p.sh === 1 ? historicText() : '',
     typeof p.sc === 'number' && p.sc > 0
-      ? `${p.sc} listed building${p.sc === 1 ? '' : 's'}${dataCountry() === 'es' ? ' <span class="muted">(Wikidata, incomplete in some regions)</span>' : ''}`
+      ? `${p.sc} listed ${listedNoun()}${p.sc === 1 ? '' : 's'}${dataCountry() === 'es' ? ' <span class="muted">(Wikidata, incomplete in some regions)</span>' : ''}`
       : '',
   ].filter(Boolean)
   return head + lines.map((l) => `<br>${l}`).join('')
@@ -133,6 +139,8 @@ export function settingHeadline(d: SettingData, tier: Tier, measure: NatureMeasu
     ? measure === 'july' ? 'have land still green in July (vegetation index 0.5+)'
       : measure === 'countryside' ? 'have at least 90% countryside around (3 km)'
         : 'have at least half of the land around as wild nature (3 km)'
-    : tier === 2 ? 'live in a labelled village or a protected historic centre' : 'have hills or mountains around (300 m+ within 5 km)'
+    : tier === 2
+      ? dataCountry() === 'gr' ? 'live in a designated traditional settlement' : 'live in a labelled village or a protected historic centre'
+      : 'have hills or mountains around (300 m+ within 5 km)'
   return `<b>${pct}%</b> of the people in places under 20,000 ${what}.`
 }

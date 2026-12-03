@@ -36,8 +36,9 @@ NOT_GENERAL = re.compile(r"Παίδων|Παιδιατρ|Μαιευτ|Ψυχια
                          r"Ευγενίδειο|Λοιμωδ|υπό ανέγερση|Αλεξάνδρα|Έλενα Βενιζέλου")
 # Missing from the list (Dec 2026): (name, town article)
 EXTRA = [("Γενικό Νοσοκομείο Μολάων", "Μολάοι")]
-# Towns whose article has no coordinates
-TOWN_POINTS = {"Λακκί Λέρου": (37.1300, 26.8500)}
+# Towns whose article has no coordinates, or whose article is the whole island
+TOWN_POINTS = {"Λακκί Λέρου": (37.1300, 26.8500),
+               "Ρόδος": (36.4341, 28.2176), "Κως": (36.8932, 27.2877)}   # the island articles: use the towns
 
 
 def _link(cell):
@@ -177,6 +178,15 @@ def place(rows, coords, locate, places, geocache):
     return out
 
 
+def apply_overrides(hospitals, overrides):
+    """Exact positions recorded by nudge_hospitals.py (data/gr/hospital_overrides.json) win over placement."""
+    for h in hospitals:
+        o = overrides.get(h["codcnh"], {})
+        if "lat" in o:
+            h["lat"], h["lng"], h["point_source"] = o["lat"], o["lng"], o.get("source", "override")
+    return hospitals
+
+
 def main_gr():
     from compute_setting import wiki_coordinates, wiki_get
     from geo import MuniIndex, load_municipalities
@@ -202,6 +212,7 @@ def main_gr():
         out = place(rows, coords, index.locate, load_json(p.places)["municipalities"], geocache)
     finally:
         dump_json(geocache, gfile)
+    out = apply_overrides(out, load_json(p.hospital_overrides) if p.hospital_overrides.exists() else {})
     dump_json(out, p.hospitals_placed)
     from collections import Counter
     print(f"placed {len(out)}: tiers {dict(Counter(h['tier'] for h in out))}, "

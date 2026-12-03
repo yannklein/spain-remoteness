@@ -1,0 +1,61 @@
+{
+ "GR40357789": {
+  "lat": 36.274588,
+  "lng": 22.968222,
+  "exact": true,
+  "source": "osm+nudged400",
+  "note": "moved 400 m so TravelTime attaches (Γενικό Νοσοκομείο Κυθήρων «Τριφύλλειο»)"
+ },
+ "GRa5ed4a7f": {
+  "lat": 38.01707,
+  "lng": 24.423772,
+  "exact": true,
+  "source": "osm+nudged200",
+  "note": "moved 200 m so TravelTime attaches (Γενικό Νοσοκομείο Καρύστου)"
+ },
+ "GR9d6df3bd": {
+  "unattachable_at": [
+   38.332479,
+   23.355255
+  ]
+ },
+ "GRa7d6bc04": {
+  "lat": 40.791168,
+  "lng": 22.419273,
+  "exact": true,
+  "source": "osm+nudged200",
+  "note": "moved 200 m so TravelTime attaches (Γενικό Νοσοκομείο Γιαννιτσών)"
+ },
+ "GRd5fb73f2": {
+  "lat": 38.143603,
+  "lng": 21.551806,
+  "exact": true,
+  "source": "commune+nudged200",
+  "note": "moved 200 m so TravelTime attaches (Γενικό Νοσοκομείο Κάτω Αχαΐας)"
+ },
+ "GR3e94cf84": {
+  "unattachable_at": [
+   37.087385,
+   22.420511
+  ]
+ },
+ "GRbd598f57": {
+  "lat": 37.761768,
+  "lng": 26.971882,
+  "exact": true,
+  "source": "osm+nudged200",
+  "note": "moved 200 m so TravelTime attaches (Γενικό Νοσοκομείο Σάμου «Άγιος Παντελεήμων»)"
+ },
+ "GR0f15cc37": {
+  "unattachable_at": [
+   35.527783,
+   27.19463
+  ]
+ },
+ "GR9da68bcf": {
+  "unattachable_at": [
+   37.13,
+   26.85
+  ]
+ }
+}

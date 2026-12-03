@@ -234,6 +234,35 @@ python3 pipeline/compute_hospitals.py --country fr        # ~5,000 searches
 python3 pipeline/nudge_hospitals.py --country fr          # then compute_hospitals again
 ```
 
+## Greece
+
+Every map also exists for Greece: pick **Greece** at the top of the panel (`#gr/cities`, `#gr/gems`…). Folders follow
+the same pattern (`data/gr/`, `web/public/data/gr/`, `.cache/gr/`); arrival times are local (Europe/Athens).
+
+| Map | Greece specifics |
+|---|---|
+| Base | The 6,141 local communities (Eurostat GISCO LAU 2024, 2021 census population; Mount Athos left out). Village centre and Latin name from GeoNames (seat first, then population); province = NUTS-3. One zone: TravelTime routes the ferries. Cities: 1 Athens, Thessaloniki · 2 + regional and regional-unit seats, communities > 100k · 3 + > 50k. |
+| Cities, airports | **TravelTime misses much of the Greek network** (Dec 2026 probe): the Proastiakos suburban rail and many KTEL intercity and village buses. Trips into Athens, Thessaloniki and Athens airport are also estimated through 18 stations of those lines (`pipeline/countries/gr_crossborder.py`, same machinery as border stations, hatched). Village buses to regional capitals are not patched, so rural Greece looks more cut off than it is. Airports: `countries/gr_airports.py` (39; most island airports are international in summer only); 18 small island airports have no bus at all in the data. |
+| Internet | Ookla only: Greece publishes no open coverage per community. |
+| Hospitals | `pipeline/hospitals_gr.py`: the Greek Wikipedia list of hospitals (no open register with coordinates), placed from article coordinates, else Nominatim (name and town checked), else the town. 1 university and main referral hospitals · 2 ESY general hospitals · 3 + private general clinics. Specialised and military hospitals left out. |
+| Housing | None: Greece publishes no rent or price figures below regional indices. |
+| Incentives | `countries/gr_incentives.py`: ENFIA (property tax) −50% in 2026 and abolished from 2027 for main homes in settlements up to 1,500 inhabitants (1,700 in Western Macedonia and Evros; not mainland Attica) · VAT 30% lower on North Aegean and Dodecanese islands up to 20,000 inhabitants and Samothraki · €10,000 relocation grant in 11 border regional units. The nationwide 50% income-tax break for new residents (art. 5C) is not mapped. |
+| Setting | Nature and relief as elsewhere. Character: the designated traditional settlements of the Greek Wikipedia list (772, located through each article) and Wikidata monuments (protected buildings, archaeological sites, ancient monuments). |
+
+```bash
+python3 pipeline/build_places_gr.py                       # communities, tiers, boundaries (npx mapshaper)
+python3 pipeline/compute_times.py --country gr            # ~100 searches (78 cities + 18 stations)
+python3 pipeline/compute_internet.py --country gr
+python3 pipeline/compute_climate.py --country gr          # ~/.cdsapirc
+python3 pipeline/compute_setting.py --country gr
+python3 pipeline/compute_airports.py --country gr
+python3 pipeline/place_airports.py --country gr --nudge   # then compute_airports again
+python3 pipeline/place_hospitals.py --country gr          # Wikipedia list + Nominatim
+python3 pipeline/compute_hospitals.py --country gr
+python3 pipeline/nudge_hospitals.py --country gr          # then compute_hospitals again
+python3 pipeline/compute_incentives.py --country gr
+```
+
 ## Housing map
 
 Rent and purchase prices per m² per municipality (`pipeline/compute_housing.py --country es|fr`, no API key):
@@ -385,4 +414,5 @@ cd web && npm install && npm run dev
 - Hospitals: Ministerio de Sanidad, [Catálogo Nacional de Hospitales](https://www.sanidad.gob.es/estadEstudios/estadisticas/sisInfSanSNS/ofertaRecursos/hospitales/home.htm) (2025); hospital positions © OpenStreetMap contributors (ODbL) and Nominatim
 - Broadband coverage: Ministerio para la Transformación Digital y de la Función Pública (SETID), [Información de cobertura](https://digital.gob.es/telecomunicaciones-infraestructuras-digitales/areas-interes/banda-ancha/informacion-cobertura)
 - France: communes and populations © INSEE via [geo.api.gouv.fr](https://geo.api.gouv.fr); boundaries © IGN / Etalab [contours administratifs](https://etalab-datasets.geo.data.gouv.fr/contours-administratifs/); hospitals: FINESS (Ministère de la Santé) and [DREES SAE](https://data.drees.solidarites-sante.gouv.fr); internet coverage © [Arcep](https://data.arcep.fr) Ma connexion internet
+- Greece: communities and populations © EuroGeographics (Eurostat GISCO LAU 2024, ELSTAT census 2021); places © [GeoNames](https://www.geonames.org) (CC BY 4.0); hospitals and traditional settlements from the Greek Wikipedia (CC BY-SA); hospital positions © OpenStreetMap contributors via Nominatim; monuments © Wikidata (CC0)
 - Basemap: [OpenFreeMap](https://openfreemap.org) Positron

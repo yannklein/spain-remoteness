@@ -106,3 +106,13 @@ def test_name_matches_strict_in_towns_with_several_hospitals():
 def test_university_word_is_distinctive_within_a_town():
     assert hg.name_matches("Πανεπιστημιακό Γενικο Νοσοκομείο Ηρακλείου", "Πανεπιστημιακό Γενικό Νοσοκομείο Ηρακλείου",
                            strict=True)
+
+
+def test_overrides_keep_nudged_points():
+    hs = [{"codcnh": "GRa", "lat": 1.0, "lng": 2.0, "point_source": "osm"},
+          {"codcnh": "GRb", "lat": 3.0, "lng": 4.0, "point_source": "commune"}]
+    ov = {"GRa": {"lat": 1.001, "lng": 2.002, "exact": True, "source": "osm+nudged200"},
+          "GRb": {"unattachable_at": [3.0, 4.0]}}
+    got = hg.apply_overrides(hs, ov)
+    assert (got[0]["lat"], got[0]["lng"], got[0]["point_source"]) == (1.001, 2.002, "osm+nudged200")
+    assert (got[1]["lat"], got[1]["lng"], got[1]["point_source"]) == (3.0, 4.0, "commune")

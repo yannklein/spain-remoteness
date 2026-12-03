@@ -41,6 +41,7 @@ import {
 import {
   LABELS,
   SETTING_TEXT,
+  historicText,
   loadSetting,
   settingFill,
   settingHeadline,
@@ -159,7 +160,18 @@ const HOSPITAL_TEXT_FR: TierText = {
   3: { label: 'Any', noun: 'a hospital', help: 'Any hospital with an emergency department, private clinics included.' },
 }
 
+const HOSPITAL_TEXT_GR: TierText = {
+  1: { label: 'Major', noun: 'a major hospital', help: 'University hospitals and the main referral hospitals of Athens and Thessaloniki.' },
+  2: { label: 'Public', noun: 'a public hospital', help: 'Public (ESY) general hospitals, the island hospital-health centres included.' },
+  3: { label: 'Any', noun: 'a hospital', help: 'Any general hospital, private clinics included.' },
+}
+const HOSPITAL_TEXTS: Record<Country, TierText> = { es: HOSPITAL_TEXT, fr: HOSPITAL_TEXT_FR, gr: HOSPITAL_TEXT_GR }
+
 const COUNTRY_NAME: Record<Country, string> = { es: 'Spain', fr: 'France', gr: 'Greece' }
+/** What a country's map units are called. */
+const placesNoun = (plural = true) =>
+  ({ es: 'municipalit', fr: 'commune', gr: 'communit' } as const)[country] +
+  (country === 'fr' ? (plural ? 's' : '') : plural ? 'ies' : 'y')
 
 function title(m: Mode): string {
   const where = `rural ${COUNTRY_NAME[country]}`
@@ -571,11 +583,15 @@ function refresh(map: maplibregl.Map) {
     cities: CITY_TEXT[country],
     airports: AIRPORT_TEXT,
     internet: METRICS,
-    hospitals: country === 'fr' ? HOSPITAL_TEXT_FR : HOSPITAL_TEXT,
+    hospitals: HOSPITAL_TEXTS[country],
     housing: HOUSING_TEXT,
     climate: CLIMATE_TEXT,
-    incentives: INCENTIVE_TEXT,
-    setting: SETTING_TEXT,
+    incentives: country === 'gr'
+      ? { ...INCENTIVE_TEXT, 1: { ...INCENTIVE_TEXT[1], help: 'Tax cuts for living here: property tax (ENFIA) on your main home, lower VAT on small islands.' } }
+      : INCENTIVE_TEXT,
+    setting: country === 'gr'
+      ? { ...SETTING_TEXT, 2: { ...SETTING_TEXT[2], help: 'Designated traditional settlements and listed monuments (protected buildings, archaeological sites).' } }
+      : SETTING_TEXT,
     gems: CITY_TEXT[country],
   }[mode]
   const counts: (number | null)[] =
@@ -597,7 +613,7 @@ function refresh(map: maplibregl.Map) {
     country === 'fr' ? '(summer-only, or winter-only ski routes)' : country === 'gr' ? '(summer-only: most island routes)' : '(summer-only, or winter-only in Canarias)'
   $('#mobile-wrap').hidden = mode !== 'internet'
   // Spain's price to buy covers any home: the flats switch would change nothing there
-  $('#young-wrap').hidden = mode !== 'incentives'
+  $('#young-wrap').hidden = mode !== 'incentives' || !!incentives?.offers.every((o) => o[6] === null) // no age-limited offer
   $('#measure-wrap').hidden = mode !== 'setting' || tier !== 1
   $('#flats-wrap').hidden = mode !== 'housing' || (tier === 2 && !!housing?.params.buy_all_dwellings)
   const noun = `<strong>${text[tier].noun.replace(/^an? /, '')}</strong>`
@@ -612,16 +628,22 @@ function refresh(map: maplibregl.Map) {
             ? '<strong>Countryside</strong>: share of the land within 3 km that isn\'t built-up (farmland, forest, open land).'
             : '<strong>Wild nature</strong>: share of the land within 3 km that is forest, scrub, grassland, wetland, rock or snow (satellite land cover).'
         : tier === 2
-          ? '<strong>Character</strong>: beautiful-village labels, protected historic centres and listed buildings.'
+          ? country === 'gr'
+            ? '<strong>Character</strong>: designated traditional settlements and listed monuments.'
+            : '<strong>Character</strong>: beautiful-village labels, protected historic centres and listed buildings.'
           : '<strong>Relief</strong>: height difference within 5 km, from flat plains to mountain valleys.'
       : mode === 'incentives'
       ? country === 'es'
         ? `Regional <strong>${INCENTIVE_TEXT[tier].label.toLowerCase()}</strong> for this municipality, from official texts checked November 2026.`
-        : `<strong>${INCENTIVE_TEXT[tier].label}</strong> incentives (FRR / FRR+ zones), from the official list of July 2025.`
+        : country === 'gr'
+          ? `Place-based <strong>${INCENTIVE_TEXT[tier].label.toLowerCase()}</strong> in Greece, from official texts and announcements checked December 2026.`
+          : `<strong>${INCENTIVE_TEXT[tier].label}</strong> incentives (FRR / FRR+ zones), from the official list of July 2025.`
       : mode === 'climate'
       ? `<strong>${CLIMATE_TEXT[tier].label}</strong> a year at each town, averaged over ${climate?.params.period ?? '2015–2024'} (Copernicus, ~25 km grid).`
       : mode === 'housing'
-      ? country === 'es'
+      ? country === 'gr'
+        ? 'No <strong>housing</strong> figures for Greece: see below.'
+        : country === 'es'
         ? tier === 1
           ? 'Median <strong>rent</strong> per m² a month from declared leases (Ministry of Housing).'
           : 'Appraisal <strong>price</strong> per m²: towns over 25,000 have their own; villages show their province average (hatched).'
@@ -629,8 +651,8 @@ function refresh(map: maplibregl.Map) {
           ? 'Advertised <strong>rent</strong> per m² a month, charges included (ANIL rent map 2025).'
           : 'Median <strong>price</strong> per m² of sales over the last 5 years (DVF).'
       : mode === 'internet'
-      ? `Average ${noun}${tier === 3 ? '' : ' speed'} per municipality from Speedtest by Ookla, measured locally or estimated from nearby tests (hatched), last 4 quarters.`
-      : `Public transport time from each municipality to the nearest ${noun}, best connection of a weekday.`
+      ? `Average ${noun}${tier === 3 ? '' : ' speed'} per ${placesNoun(false)} from Speedtest by Ookla, measured locally or estimated from nearby tests (hatched), last 4 quarters.`
+      : `Public transport time from each ${placesNoun(false)} to the nearest ${noun}, best connection of a weekday.`
   $('#tier-help').textContent = text[tier].help
 
   if (mode === 'gems') renderGemControls()
@@ -685,7 +707,9 @@ function refresh(map: maplibregl.Map) {
     airports: 'Airport travel times have not been computed yet. Run <code>python3 pipeline/compute_airports.py</code>.',
     internet: 'Internet speeds have not been computed yet. Run <code>python3 pipeline/compute_internet.py</code>.',
     hospitals: 'Hospital travel times have not been computed yet. Run <code>python3 pipeline/compute_hospitals.py</code>.',
-    housing: 'Housing prices have not been computed yet. Run <code>python3 pipeline/compute_housing.py</code>.',
+    housing: country === 'gr'
+      ? 'Greece publishes no rent or price figures per community or district (only regional price indices), so there is no housing map for Greece.'
+      : 'Housing prices have not been computed yet. Run <code>python3 pipeline/compute_housing.py</code>.',
     climate: 'Climate has not been computed yet. Run <code>python3 pipeline/compute_climate.py</code>.',
     incentives: 'Incentives have not been computed yet. Run <code>python3 pipeline/compute_incentives.py</code>.',
     setting: 'Setting has not been computed yet. Run <code>python3 pipeline/compute_setting.py</code>.',
@@ -722,8 +746,9 @@ function refresh(map: maplibregl.Map) {
     const n = Object.values(internet.m).filter((r) => typeof r[mobile ? 5 : 0] === 'number').length
     const e = Object.values(internet.m).filter((r) => typeof r[mobile ? 14 : 10] === 'number').length
     meta.textContent =
-      `Speed tests ${q[0]} to ${q[q.length - 1]} · ${n.toLocaleString('en')} municipalities measured, ` +
-      `${e.toLocaleString('en')} estimated (${mobile ? 'mobile' : 'fixed'}) · official coverage ${internet.params.coverage?.year ?? ''}`
+      `Speed tests ${q[0]} to ${q[q.length - 1]} · ${n.toLocaleString('en')} ${placesNoun()} measured, ` +
+      `${e.toLocaleString('en')} estimated (${mobile ? 'mobile' : 'fixed'})` +
+      (internet.params.coverage?.year ? ` · official coverage ${internet.params.coverage.year}` : ' · no official coverage data')
     $('#internet-period').textContent = `${q[0]} to ${q[q.length - 1]}`
     $('#internet-licence').textContent = internet.params.licence
   } else {
@@ -778,7 +803,7 @@ function paintGems(map: maplibregl.Map, r: GemResult) {
 
 function gemHeadline(r: GemResult): string {
   const n = (x: number) => x.toLocaleString('en')
-  const places = country === 'fr' ? 'communes' : country === 'gr' ? 'communities' : 'municipalities'
+  const places = placesNoun()
   const among = gemFilters.pop === null
     ? `all ${n(r.small)} ${places}`
     : `the ${n(r.small)} ${places} under ${n(gemFilters.pop)} inhabitants`
@@ -817,7 +842,7 @@ function zoomTo(map: maplibregl.Map, code: string) {
 const GEM_TIER_TEXT = () => ({
   city: CITY_TEXT[country],
   air: AIRPORT_TEXT,
-  hosp: country === 'fr' ? HOSPITAL_TEXT_FR : HOSPITAL_TEXT,
+  hosp: HOSPITAL_TEXTS[country],
 })
 
 function options(sel: HTMLSelectElement, items: [string, string][], value: string) {
@@ -877,6 +902,9 @@ function renderGemControls() {
   minimum('green', GREEN_CHOICES, 0.5, (v) => v.toFixed(1))
   minimum('relief', RELIEF_CHOICES, 300, (v) => `${v} m`)
   inp('#g-char-on').checked = f.char
+  $('#g-char-text').textContent = country === 'gr'
+    ? 'Character: a designated traditional settlement'
+    : 'Character: a beautiful-village label or a protected historic centre'
   inp('#g-water-on').checked = f.water
   inp('#g-incent-on').checked = f.incent !== null
   if (f.incent) sel('#g-incent-kind').value = f.incent
@@ -968,8 +996,8 @@ function gemTooltip(p: Record<string, unknown>): string {
       value = c.value === null ? 'no data' : fmt(c.value)
       limit = c.crit === 'water' ? 'at least 1%' : `at least ${fmt((f[c.crit] as number))}`
     } else if (c.crit === 'char') {
-      value = c.value === null ? 'no data' : p.sl ? (LABELS[String(p.sl)] ?? String(p.sl)) : p.sh === 1 ? 'protected historic centre' : 'none'
-      limit = 'a label or a protected historic centre'
+      value = c.value === null ? 'no data' : p.sl ? (LABELS[String(p.sl)] ?? String(p.sl)) : p.sh === 1 ? historicText().toLowerCase() : 'none'
+      limit = country === 'gr' ? 'a traditional settlement' : 'a label or a protected historic centre'
     } else if (c.crit === 'incent') {
       value = c.value === null ? 'no data' : `${c.value} offer${c.value === 1 ? '' : 's'}`
       limit = `at least 1 ${f.incent === 'any' ? 'offer' : INCENTIVE_TEXT[({ tax: 1, grant: 2, business: 3 } as const)[f.incent as 'tax']].noun}`
@@ -1160,7 +1188,7 @@ async function main() {
       data: geo!,
       promoteId: 'code',
       attribution:
-        'Travel times © <a href="https://traveltime.com">TravelTime</a> · Boundaries © IGN · Population © INE · Stops © OpenStreetMap · Speed tests © Ookla · Coverage © SETID / Arcep · Hospitals © Ministerio de Sanidad / FINESS, DREES · Communes © INSEE, Etalab · Housing © MIVAU, ANIL, DVF · Climate © Copernicus (C3S, ERA5) · Incentives © AEAT, regional governments, ANCT · Setting © ESA WorldCover, NASA MODIS, Copernicus DEM, Wikidata, Ministère de la Culture',
+        'Travel times © <a href="https://traveltime.com">TravelTime</a> · Boundaries © IGN · Population © INE · Stops © OpenStreetMap · Speed tests © Ookla · Coverage © SETID / Arcep · Hospitals © Ministerio de Sanidad / FINESS, DREES · Communes © INSEE, Etalab · Housing © MIVAU, ANIL, DVF · Climate © Copernicus (C3S, ERA5) · Incentives © AEAT, regional governments, ANCT · Setting © ESA WorldCover, NASA MODIS, Copernicus DEM, Wikidata, Ministère de la Culture · Greece: communities © EuroGeographics (GISCO), ELSTAT · places © GeoNames · hospitals and traditional settlements © Wikipedia (CC BY-SA), OpenStreetMap · incentives © AADE, gov.gr',
     })
     map.addSource('provinces', { type: 'geojson', data: provincesGeo! })
     map.addSource('dests', { type: 'geojson', data: destGeoJSON() })
