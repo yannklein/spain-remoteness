@@ -15,9 +15,11 @@ import json
 import sys
 from datetime import datetime, timezone
 
+import buslines
 import common
 from common import (PLACES_FILE, HTTPStatusError, add_country_arg, dump_json, load_json, paths, write_csv, zone)
 from compute_times import ARRIVAL_TIMES, MAX_SECONDS, TIERS, Client, cache_dir, compute_all
+from crossborder import via_slots
 
 PLACED_FILE = paths("es").hospitals_placed
 OUTPUT_FILE = paths("es").hospitals_json
@@ -123,6 +125,9 @@ def hospitals_csv_rows(output, munis):
     header = ["code", "name", "province", "population"]
     for tier in TIERS:
         header += [f"t{tier}_min", f"t{tier}_hospital"]
+    gateways = output.get("gateways") or []
+    if gateways:   # Greece: the bus line an estimate goes through (empty when measured)
+        header += [f"t{tier}_via" for tier in TIERS]
     rows = []
     for m in munis:
         r = output["m"].get(m["code"], [-1] * 6)
@@ -130,6 +135,9 @@ def hospitals_csv_rows(output, munis):
         for k in range(3):
             t, i = r[k * 2], r[k * 2 + 1]
             row += [None, None] if t < 0 else [t, output["hospitals"][i][0]]
+        if gateways:
+            via = r[7] if len(r) > 7 and r[7] else [-1, -1, -1]
+            row += [gateways[g][1] if g >= 0 else None for g in via]
         rows.append(row)
     return header, rows
 
@@ -190,8 +198,19 @@ def main():
         print(f"Partial run ({len(dests)} hospitals): no output written ({client.calls} API calls)")
         return
 
+    # village buses missing from TravelTime (Greece), estimated along OpenStreetMap lines
+    lines, graph = buslines.network(args.country, paths(args.country).bus_cache, munis)
+    bus_via = buslines.apply(results, dests, graph, MAX_SECONDS) if graph else {}
+    bus_gw = buslines.gateway_entries(lines, bus_via) if graph else []
     hs, rows = aggregate_hospitals(munis, dests, results)
     output = build_output(places, hs, rows, results)
+    if graph:
+        output["params"]["notes"].append(buslines.NOTE)
+        # bus lines estimates go through: [id, name, lat, lng]; each m row ends with via: null when every
+        # time is measured, else the line index per tier (-1 = measured)
+        slots = via_slots(rows, hs, bus_via, [g[0] for g in bus_gw])
+        output["gateways"] = bus_gw
+        output["m"] = {c: r + [slots[c]] for c, r in output["m"].items()}
     dump_json(output, OUTPUT_FILE, compact=True)
     write_csv(CSV_FILE, *hospitals_csv_rows(output, munis))
     print(f"Wrote {OUTPUT_FILE} and {CSV_FILE.name} ({client.calls} API calls)")

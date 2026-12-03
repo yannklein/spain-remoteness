@@ -44,7 +44,7 @@ code,name,province,population,y1_min,y1_airport,y2_min,y2_airport,y3_min,y3_airp
 18060110,Exochí,Ioannina,24,,,,,,,,,,,,,,,,,,
 18060111,Iliórrachi,Ioannina,108,,,,,,,,,,,,,,,,,,
 18060112,Kavásila,Ioannina,36,,,,,,,,,,,,,,,,,,
-18060113,Kallithéa,Ioannina,123,,,,,,,,,,,,,,,,,,
+18060113,Kallithéa,Ioannina,123,,,,,108,IOA,,,,,108,IOA,,,bus KTEL: IOANNINA → KONITSA,,,bus KTEL: IOANNINA → KONITSA
 18060114,Kleidoniá,Ioannina,132,,,,,,,,,,,,,,,,,,
 18060115,Mázi,Ioannina,129,,,,,,,,,,,,,,,,,,
 18060116,Melissópetra,Ioannina,23,,,,,,,,,,,,,,,,,,
@@ -233,7 +233,7 @@ code,name,province,population,y1_min,y1_airport,y2_min,y2_airport,y3_min,y3_airp
 07030404,Stefaniná,Thessaloniki,284,,,,,,,,,,,,,,,,,,
 07030405,Filadélfi,Thessaloniki,650,,,,,,,,,,,,,,,,,,
 07030501,Profítis,Thessaloniki,870,,,139,SKG,139,SKG,,,139,SKG,139,SKG,,,,,,
-07030502,Evangelismós,Thessaloniki,392,,,,,,,,,,,,,,,,,,
+07030502,Evangelismós,Thessaloniki,392,,,130,SKG,130,SKG,,,130,SKG,130,SKG,,bus KTEL: THESSALONIKI → ALEXANDROUPOLI (Express),bus KTEL: THESSALONIKI → ALEXANDROUPOLI (Express),,bus KTEL: THESSALONIKI → ALEXANDROUPOLI (Express),bus KTEL: THESSALONIKI → ALEXANDROUPOLI (Express)
 07030503,Nymfópetra,Thessaloniki,1049,,,,,,,,,,,,,,,,,,
 07030504,Scholárion,Thessaloniki,389,,,,,,,,,,,,,,,,,,
 07030601,Néa Mádytos,Thessaloniki,1369,,,,,,,,,,,,,,,,,,
@@ -333,7 +333,7 @@ code,name,province,population,y1_min,y1_airport,y2_min,y2_airport,y3_min,y3_airp
 07060205,Peristerá,Thessaloniki,651,,,127,SKG,127,SKG,,,127,SKG,127,SKG,,,,,,
 07060206,Sourotí,Thessaloniki,1583,,,62,SKG,62,SKG,,,62,SKG,62,SKG,,,,,,
 10030407,Trifýlli,Pella,698,,,,,,,,,,,,,,,,,,
-10030501,Pélla,Pella,2050,,,,,,,,,,,,,,,,,,
+10030501,Pélla,Pella,2050,,,164,SKG,164,SKG,,,164,SKG,164,SKG,,bus Πενταπλάτανος - Πέλλα,bus Πενταπλάτανος - Πέλλα,,bus Πενταπλάτανος - Πέλλα,bus Πενταπλάτανος - Πέλλα
 10030502,Agrosykiá,Pella,201,,,,,,,,,,,,,,,,,,
 10030503,Áthyra,Pella,1234,,,154,SKG,154,SKG,,,154,SKG,154,SKG,,,,,,
 10030504,Dytikó,Pella,387,,,,,,,,,,,,,,,,,,
@@ -496,9 +496,9 @@ code,name,province,population,y1_min,y1_airport,y2_min,y2_airport,y3_min,y3_airp
 07090503,Ardaméri,Thessaloniki,175,,,,,,,,,,,,,,,,,,
 07090504,Vasiloúdi,Thessaloniki,606,,,149,SKG,149,SKG,,,149,SKG,149,SKG,,,,,,
 07090505,Lagkadikia,Thessaloniki,798,,,150,SKG,150,SKG,,,150,SKG,150,SKG,,,,,,
-07090601,Xilópolis,Thessaloniki,601,,,,,,,,,,,,,,,,,,
+07090601,Xilópolis,Thessaloniki,601,,,149,SKG,149,SKG,,,149,SKG,149,SKG,,bus 85: ΘΕΣΣΑΛΟΝΙΚΗ - ΕΥΑΓΓΕΛΙΣΤΡΙΑ,bus 85: ΘΕΣΣΑΛΟΝΙΚΗ - ΕΥΑΓΓΕΛΙΣΤΡΙΑ,,bus 85: ΘΕΣΣΑΛΟΝΙΚΗ - ΕΥΑΓΓΕΛΙΣΤΡΙΑ,bus 85: ΘΕΣΣΑΛΟΝΙΚΗ - ΕΥΑΓΓΕΛΙΣΤΡΙΑ
 07090602,Karteraí,Thessaloniki,549,,,140,SKG,140,SKG,,,140,SKG,140,SKG,,,,,,
-07090603,Lakhanás,Thessaloniki,462,,,,,,,,,,,,,,,,,,
+07090603,Lakhanás,Thessaloniki,462,,,157,SKG,157,SKG,,,157,SKG,157,SKG,,bus 85: ΘΕΣΣΑΛΟΝΙΚΗ - ΕΥΑΓΓΕΛΙΣΤΡΙΑ,bus 85: ΘΕΣΣΑΛΟΝΙΚΗ - ΕΥΑΓΓΕΛΙΣΤΡΙΑ,,bus 85: ΘΕΣΣΑΛΟΝΙΚΗ - ΕΥΑΓΓΕΛΙΣΤΡΙΑ,bus 85: ΘΕΣΣΑΛΟΝΙΚΗ - ΕΥΑΓΓΕΛΙΣΤΡΙΑ
 07090604,Levkokhóri,Thessaloniki,249,,,152,SKG,152,SKG,,,152,SKG,152,SKG,,,,,,
 07090605,Nikópolis,Thessaloniki,82,,,,,,,,,,,,,,,,,,
 07090701,Sochós,Thessaloniki,1979,,,,,,,,,,,,,,,,,,
@@ -599,7 +599,7 @@ code,name,province,population,y1_min,y1_airport,y2_min,y2_airport,y3_min,y3_airp
 11030204,Ryákia,Pieria,225,,,,,,,,,,,,,,,,,,
 11030301,Makrýgialos,Pieria,1495,,,,,,,,,,,,,,,,,,
 11030302,Methóni,Pieria,587,,,,,,,,,,,,,,,,,,
-11030303,Néa Agathoúpoli,Pieria,204,,,,,,,,,,,,,,,,,,
+11030303,Néa Agathoúpoli,Pieria,204,,,140,SKG,140,SKG,,,140,SKG,140,SKG,,bus ΚΤΕΛ : Athens → Thessaloniki,bus ΚΤΕΛ : Athens → Thessaloniki,,bus ΚΤΕΛ : Athens → Thessaloniki,bus ΚΤΕΛ : Athens → Thessaloniki
 11030304,Palaió Eleftherochóri,Pieria,377,,,,,,,,,,,,,,,,,,
 11030401,Kítros,Pieria,1085,,,,,,,,,,,,,,,,,,
 11030402,Alónia,Pieria,508,,,,,,,,,,,,,,,,,,
@@ -633,7 +633,7 @@ code,name,province,population,y1_min,y1_airport,y2_min,y2_airport,y3_min,y3_airp
 18010607,Mázia,Ioannina,155,,,,,,,,,,,,,,,,,,
 18010608,Perívleptos,Ioannina,391,,,,,73,IOA,,,,,73,IOA,,,,,,
 18010609,Σπόθων,Ioannina,0,,,,,,,,,,,,,,,,,,
-18020101,Prámanta,Ioannina,1514,,,,,,,,,,,,,,,,,,
+18020101,Prámanta,Ioannina,1514,,,,,96,IOA,,,,,96,IOA,,,bus KTEL: IOANNINA → PRAMANTA,,,bus KTEL: IOANNINA → PRAMANTA
 18020102,Ampelochóri,Ioannina,107,,,,,,,,,,,,,,,,,,
 18020103,Raftanaíoi,Ioannina,138,,,,,,,,,,,,,,,,,,
 14030511,Dicheímarro,"Grevena, Kozani",40,,,,,,,,,,,,,,,,,,
@@ -705,13 +705,13 @@ code,name,province,population,y1_min,y1_airport,y2_min,y2_airport,y3_min,y3_airp
 12020201,Palaiokómi,Serres,1195,,,,,,,,,,,,,,,,,,
 18020201,Vathýpedo,Ioannina,89,,,,,,,,,,,,,,,,,,
 18020301,Kalarrýtes,Ioannina,236,,,,,,,,,,,,,,,,,,
-18020401,Kaléntzi,Ioannina,336,,,,,,,,,,,,,,,,,,
-18020402,Aetorráchi,Ioannina,101,,,,,,,,,,,,,,,,,,
+18020401,Kaléntzi,Ioannina,336,,,,,90,IOA,,,,,90,IOA,,,bus KTEL: IOANNINA → PRAMANTA,,,bus KTEL: IOANNINA → PRAMANTA
+18020402,Aetorráchi,Ioannina,101,,,,,89,IOA,,,,,89,IOA,,,bus KTEL: IOANNINA → PRAMANTA,,,bus KTEL: IOANNINA → PRAMANTA
 18020403,Ellinikó,Ioannina,314,,,,,,,,,,,,,,,,,,
-18020404,Korítiani,Ioannina,37,,,,,,,,,,,,,,,,,,
+18020404,Korítiani,Ioannina,37,,,,,95,IOA,,,,,95,IOA,,,bus KTEL: IOANNINA → PRAMANTA,,,bus KTEL: IOANNINA → PRAMANTA
 18020405,Monolíthi,Ioannina,156,,,,,,,,,,,,,,,,,,
 18020406,Pigádia,Ioannina,68,,,,,,,,,,,,,,,,,,
-18020407,Plaísia,Ioannina,118,,,,,,,,,,,,,,,,,,
+18020407,Plaísia,Ioannina,118,,,,,89,IOA,,,,,89,IOA,,,bus KTEL: IOANNINA → PRAMANTA,,,bus KTEL: IOANNINA → PRAMANTA
 18020408,Platanoússa,Ioannina,379,,,,,,,,,,,,,,,,,,
 18020409,Fortósi,Ioannina,83,,,,,,,,,,,,,,,,,,
 18020501,Matsoúki,Ioannina,274,,,,,,,,,,,,,,,,,,
@@ -724,7 +724,7 @@ code,name,province,population,y1_min,y1_airport,y2_min,y2_airport,y3_min,y3_airp
 18020706,Petrovoúni,Ioannina,87,,,,,,,,,,,,,,,,,,
 18020707,Potistiká,Ioannina,64,,,,,,,,,,,,,,,,,,
 18020708,Prosílio,Ioannina,79,,,,,,,,,,,,,,,,,,
-18030101,Agía Kyriakí,Ioannina,208,,,,,,,,,,,,,,,,,,
+18030101,Agía Kyriakí,Ioannina,208,,,,,77,IOA,,,,,77,IOA,,,bus KTEL: IOANNINA → ARTA,,,bus KTEL: IOANNINA → ARTA
 18030102,Avgó,Ioannina,247,,,,,,,,,,,,,,,,,,
 18030103,Agía Triáda,Ioannina,63,,,,,,,,,,,,,,,,,,
 18030104,Varlaám,Ioannina,69,,,,,,,,,,,,,,,,,,
@@ -796,7 +796,7 @@ code,name,province,population,y1_min,y1_airport,y2_min,y2_airport,y3_min,y3_airp
 18030108,Kouklési,Ioannina,199,,,,,,,,,,,,,,,,,,
 18030109,Kryfovó,Ioannina,272,,,,,,,,,,,,,,,,,,
 18030110,Meliá,Ioannina,51,,,,,,,,,,,,,,,,,,
-18030111,Néa Mousiotítsa,Ioannina,468,,,,,,,,,,,,,,,,,,
+18030111,Néa Mousiotítsa,Ioannina,468,,,,,100,IOA,,,,,100,IOA,,,bus KTEL: IOANNINA → ARTA,,,bus KTEL: IOANNINA → ARTA
 18030112,Myrodáfni,Ioannina,59,,,,,,,,,,,,,,,,,,
 18030113,Pérdika,Ioannina,121,,,,,,,,,,,,,,,,,,
 18030114,Pestá,Ioannina,81,,,,,,,,,,,,,,,,,,
@@ -905,7 +905,7 @@ code,name,province,population,y1_min,y1_airport,y2_min,y2_airport,y3_min,y3_airp
 15010107,Kalóchi,"Grevena, Kozani",81,,,,,,,,,,,,,,,,,,
 15010108,Kyrakalí,"Grevena, Kozani",109,,,,,,,,,,,,,,,,,,
 15010109,Megálo Seiríni,"Grevena, Kozani",405,,,,,,,,,,,,,,,,,,
-15010110,Myrsína,"Grevena, Kozani",294,,,,,175,KZI,,,,,175,KZI,,,,,,
+15010110,Myrsína,"Grevena, Kozani",294,,,,,165,IOA,,,,,165,IOA,,,bus KTEL: IOANNINA → THESSALONIKI,,,bus KTEL: IOANNINA → THESSALONIKI
 15010111,Rodiá,"Grevena, Kozani",151,,,,,,,,,,,,,,,,,,
 15010112,Sýdendro,"Grevena, Kozani",155,,,,,,,,,,,,,,,,,,
 15010113,Fellí,"Grevena, Kozani",799,,,,,,,,,,,,,,,,,,
@@ -925,7 +925,7 @@ code,name,province,population,y1_min,y1_airport,y2_min,y2_airport,y3_min,y3_airp
 15010404,Palaiochóri,"Grevena, Kozani",188,,,,,,,,,,,,,,,,,,
 15010405,Pontiní,"Grevena, Kozani",166,,,,,,,,,,,,,,,,,,
 08020406,Plátanos,Imathia,675,,,,,,,,,,,,,,,,,,
-08020407,Prasináda,Imathia,498,,,,,,,,,,,,,,,,,,
+08020407,Prasináda,Imathia,498,,,163,SKG,163,SKG,,,163,SKG,163,SKG,,bus KTEL: IOANNINA → THESSALONIKI,bus KTEL: IOANNINA → THESSALONIKI,,bus KTEL: IOANNINA → THESSALONIKI,bus KTEL: IOANNINA → THESSALONIKI
 08020408,Tríkala,Imathia,1124,,,,,,,,,,,,,,,,,,
 08030101,Náousa,Imathia,18049,,,,,,,,,,,,,,,,,,
 08030102,Arkochóri,Imathia,202,,,,,,,,,,,,,,,,,,
@@ -972,20 +972,20 @@ code,name,province,population,y1_min,y1_airport,y2_min,y2_airport,y3_min,y3_airp
 18030414,Seníko,Ioannina,82,,,,,,,,,,,,,,,,,,
 18030415,Platánia,Ioannina,51,,,,,,,,,,,,,,,,,,
 18040101,Asprángeloi,Ioannina,159,,,,,,,,,,,,,,,,,,
-18040102,Ágios Minás,Ioannina,36,,,,,,,,,,,,,,,,,,
-18040103,Áno Pediná,Ioannina,106,,,,,,,,,,,,,,,,,,
-18040104,Arísti,Ioannina,142,,,,,,,,,,,,,,,,,,
-18040105,Vítsa,Ioannina,82,,,,,,,,,,,,,,,,,,
+18040102,Ágios Minás,Ioannina,36,,,,,94,IOA,,,,,94,IOA,,,bus KTEL: IOANNINA → PAPIGKO,,,bus KTEL: IOANNINA → PAPIGKO
+18040103,Áno Pediná,Ioannina,106,,,,,85,IOA,,,,,85,IOA,,,bus KTEL: IOANNINA → MONODENDRI,,,bus KTEL: IOANNINA → MONODENDRI
+18040104,Arísti,Ioannina,142,,,,,92,IOA,,,,,92,IOA,,,bus KTEL: IOANNINA → PAPIGKO,,,bus KTEL: IOANNINA → PAPIGKO
+18040105,Vítsa,Ioannina,82,,,,,79,IOA,,,,,79,IOA,,,bus KTEL: IOANNINA → MONODENDRI,,,bus KTEL: IOANNINA → MONODENDRI
 18040106,Dikórfo,Ioannina,38,,,,,,,,,,,,,,,,,,
 18040107,Dílofo,Ioannina,13,,,,,,,,,,,,,,,,,,
 18040108,Dipótamo,Ioannina,34,,,,,,,,,,,,,,,,,,
 18040109,Eláti,Ioannina,57,,,,,,,,,,,,,,,,,,
-18040110,Elafótopos,Ioannina,114,,,,,,,,,,,,,,,,,,
+18040110,Elafótopos,Ioannina,114,,,,,89,IOA,,,,,89,IOA,,,bus KTEL: IOANNINA → MONODENDRI,,,bus KTEL: IOANNINA → MONODENDRI
 18040111,Kaloutás,Ioannina,16,,,,,,,,,,,,,,,,,,
-18040112,Káto Pediná,Ioannina,68,,,,,,,,,,,,,,,,,,
+18040112,Káto Pediná,Ioannina,68,,,,,85,IOA,,,,,85,IOA,,,bus KTEL: IOANNINA → MONODENDRI,,,bus KTEL: IOANNINA → MONODENDRI
 18040113,Manassís,Ioannina,26,,,,,,,,,,,,,,,,,,
-18040114,Mesovoúni,Ioannina,35,,,,,,,,,,,,,,,,,,
-18040115,Monodéndri,Ioannina,133,,,,,,,,,,,,,,,,,,
+18040114,Mesovoúni,Ioannina,35,,,,,95,IOA,,,,,95,IOA,,,bus KTEL: IOANNINA → PAPIGKO,,,bus KTEL: IOANNINA → PAPIGKO
+18040115,Monodéndri,Ioannina,133,,,,,82,IOA,,,,,82,IOA,,,bus KTEL: IOANNINA → MONODENDRI,,,bus KTEL: IOANNINA → MONODENDRI
 18040201,Demáti,Ioannina,221,,,,,,,,,,,,,,,,,,
 18040202,Agía Paraskeví,Ioannina,0,,,,,,,,,,,,,,,,,,
 18040203,Anthrakítis,Ioannina,49,,,,,,,,,,,,,,,,,,
@@ -1066,14 +1066,14 @@ code,name,province,population,y1_min,y1_airport,y2_min,y2_airport,y3_min,y3_airp
 18040214,Trísteno,Ioannina,55,,,,,,,,,,,,,,,,,,
 18040215,Flampourári,Ioannina,63,,,,,,,,,,,,,,,,,,
 18040301,Vovoúsa,Ioannina,132,,,,,,,,,,,,,,,,,,
-18040401,Pápigkon,Ioannina,223,,,,,,,,,,,,,,,,,,
-18040501,Tsepélovo,Ioannina,220,,,,,,,,,,,,,,,,,,
+18040401,Pápigkon,Ioannina,223,,,,,95,IOA,,,,,95,IOA,,,bus KTEL: IOANNINA → PAPIGKO,,,bus KTEL: IOANNINA → PAPIGKO
+18040501,Tsepélovo,Ioannina,220,,,,,86,IOA,,,,,86,IOA,,,bus KTEL: IOANNINA → SKAMNELI,,,bus KTEL: IOANNINA → SKAMNELI
 18040502,Vradéto,Ioannina,22,,,,,,,,,,,,,,,,,,
 18040503,Vrysochóri,Ioannina,82,,,,,,,,,,,,,,,,,,
 18040504,Iliochóri,Ioannina,35,,,,,,,,,,,,,,,,,,
-18040505,Kapésovo,Ioannina,30,,,,,,,,,,,,,,,,,,
+18040505,Kapésovo,Ioannina,30,,,,,81,IOA,,,,,81,IOA,,,bus KTEL: IOANNINA → SKAMNELI,,,bus KTEL: IOANNINA → SKAMNELI
 18040506,Kípoi,Ioannina,96,,,,,,,,,,,,,,,,,,
-18040507,Koukoúli,Ioannina,67,,,,,,,,,,,,,,,,,,
+18040507,Koukoúli,Ioannina,67,,,,,84,IOA,,,,,84,IOA,,,bus KTEL: IOANNINA → SKAMNELI,,,bus KTEL: IOANNINA → SKAMNELI
 18040508,Láista,Ioannina,58,,,,,,,,,,,,,,,,,,
 15010807,Monachíti,"Grevena, Kozani",73,,,,,,,,,,,,,,,,,,
 15010808,Panórama,"Grevena, Kozani",31,,,,,,,,,,,,,,,,,,
@@ -1137,7 +1137,7 @@ code,name,province,population,y1_min,y1_airport,y2_min,y2_airport,y3_min,y3_airp
 12070401,Rodópoli,Serres,850,,,,,,,,,,,,,,,,,,
 18040509,Leptokaryá,Ioannina,43,,,,,,,,,,,,,,,,,,
 18040510,Negádes,Ioannina,33,,,,,,,,,,,,,,,,,,
-18040511,Skamnélli,Ioannina,92,,,,,,,,,,,,,,,,,,
+18040511,Skamnélli,Ioannina,92,,,,,84,IOA,,,,,84,IOA,,,bus KTEL: IOANNINA → SKAMNELI,,,bus KTEL: IOANNINA → SKAMNELI
 18040512,Fragkádes,Ioannina,69,,,,,,,,,,,,,,,,,,
 18050101,Eleoúsa,Ioannina,3536,,,,,20,IOA,,,,,20,IOA,,,,,,
 18050102,Ágios Ioánnis,Ioannina,1187,,,,,19,IOA,,,,,19,IOA,,,,,,
@@ -1156,8 +1156,8 @@ code,name,province,population,y1_min,y1_airport,y2_min,y2_airport,y3_min,y3_airp
 18050115,Petrálona,Ioannina,95,,,,,,,,,,,,,,,,,,
 18050116,Polýlofo,Ioannina,68,,,,,,,,,,,,,,,,,,
 18050117,Rodotópi,Ioannina,950,,,,,55,IOA,,,,,55,IOA,,,,,,
-18050201,Metamórfosi,Ioannina,579,,,,,,,,,,,,,,,,,,
-18050202,Asfáka,Ioannina,254,,,,,,,,,,,,,,,,,,
+18050201,Metamórfosi,Ioannina,579,,,,,70,IOA,,,,,70,IOA,,,bus KTEL: IOANNINA → KONITSA,,,bus KTEL: IOANNINA → KONITSA
+18050202,Asfáka,Ioannina,254,,,,,66,IOA,,,,,66,IOA,,,bus KTEL: IOANNINA → KONITSA,,,bus KTEL: IOANNINA → KONITSA
 18050203,Vatatádes,Ioannina,9,,,,,,,,,,,,,,,,,,
 16010201,Maniákoi,Kastoria,2612,,,,,166,KZI,,,,,166,KZI,,,,,,
 16010202,Avgí,Kastoria,129,,,,,,,,,,,,,,,,,,
@@ -1322,7 +1322,7 @@ code,name,province,population,y1_min,y1_airport,y2_min,y2_airport,y3_min,y3_airp
 18050518,Rizó,Ioannina,27,,,,,,,,,,,,,,,,,,
 18050519,Foteinó,Ioannina,16,,,,,,,,,,,,,,,,,,
 18050520,Chínka,Ioannina,130,,,,,,,,,,,,,,,,,,
-18060101,Kónitsa,Ioannina,2638,,,,,,,,,,,,,,,,,,
+18060101,Kónitsa,Ioannina,2638,,,,,114,IOA,,,,,114,IOA,,,bus KTEL: IOANNINA → KONITSA,,,bus KTEL: IOANNINA → KONITSA
 18060102,Agía Varvára,Ioannina,11,,,,,,,,,,,,,,,,,,
 18060103,Agía Paraskeví,Ioannina,118,,,,,,,,,,,,,,,,,,
 18060104,Aetopétra,Ioannina,101,,,,,,,,,,,,,,,,,,
@@ -1401,7 +1401,7 @@ code,name,province,population,y1_min,y1_airport,y2_min,y2_airport,y3_min,y3_airp
 01020214,Strofí,Rodopi,331,,,,,,,,,,,,,,,,,,
 01020301,Kéchros,Rodopi,1019,,,,,,,,,,,,,,,,,,
 01020401,Orgáni,Rodopi,1785,,,,,,,,,,,,,,,,,,
-01030101,Íasmos,Rodopi,3892,,,,,,,,,,,,,,,,,,
+01030101,Íasmos,Rodopi,3892,,,,,173,AXD,,,,,173,AXD,,,bus ΛΕΩΦ: Drama → Port of Alexandroupoli,,,bus ΛΕΩΦ: Drama → Port of Alexandroupoli
 01030102,Amvrosía,Rodopi,649,,,,,,,,,,,,,,,,,,
 01030103,Sálpi,Rodopi,433,,,,,,,,,,,,,,,,,,
 01030201,Amaxádes,Rodopi,1752,,,,,,,,,,,,,,,,,,
@@ -1637,11 +1637,11 @@ code,name,province,population,y1_min,y1_airport,y2_min,y2_airport,y3_min,y3_airp
 05020306,Kechrókampos,"Thasos, Kavala",274,,,,,,,,,,,,,,,,,,
 05020307,Makrychóri,"Thasos, Kavala",112,,,,,,,,,,,,,,,,,,
 05020308,Platamónas,"Thasos, Kavala",63,,,,,,,,,,,,,,,,,,
-01010101,Komotiní,Rodopi,54165,,,,,,,,,,,,,,,,,,
+01010101,Komotiní,Rodopi,54165,,,,,144,AXD,,,,,144,AXD,,,bus ΛΕΩΦ: Port of Alexandroupoli → Drama,,,bus ΛΕΩΦ: Port of Alexandroupoli → Drama
 01010102,Anthokhori,Rodopi,65,,,,,,,,,,,,,,,,,,
 01010103,Gratiní,Rodopi,271,,,,,,,,,,,,,,,,,,
 01010104,Thrylório,Rodopi,1912,,,,,,,,,,,,,,,,,,
-01010105,Khatísion,Rodopi,70,,,,,,,,,,,,,,,,,,
+01010105,Khatísion,Rodopi,70,,,,,155,AXD,,,,,155,AXD,,,bus KTEL: THESSALONIKI → ALEXANDROUPOLI (Express),,,bus KTEL: THESSALONIKI → ALEXANDROUPOLI (Express)
 01010106,Kálchas,Rodopi,1074,,,,,,,,,,,,,,,,,,
 01010107,Karydiá,Rodopi,338,,,,,,,,,,,,,,,,,,
 01010108,Kikídi,Rodopi,566,,,,,,,,,,,,,,,,,,
@@ -2093,7 +2093,7 @@ code,name,province,population,y1_min,y1_airport,y2_min,y2_airport,y3_min,y3_airp
 32010605,Kríni,Kerkyra,276,,,,,,,,,,,,,,,,,,
 32010606,Liapádes,Kerkyra,938,,,,,,,,,,,,,,,,,,
 32010607,Makrádes,Kerkyra,198,,,,,,,,,,,,,,,,,,
-32010608,Skriperó,Kerkyra,492,,,,,,,,,,,,,,,,,,
+32010608,Skriperó,Kerkyra,492,,,114,CFU,114,CFU,,,114,CFU,114,CFU,,bus A7: Corfu Town => Agios Georgius,bus A7: Corfu Town => Agios Georgius,,bus A7: Corfu Town => Agios Georgius,bus A7: Corfu Town => Agios Georgius
 32010701,Kokkínion,Kerkyra,566,,,135,CFU,135,CFU,,,135,CFU,135,CFU,,,,,,
 32010702,Ágios Ioánnis,Kerkyra,1541,,,92,CFU,92,CFU,,,92,CFU,92,CFU,,,,,,
 32010703,Áfra,Kerkyra,1292,,,124,CFU,124,CFU,,,124,CFU,124,CFU,,,,,,
@@ -2171,7 +2171,7 @@ code,name,province,population,y1_min,y1_airport,y2_min,y2_airport,y3_min,y3_airp
 38060506,Miliá,Aitoloakarnania,29,,,,,,,,,,,,,,,,,,
 38060507,Paliópyrgos,Aitoloakarnania,161,,,,,,,,,,,,,,,,,,
 38060508,Pokísta,Aitoloakarnania,68,,,,,,,,,,,,,,,,,,
-32010707,Kompítsion,Kerkyra,704,,,,,,,,,,,,,,,,,,
+32010707,Kompítsion,Kerkyra,704,,,97,CFU,97,CFU,,,97,CFU,97,CFU,,bus 11 Pelekas - Town (San Rocco),bus 11 Pelekas - Town (San Rocco),,bus 11 Pelekas - Town (San Rocco),bus 11 Pelekas - Town (San Rocco)
 32010708,Mármaron,Kerkyra,185,,,102,CFU,102,CFU,,,102,CFU,102,CFU,,,,,,
 32010709,Pélekas,Kerkyra,647,,,121,CFU,121,CFU,,,121,CFU,121,CFU,,,,,,
 32010710,Sinarádes,Kerkyra,722,,,134,CFU,134,CFU,,,134,CFU,134,CFU,,,,,,
@@ -2194,7 +2194,7 @@ code,name,province,population,y1_min,y1_airport,y2_min,y2_airport,y3_min,y3_airp
 32020110,Sfakerá,Kerkyra,702,,,,,,,,,,,,,,,,,,
 32020201,Agrós,Kerkyra,334,,,,,,,,,,,,,,,,,,
 32020202,Ágios Athanásios,Kerkyra,159,,,,,,,,,,,,,,,,,,
-32020203,Arkadádes,Kerkyra,97,,,,,,,,,,,,,,,,,,
+32020203,Arkadádes,Kerkyra,97,,,119,CFU,119,CFU,,,119,CFU,119,CFU,,bus A7: Corfu Town => Agios Georgius,bus A7: Corfu Town => Agios Georgius,,bus A7: Corfu Town => Agios Georgius,bus A7: Corfu Town => Agios Georgius
 32020204,Armenádes,Kerkyra,164,,,,,,,,,,,,,,,,,,
 37030202,Ágios Konstantínos,Achaia,209,,,,,,,,,,,,,,,,,,
 37030203,Apideóna,Achaia,314,,,,,,,,,,,,,,,,,,
@@ -2268,7 +2268,7 @@ code,name,province,population,y1_min,y1_airport,y2_min,y2_airport,y3_min,y3_airp
 32020206,Dáfni,Kerkyra,232,,,,,,,,,,,,,,,,,,
 32020207,Drosáton,Kerkyra,127,,,,,,,,,,,,,,,,,,
 32020208,Kavvadádes,Kerkyra,633,,,,,,,,,,,,,,,,,,
-32020209,Kastellánoi,Kerkyra,93,,,,,,,,,,,,,,,,,,
+32020209,Kastellánoi,Kerkyra,93,,,119,CFU,119,CFU,,,119,CFU,119,CFU,,bus A7: Corfu Town => Agios Georgius,bus A7: Corfu Town => Agios Georgius,,bus A7: Corfu Town => Agios Georgius,bus A7: Corfu Town => Agios Georgius
 32020210,Mesariá,Kerkyra,192,,,,,,,,,,,,,,,,,,
 32020211,Agios Georgis,Kerkyra,394,,,,,,,,,,,,,,,,,,
 32020212,Rachtádes,Kerkyra,120,,,,,,,,,,,,,,,,,,
@@ -2383,7 +2383,7 @@ code,name,province,population,y1_min,y1_airport,y2_min,y2_airport,y3_min,y3_airp
 32040003,Longós,Kerkyra,267,,,,,,,,,,,,,,,,,,
 32040004,Magaziá,Kerkyra,316,,,,,,,,,,,,,,,,,,
 33010101,Zakynthos,Zakynthos,9760,,,,,56,ZTH,,,56,ZTH,56,ZTH,,,,,,
-33010102,Ambelókipoi,Zakynthos,2082,,,,,,,,,,,,,,,,,,
+33010102,Ambelókipoi,Zakynthos,2082,,,,,90,ZTH,,,90,ZTH,90,ZTH,,,bus Zakynthos-Kalamaki-Laganas,,bus Zakynthos-Kalamaki-Laganas,bus Zakynthos-Kalamaki-Laganas
 33010103,Argási,Zakynthos,1379,,,,,131,ZTH,,,131,ZTH,131,ZTH,,,,,,
 37040116,Chrysopigí,Achaia,113,,,,,,,,,,,,,,,,,,
 37040201,Kaléntzi,Achaia,276,,,,,,,,,,,,,,,,,,
@@ -3087,7 +3087,7 @@ code,name,province,population,y1_min,y1_airport,y2_min,y2_airport,y3_min,y3_airp
 18080104,Dolianá,Ioannina,426,,,,,,,,,,,,,,,,,,
 18080105,Káto Ravénia,Ioannina,92,,,,,,,,,,,,,,,,,,
 18080106,Mavrovoúni,Ioannina,19,,,,,,,,,,,,,,,,,,
-18080107,Negrádes,Ioannina,94,,,,,,,,,,,,,,,,,,
+18080107,Negrádes,Ioannina,94,,,,,81,IOA,,,,,81,IOA,,,bus KTEL: IOANNINA → PAPIGKO,,,bus KTEL: IOANNINA → PAPIGKO
 18080108,Chrysorráchi,Ioannina,114,,,,,,,,,,,,,,,,,,
 18080201,Parakálamos,Ioannina,864,,,,,,,,,,,,,,,,,,
 18080202,Aretí,Ioannina,51,,,,,,,,,,,,,,,,,,
@@ -3173,7 +3173,7 @@ code,name,province,population,y1_min,y1_airport,y2_min,y2_airport,y3_min,y3_airp
 18080406,Kastaní,Ioannina,83,,,,,,,,,,,,,,,,,,
 18080407,Kerásovo,Ioannina,63,,,,,,,,,,,,,,,,,,
 18080408,Kryonéri,Ioannina,101,,,,,,,,,,,,,,,,,,
-18080409,Ktísmata,Ioannina,133,,,,,,,,,,,,,,,,,,
+18080409,Ktísmata,Ioannina,133,,,,,118,IOA,,,,,118,IOA,,,bus IRS: IOANNINA → GIROKASTER,,,bus IRS: IOANNINA → GIROKASTER
 18080410,Mavrópoulo,Ioannina,75,,,,,,,,,,,,,,,,,,
 18080411,Xiróvalto,Ioannina,37,,,,,,,,,,,,,,,,,,
 18080412,Peristéri,Ioannina,30,,,,,,,,,,,,,,,,,,
@@ -3252,7 +3252,7 @@ code,name,province,population,y1_min,y1_airport,y2_min,y2_airport,y3_min,y3_airp
 18080602,Doló,Ioannina,39,,,,,,,,,,,,,,,,,,
 18080603,Drymádes,Ioannina,27,,,,,,,,,,,,,,,,,,
 18080604,Stavroskiádi,Ioannina,42,,,,,,,,,,,,,,,,,,
-19010101,Árta,"Arta, Preveza",24079,,,,,,,,,,,,,,,,,,
+19010101,Árta,"Arta, Preveza",24079,,,,,145,IOA,,,,,145,IOA,,,bus KTEL: IOANNINA → ARTA,,,bus KTEL: IOANNINA → ARTA
 19010102,Keramátes,"Arta, Preveza",441,,,,,,,,,,,,,,,,,,
 19010103,Kostakioí,"Arta, Preveza",2186,,,,,,,,,,,,,,,,,,
 19010104,Limíni,"Arta, Preveza",293,,,,,,,,,,,,,,,,,,
@@ -3292,14 +3292,14 @@ code,name,province,population,y1_min,y1_airport,y2_min,y2_airport,y3_min,y3_airp
 22040507,Niámata,Larisa,94,,,,,,,,,,,,,,,,,,
 22040508,Omorfochóri,Larisa,777,,,,,,,,,,,,,,,,,,
 26010805,Megárchis,"Karditsa, Trikala",848,,,,,,,,,,,,,,,,,,
-26020101,Kalampáka,"Karditsa, Trikala",8573,,,,,,,,,,,,,,,,,,
+26020101,Kalampáka,"Karditsa, Trikala",8573,,,,,153,IOA,,,,,153,IOA,,,bus KTEL: IOANNINA → TRIKALA,,,bus KTEL: IOANNINA → TRIKALA
 26020102,Ávra,"Karditsa, Trikala",377,,,,,,,,,,,,,,,,,,
 26020103,Vlacháva,"Karditsa, Trikala",169,,,,,,,,,,,,,,,,,,
 26020104,Diáva,"Karditsa, Trikala",648,,,,,,,,,,,,,,,,,,
 26020105,Kastráki,"Karditsa, Trikala",1023,,,,,,,,,,,,,,,,,,
 26020106,Krýa Vrýsi,"Karditsa, Trikala",164,,,,,,,,,,,,,,,,,,
-26020107,Megáli Kerasiá,"Karditsa, Trikala",137,,,,,,,,,,,,,,,,,,
-26020108,Orthovoúni,"Karditsa, Trikala",66,,,,,,,,,,,,,,,,,,
+26020107,Megáli Kerasiá,"Karditsa, Trikala",137,,,,,138,IOA,,,,,138,IOA,,,bus KTEL: IOANNINA → TRIKALA,,,bus KTEL: IOANNINA → TRIKALA
+26020108,Orthovoúni,"Karditsa, Trikala",66,,,,,135,IOA,,,,,135,IOA,,,bus KTEL: IOANNINA → TRIKALA,,,bus KTEL: IOANNINA → TRIKALA
 26020109,Sarakína,"Karditsa, Trikala",335,,,,,,,,,,,,,,,,,,
 26020201,Kallirói,"Karditsa, Trikala",55,,,,,,,,,,,,,,,,,,
 26020202,Agía Paraskeví,"Karditsa, Trikala",30,,,,,,,,,,,,,,,,,,
@@ -3340,12 +3340,12 @@ code,name,province,population,y1_min,y1_airport,y2_min,y2_airport,y3_min,y3_airp
 19010406,Rodavgí,"Arta, Preveza",417,,,,,,,,,,,,,,,,,,
 19010407,Skoúpa,"Arta, Preveza",113,,,,,,,,,,,,,,,,,,
 19010408,Faneroméni,"Arta, Preveza",21,,,,,,,,,,,,,,,,,,
-19010501,Chalkiádes,"Arta, Preveza",1330,,,,,,,,,,,,,,,,,,
+19010501,Chalkiádes,"Arta, Preveza",1330,,,,,142,IOA,,,,,142,IOA,,,bus KTEL: IOANNINA → ARTA,,,bus KTEL: IOANNINA → ARTA
 19010502,Ágios Spyrídon,"Arta, Preveza",1044,,,,,,,,,,,,,,,,,,
-19010503,Kalamiá,"Arta, Preveza",934,,,,,,,,,,,,,,,,,,
+19010503,Kalamiá,"Arta, Preveza",934,,,,,139,IOA,,,,,139,IOA,,,bus KTEL: IOANNINA → ARTA,,,bus KTEL: IOANNINA → ARTA
 19010504,Kalóvatos,"Arta, Preveza",513,,,,,,,,,,,,,,,,,,
 19010505,Kirkizátes,"Arta, Preveza",775,,,,,,,,,,,,,,,,,,
-19010506,Rókka,"Arta, Preveza",564,,,,,,,,,,,,,,,,,,
+19010506,Rókka,"Arta, Preveza",564,,,,,169,IOA,,,,,169,IOA,,,bus Κομπότι-Χαλκιάδες,,,bus Κομπότι-Χαλκιάδες
 19020101,Áno Kalentíni,"Arta, Preveza",453,,,,,,,,,,,,,,,,,,
 19020102,Velentzikó,"Arta, Preveza",199,,,,,,,,,,,,,,,,,,
 19020103,Dichomoíri,"Arta, Preveza",294,,,,,,,,,,,,,,,,,,
@@ -3388,16 +3388,16 @@ code,name,province,population,y1_min,y1_airport,y2_min,y2_airport,y3_min,y3_airp
 26020504,Kalogrianí,"Karditsa, Trikala",83,,,,,,,,,,,,,,,,,,
 26020505,Palaiochóri,"Karditsa, Trikala",77,,,,,,,,,,,,,,,,,,
 26020506,Chrysomiliá,"Karditsa, Trikala",482,,,,,,,,,,,,,,,,,,
-26020601,Panagía,"Karditsa, Trikala",197,,,,,,,,,,,,,,,,,,
-26020602,Korydallós,"Karditsa, Trikala",104,,,,,,,,,,,,,,,,,,
-26020603,Malakási,"Karditsa, Trikala",134,,,,,,,,,,,,,,,,,,
+26020601,Panagía,"Karditsa, Trikala",197,,,,,121,IOA,,,,,121,IOA,,,bus KTEL: IOANNINA → TRIKALA,,,bus KTEL: IOANNINA → TRIKALA
+26020602,Korydallós,"Karditsa, Trikala",104,,,,,118,IOA,,,,,118,IOA,,,bus KTEL: IOANNINA → TRIKALA,,,bus KTEL: IOANNINA → TRIKALA
+26020603,Malakási,"Karditsa, Trikala",134,,,,,114,IOA,,,,,114,IOA,,,bus KTEL: IOANNINA → TRIKALA,,,bus KTEL: IOANNINA → TRIKALA
 26020604,Péfki,"Karditsa, Trikala",65,,,,,,,,,,,,,,,,,,
-26020605,Trygóna,"Karditsa, Trikala",112,,,,,,,,,,,,,,,,,,
+26020605,Trygóna,"Karditsa, Trikala",112,,,,,125,IOA,,,,,125,IOA,,,bus KTEL: IOANNINA → TRIKALA,,,bus KTEL: IOANNINA → TRIKALA
 26020701,Koniskós,"Karditsa, Trikala",185,,,,,,,,,,,,,,,,,,
 26020702,Gerakári,"Karditsa, Trikala",85,,,,,,,,,,,,,,,,,,
 26020703,Kallithéa,"Karditsa, Trikala",32,,,,,,,,,,,,,,,,,,
 28050203,Kókkinon,Voiotia,617,,,,,,,,,,,,,,,,,,
-28060101,Schimatári,Voiotia,4723,,,,,,,,,,,,,,,,,,
+28060101,Schimatári,Voiotia,4723,132,ATH,132,ATH,132,ATH,132,ATH,132,ATH,132,ATH,bus ΚΤΕΛ : Athens → Thessaloniki,bus ΚΤΕΛ : Athens → Thessaloniki,bus ΚΤΕΛ : Athens → Thessaloniki,bus ΚΤΕΛ : Athens → Thessaloniki,bus ΚΤΕΛ : Athens → Thessaloniki,bus ΚΤΕΛ : Athens → Thessaloniki
 28060201,Pýli,Voiotia,629,,,,,,,,,,,,,,,,,,
 28060202,Dáfni,Voiotia,72,,,,,,,,,,,,,,,,,,
 28060203,Skoúrta,Voiotia,740,,,,,,,,,,,,,,,,,,
@@ -3434,7 +3434,7 @@ code,name,province,population,y1_min,y1_airport,y2_min,y2_airport,y3_min,y3_airp
 19030110,Mesoúnta,"Arta, Preveza",139,,,,,,,,,,,,,,,,,,
 19030111,Palaiokátouno,"Arta, Preveza",415,,,,,,,,,,,,,,,,,,
 19030112,Tetrákomo,"Arta, Preveza",288,,,,,,,,,,,,,,,,,,
-19030201,Ágnanta,"Arta, Preveza",449,,,,,,,,,,,,,,,,,,
+19030201,Ágnanta,"Arta, Preveza",449,,,,,99,IOA,,,,,99,IOA,,,bus KTEL: IOANNINA → PRAMANTA,,,bus KTEL: IOANNINA → PRAMANTA
 19030202,Áno Graikikó,"Arta, Preveza",271,,,,,,,,,,,,,,,,,,
 22060101,Týrnavos,Larisa,11210,,,,,,,,,,,,,,,,,,
 22060102,Argyropoúli,Larisa,1311,,,,,,,,,,,,,,,,,,
@@ -3499,7 +3499,7 @@ code,name,province,population,y1_min,y1_airport,y2_min,y2_airport,y3_min,y3_airp
 29020111,Politiká,Evvoia,1287,,,,,,,,,,,,,,,,,,
 19030203,Katarráktis,"Arta, Preveza",314,,,,,,,,,,,,,,,,,,
 19030204,Koukkoúlia,"Arta, Preveza",76,,,,,,,,,,,,,,,,,,
-19030205,Ktistádes,"Arta, Preveza",191,,,,,,,,,,,,,,,,,,
+19030205,Ktistádes,"Arta, Preveza",191,,,,,94,IOA,,,,,94,IOA,,,bus KTEL: IOANNINA → PRAMANTA,,,bus KTEL: IOANNINA → PRAMANTA
 19030206,Lepianá,"Arta, Preveza",159,,,,,,,,,,,,,,,,,,
 19030207,Mikrospiliá,"Arta, Preveza",163,,,,,,,,,,,,,,,,,,
 19030208,Rámia,"Arta, Preveza",237,,,,,,,,,,,,,,,,,,
@@ -3676,7 +3676,7 @@ code,name,province,population,y1_min,y1_airport,y2_min,y2_airport,y3_min,y3_airp
 20010502,Argyrótopos,Thesprotia,243,,,,,,,,,,,,,,,,,,
 20010503,Sývota,Thesprotia,1089,,,,,,,,,,,,,,,,,,
 20010504,Faskomiliá,Thesprotia,454,,,,,,,,,,,,,,,,,,
-20020101,Paramythiá,Thesprotia,2608,,,,,,,,,,,,,,,,,,
+20020101,Paramythiá,Thesprotia,2608,,,,,101,IOA,,,,,101,IOA,,,bus KTEL: IGOUMENITSA → IOANNINA,,,bus KTEL: IGOUMENITSA → IOANNINA
 20020102,Agía Kyriakí,Thesprotia,17,,,,,,,,,,,,,,,,,,
 20020103,Ampeliá,Thesprotia,139,,,,,,,,,,,,,,,,,,
 20020104,Kaḯtsa,Thesprotia,220,,,,,,,,,,,,,,,,,,
@@ -3685,7 +3685,7 @@ code,name,province,population,y1_min,y1_airport,y2_min,y2_airport,y3_min,y3_airp
 20020107,Kallithéa,Thesprotia,112,,,,,,,,,,,,,,,,,,
 20020108,Karvounári,Thesprotia,437,,,,,,,,,,,,,,,,,,
 20020109,Karyóti,Thesprotia,265,,,,,,,,,,,,,,,,,,
-20020110,Krystallopigí,Thesprotia,303,,,,,,,,,,,,,,,,,,
+20020110,Krystallopigí,Thesprotia,303,,,,,108,IOA,,,,,108,IOA,,,bus KTEL: IGOUMENITSA → IOANNINA,,,bus KTEL: IGOUMENITSA → IOANNINA
 20020111,Neochóri,Thesprotia,421,,,,,,,,,,,,,,,,,,
 20020112,Xirólofos,Thesprotia,277,,,,,,,,,,,,,,,,,,
 20020113,Pagkráti,Thesprotia,169,,,,,,,,,,,,,,,,,,
@@ -4045,11 +4045,11 @@ code,name,province,population,y1_min,y1_airport,y2_min,y2_airport,y3_min,y3_airp
 21010308,Stefáni,"Arta, Preveza",379,,,,,,,,,,,,,,,,,,
 21010309,Tríkastro,"Arta, Preveza",11,,,,,,,,,,,,,,,,,,
 21010310,Oropós,"Arta, Preveza",1127,,,,,,,,,,,,,,,,,,
-21020101,Filippiáda,"Arta, Preveza",5207,,,,,,,,,,,,,,,,,,
+21020101,Filippiáda,"Arta, Preveza",5207,,,,,130,IOA,,,,,130,IOA,,,bus KTEL: IOANNINA → ARTA,,,bus KTEL: IOANNINA → ARTA
 21020102,Ágios Geórgios,"Arta, Preveza",499,,,,,,,,,,,,,,,,,,
 21020103,Gymnótopos,"Arta, Preveza",282,,,,,,,,,,,,,,,,,,
 21020104,Dryófyto,"Arta, Preveza",185,,,,,,,,,,,,,,,,,,
-21020105,Kerasóna,"Arta, Preveza",351,,,,,,,,,,,,,,,,,,
+21020105,Kerasóna,"Arta, Preveza",351,,,,,113,IOA,,,,,113,IOA,,,bus KTEL: IOANNINA → ARTA,,,bus KTEL: IOANNINA → ARTA
 23060105,Anógeio,"Karditsa, Trikala",72,,,,,,,,,,,,,,,,,,
 23060106,Yefíria,"Karditsa, Trikala",360,,,,,,,,,,,,,,,,,,
 23060107,Dasochóri,"Karditsa, Trikala",266,,,,,,,,,,,,,,,,,,
@@ -4112,9 +4112,9 @@ code,name,province,population,y1_min,y1_airport,y2_min,y2_airport,y3_min,y3_airp
 30010104,Áyios Nikólaos,Evrytania,265,,,,,,,,,,,,,,,,,,
 30010105,Voútiron,Evrytania,73,,,,,,,,,,,,,,,,,,
 30010106,Kalesménon,Evrytania,101,,,,,,,,,,,,,,,,,,
-21020106,Kleisoúra,"Arta, Preveza",168,,,,,,,,,,,,,,,,,,
+21020106,Kleisoúra,"Arta, Preveza",168,,,,,110,IOA,,,,,110,IOA,,,bus KTEL: IOANNINA → ARTA,,,bus KTEL: IOANNINA → ARTA
 21020107,Néa Kerasoúnta,"Arta, Preveza",881,,,,,,,,,,,,,,,,,,
-21020108,Panagía,"Arta, Preveza",316,,,,,,,,,,,,,,,,,,
+21020108,Panagía,"Arta, Preveza",316,,,,,111,IOA,,,,,111,IOA,,,bus KTEL: IOANNINA → ARTA,,,bus KTEL: IOANNINA → ARTA
 21020109,Pétra,"Arta, Preveza",308,,,,,,,,,,,,,,,,,,
 21020110,Romiá,"Arta, Preveza",128,,,,,,,,,,,,,,,,,,
 21020201,Gorgómylos,"Arta, Preveza",522,,,,,,,,,,,,,,,,,,
@@ -4364,17 +4364,17 @@ code,name,province,population,y1_min,y1_airport,y2_min,y2_airport,y3_min,y3_airp
 18060412,Chioniádes,Ioannina,20,,,,,,,,,,,,,,,,,,
 18060501,Foúrka,Ioannina,56,,,,,,,,,,,,,,,,,,
 18070101,Metsovo,Ioannina,2337,,,,,,,,,,,,,,,,,,
-18070102,Anílio,Ioannina,548,,,,,,,,,,,,,,,,,,
+18070102,Anílio,Ioannina,548,,,,,101,IOA,,,,,101,IOA,,,bus KTEL: IOANNINA → TRIKALA,,,bus KTEL: IOANNINA → TRIKALA
 18070103,Anthochóri,Ioannina,167,,,,,,,,,,,,,,,,,,
 18070104,Votonósi,Ioannina,202,,,,,,,,,,,,,,,,,,
-18070201,Análipsi,Ioannina,214,,,,,,,,,,,,,,,,,,
+18070201,Análipsi,Ioannina,214,,,,,85,IOA,,,,,85,IOA,,,bus KTEL: IOANNINA → TRIKALA,,,bus KTEL: IOANNINA → TRIKALA
 18070202,Megáli Gótista,Ioannina,275,,,,,,,,,,,,,,,,,,
 18070203,Megálo Peristéri,Ioannina,343,,,,,,,,,,,,,,,,,,
 18070204,Mikrí Gótista,Ioannina,206,,,,,,,,,,,,,,,,,,
 18070205,Sítsaina,Ioannina,103,,,,,,,,,,,,,,,,,,
 18070206,Chrysovítsa,Ioannina,726,,,,,,,,,,,,,,,,,,
 18070301,Miliá,Ioannina,311,,,,,,,,,,,,,,,,,,
-18080101,Kalpáki,Ioannina,553,,,,,,,,,,,,,,,,,,
+18080101,Kalpáki,Ioannina,553,,,,,89,IOA,,,,,89,IOA,,,bus KTEL: IOANNINA → KONITSA,,,bus KTEL: IOANNINA → KONITSA
 18080102,Áno Ravénia,Ioannina,130,,,,,,,,,,,,,,,,,,
 22020302,Amygdalí,Larisa,367,,,,,,,,,,,,,,,,,,
 22020303,Anatolí,Larisa,206,,,,,,,,,,,,,,,,,,
@@ -4436,31 +4436,31 @@ code,name,province,population,y1_min,y1_airport,y2_min,y2_airport,y3_min,y3_airp
 27070304,Míloi,Fthiotida,228,,,,,,,,,,,,,,,,,,
 28010101,Livadeiá,Voiotia,22113,,,,,,,,,,,,,,,,,,
 72040105,Katsidóni,Lasithi,68,,,,,,,,,,,,,,,,,,
-72040106,Skordílo,Lasithi,97,,,,,,,,,,,,,,,,,,
-72040107,Lástros,Lasithi,120,,,,,,,,,,,,,,,,,,
-72040108,Maronía,Lasithi,124,,,,,,,,,,,,,,,,,,
-72040109,Mésa Moulianá,Lasithi,320,,,,,,,,,,,,,,,,,,
-72040110,Myrsíni,Lasithi,162,,,,,,,,,,,,,,,,,,
+72040106,Skordílo,Lasithi,97,,,,,61,JSH,,,,,61,JSH,,,bus Sitia - Achladia - Dafni,,,bus Sitia - Achladia - Dafni
+72040107,Lástros,Lasithi,120,,,,,75,JSH,,,,,75,JSH,,,bus AGIOS NIKOLAOS => SITIA,,,bus AGIOS NIKOLAOS => SITIA
+72040108,Maronía,Lasithi,124,,,,,56,JSH,,,,,56,JSH,,,bus Ierapetra - Sitia,,,bus Ierapetra - Sitia
+72040109,Mésa Moulianá,Lasithi,320,,,,,65,JSH,,,,,65,JSH,,,bus AGIOS NIKOLAOS => SITIA,,,bus AGIOS NIKOLAOS => SITIA
+72040110,Myrsíni,Lasithi,162,,,,,66,JSH,,,,,66,JSH,,,bus AGIOS NIKOLAOS => SITIA,,,bus AGIOS NIKOLAOS => SITIA
 72040111,Sklavediákos,Lasithi,820,,,,,,,,,,,,,,,,,,
 72040112,Néa Praisós,Lasithi,114,,,,,,,,,,,,,,,,,,
 72040113,Thólos,Lasithi,306,,,,,,,,,,,,,,,,,,
-72040114,Skopí,Lasithi,660,,,,,,,,,,,,,,,,,,
+72040114,Skopí,Lasithi,660,,,,,55,JSH,,,,,55,JSH,,,bus AGIOS NIKOLAOS => SITIA,,,bus AGIOS NIKOLAOS => SITIA
 72040115,Stavroménos,Lasithi,135,,,,,,,,,,,,,,,,,,
-72040116,Sfáka,Lasithi,323,,,,,,,,,,,,,,,,,,
-72040117,Tourlotí,Lasithi,386,,,,,,,,,,,,,,,,,,
-72040118,Chamézi,Lasithi,234,,,,,,,,,,,,,,,,,,
-72040201,Lithínes,Lasithi,283,,,,,,,,,,,,,,,,,,
+72040116,Sfáka,Lasithi,323,,,,,69,JSH,,,,,69,JSH,,,bus AGIOS NIKOLAOS => SITIA,,,bus AGIOS NIKOLAOS => SITIA
+72040117,Tourlotí,Lasithi,386,,,,,70,JSH,,,,,70,JSH,,,bus AGIOS NIKOLAOS => SITIA,,,bus AGIOS NIKOLAOS => SITIA
+72040118,Chamézi,Lasithi,234,,,,,56,JSH,,,,,56,JSH,,,bus AGIOS NIKOLAOS => SITIA,,,bus AGIOS NIKOLAOS => SITIA
+72040201,Lithínes,Lasithi,283,,,,,68,JSH,,,,,68,JSH,,,bus Ierapetra - Sitia,,,bus Ierapetra - Sitia
 72040202,Perivolákia,Lasithi,92,,,,,,,,,,,,,,,,,,
-72040203,Análipsi,Lasithi,834,,,,,,,,,,,,,,,,,,
+72040203,Análipsi,Lasithi,834,,,,,76,JSH,,,,,76,JSH,,,bus Ierapetra - Sitia,,,bus Ierapetra - Sitia
 72040204,Chrysopigí,Lasithi,134,,,,,,,,,,,,,,,,,,
-72040301,Palekastro,Lasithi,1254,,,,,,,,,,,,,,,,,,
-72040302,Zákros,Lasithi,720,,,,,,,,,,,,,,,,,,
+72040301,Palekastro,Lasithi,1254,,,,,64,JSH,,,,,64,JSH,,,bus Sitia - Palekastron - Zakros,,,bus Sitia - Palekastron - Zakros
+72040302,Zákros,Lasithi,720,,,,,68,JSH,,,,,68,JSH,,,bus Sitia - Palekastron - Zakros,,,bus Sitia - Palekastron - Zakros
 72040303,Karýdi,Lasithi,40,,,,,,,,,,,,,,,,,,
 72040401,Zíros,Lasithi,399,,,,,,,,,,,,,,,,,,
 72040402,Agía Triáda,Lasithi,58,,,,,,,,,,,,,,,,,,
 72040403,Mésa Apídi,Lasithi,319,,,,,,,,,,,,,,,,,,
 72040404,Etiá,Lasithi,288,,,,,,,,,,,,,,,,,,
-72040405,Pappagiannádes,Lasithi,210,,,,,,,,,,,,,,,,,,
+72040405,Pappagiannádes,Lasithi,210,,,,,63,JSH,,,,,63,JSH,,,bus Ierapetra - Sitia,,,bus Ierapetra - Sitia
 72040406,Chandrás,Lasithi,192,,,,,,,,,,,,,,,,,,
 73010101,Rethymno,Rethymni,35763,,,,,,,,,,,,,,,,,,
 73010102,Arménoi,Rethymni,753,,,,,,,,,,,,,,,,,,
@@ -4510,7 +4510,7 @@ code,name,province,population,y1_min,y1_airport,y2_min,y2_airport,y3_min,y3_airp
 73010413,Saïtoúres,Rethymni,85,,,,,,,,,,,,,,,,,,
 73010414,Fratzeskianá Metóchia,Rethymni,251,,,,,,,,,,,,,,,,,,
 73020101,Spílion,Rethymni,634,,,,,,,,,,,,,,,,,,
-73020102,Agía Galíni,Rethymni,646,,,,,,,,,,,,,,,,,,
+73020102,Agía Galíni,Rethymni,646,,,168,HER,168,HER,,,168,HER,168,HER,,bus HERAKLION => AGIA GALINI,bus HERAKLION => AGIA GALINI,,bus HERAKLION => AGIA GALINI,bus HERAKLION => AGIA GALINI
 73020103,Akoúmia,Rethymni,472,,,,,,,,,,,,,,,,,,
 73020104,Árdaktos,Rethymni,117,,,,,,,,,,,,,,,,,,
 73020105,Dhrímiskos,Rethymni,34,,,,,,,,,,,,,,,,,,
@@ -4561,7 +4561,7 @@ code,name,province,population,y1_min,y1_airport,y2_min,y2_airport,y3_min,y3_airp
 73030210,Petrokhórion,Rethymni,92,,,,,,,,,,,,,,,,,,
 73030211,Platánia,Rethymni,218,,,,,,,,,,,,,,,,,,
 73030212,Plátanos,Rethymni,384,,,,,,,,,,,,,,,,,,
-73040000,Anógeia,Rethymni,2240,,,,,,,,,,,,,,,,,,
+73040000,Anógeia,Rethymni,2240,,,146,HER,146,HER,,,146,HER,146,HER,,bus HERAKLION => ANOGIA,bus HERAKLION => ANOGIA,,bus HERAKLION => ANOGIA,bus HERAKLION => ANOGIA
 73050101,Pérama,Rethymni,2004,,,,,,,,,,,,,,,,,,
 73050102,Metókhia Kámbou,Rethymni,688,,,,,,,,,,,,,,,,,,
 73050103,Kastríon,Rethymni,378,,,,,,,,,,,,,,,,,,
@@ -4842,11 +4842,11 @@ code,name,province,population,y1_min,y1_airport,y2_min,y2_airport,y3_min,y3_airp
 53020102,Ágra,"Lesvos, Limnos",839,,,,,,,,,,,,,,,,,,
 53020103,Anemótia,"Lesvos, Limnos",338,,,,,,,,,,,,,,,,,,
 53020104,Arísvi,"Lesvos, Limnos",624,,,,,,,,,,,,,,,,,,
-72020115,Pacheía Ámmos,Lasithi,827,,,171,HER,171,HER,,,171,HER,171,HER,,,,,,
+72020115,Pacheía Ámmos,Lasithi,827,,,171,HER,86,JSH,,,171,HER,86,JSH,,,bus AGIOS NIKOLAOS => SITIA,,,bus AGIOS NIKOLAOS => SITIA
 72020116,Ríza,Lasithi,74,,,,,,,,,,,,,,,,,,
 72020117,Christós,Lasithi,119,,,,,,,,,,,,,,,,,,
 72020201,Stavrochóri,Lasithi,879,,,,,,,,,,,,,,,,,,
-72020202,Makry-Gialos,Lasithi,900,,,,,,,,,,,,,,,,,,
+72020202,Makry-Gialos,Lasithi,900,,,,,77,JSH,,,,,77,JSH,,,bus Ierapetra - Sitia,,,bus Ierapetra - Sitia
 72020203,Oreinó,Lasithi,314,,,,,,,,,,,,,,,,,,
 72020204,Schinokápsala,Lasithi,496,,,,,,,,,,,,,,,,,,
 72030001,Tzermiádon,Lasithi,609,,,,,,,,,,,,,,,,,,
@@ -4862,8 +4862,8 @@ code,name,province,population,y1_min,y1_airport,y2_min,y2_airport,y3_min,y3_airp
 72030011,Psychró,Lasithi,202,,,,,,,,,,,,,,,,,,
 72040101,Sitia,Lasithi,11166,,,,,14,JSH,,,,,14,JSH,,,,,,
 72040102,Sotíra,Lasithi,111,,,,,,,,,,,,,,,,,,
-72040103,Achládia,Lasithi,237,,,,,,,,,,,,,,,,,,
-72040104,Éxo Moulianá,Lasithi,232,,,,,,,,,,,,,,,,,,
+72040103,Achládia,Lasithi,237,,,,,54,JSH,,,,,54,JSH,,,bus Sitia - Achladia - Dafni,,,bus Sitia - Achladia - Dafni
+72040104,Éxo Moulianá,Lasithi,232,,,,,59,JSH,,,,,59,JSH,,,bus AGIOS NIKOLAOS => SITIA,,,bus AGIOS NIKOLAOS => SITIA
 42040006,Dháfni,Korinthia,222,,,,,,,,,,,,,,,,,,
 42040007,Kastráki,Korinthia,180,,,,,,,,,,,,,,,,,,
 42040008,Koútsi,Korinthia,139,,,,,,,,,,,,,,,,,,
@@ -4883,7 +4883,7 @@ code,name,province,population,y1_min,y1_airport,y2_min,y2_airport,y3_min,y3_airp
 42050112,Korfiótissa,Korinthia,75,,,,,,,,,,,,,,,,,,
 42050113,Langadhaíika,Korinthia,34,,,,,,,,,,,,,,,,,,
 42050114,Mánna,Korinthia,340,,,,,,,,,,,,,,,,,,
-42050115,Melíssi,Korinthia,781,,,,,,,,,,,,,,,,,,
+42050115,Melíssi,Korinthia,781,177,ATH,177,ATH,177,ATH,177,ATH,177,ATH,177,ATH,bus ΛΕΩΦ: Patras → Diakopto → Kiato,bus ΛΕΩΦ: Patras → Diakopto → Kiato,bus ΛΕΩΦ: Patras → Diakopto → Kiato,bus ΛΕΩΦ: Patras → Diakopto → Kiato,bus ΛΕΩΦ: Patras → Diakopto → Kiato,bus ΛΕΩΦ: Patras → Diakopto → Kiato
 42050116,Mési Sinoikía Trikálon,Korinthia,105,,,,,,,,,,,,,,,,,,
 42050117,Nées Vrysoúles,Korinthia,74,,,,,,,,,,,,,,,,,,
 44030711,Nerómylos,"Lakonia, Messinia",231,,,,,,,,,,,,,,,,,,
@@ -4974,7 +4974,7 @@ code,name,province,population,y1_min,y1_airport,y2_min,y2_airport,y3_min,y3_airp
 42060102,Sikyón,Korinthia,933,,,,,,,,,,,,,,,,,,
 42060103,Velína,Korinthia,106,,,,,,,,,,,,,,,,,,
 42060104,Gonoússa,Korinthia,120,,,,,,,,,,,,,,,,,,
-42060105,Dhiminió,Korinthia,523,,,,,,,,,,,,,,,,,,
+42060105,Dhiminió,Korinthia,523,177,ATH,177,ATH,177,ATH,177,ATH,177,ATH,177,ATH,bus ΛΕΩΦ: Patras → Diakopto → Kiato,bus ΛΕΩΦ: Patras → Diakopto → Kiato,bus ΛΕΩΦ: Patras → Diakopto → Kiato,bus ΛΕΩΦ: Patras → Diakopto → Kiato,bus ΛΕΩΦ: Patras → Diakopto → Kiato,bus ΛΕΩΦ: Patras → Diakopto → Kiato
 44040208,Vráchos,"Lakonia, Messinia",188,,,,,,,,,,,,,,,,,,
 44040209,Kendrikón,"Lakonia, Messinia",78,,,,,,,,,,,,,,,,,,
 44040210,Konstandínoi,"Lakonia, Messinia",86,,,,,,,,,,,,,,,,,,
@@ -5197,8 +5197,8 @@ code,name,province,population,y1_min,y1_airport,y2_min,y2_airport,y3_min,y3_airp
 71010100,Irákleion,Irakleio,149501,,,38,HER,38,HER,,,38,HER,38,HER,,,,,,
 71010101,Vassilies,Irakleio,2384,,,74,HER,74,HER,,,74,HER,74,HER,,,,,,
 71010102,Yiofirákia,Irakleio,1596,,,73,HER,73,HER,,,73,HER,73,HER,,,,,,
-71010103,Dafnés,Irakleio,1133,,,,,,,,,,,,,,,,,,
-71010104,Skalánion,Irakleio,1263,,,,,,,,,,,,,,,,,,
+71010103,Dafnés,Irakleio,1133,,,120,HER,120,HER,,,120,HER,120,HER,,bus HERAKLION => MATALA,bus HERAKLION => MATALA,,bus HERAKLION => MATALA,bus HERAKLION => MATALA
+71010104,Skalánion,Irakleio,1263,,,80,HER,80,HER,,,80,HER,80,HER,,bus 02. Skalani-Port,bus 02. Skalani-Port,,bus 02. Skalani-Port,bus 02. Skalani-Port
 71010105,Stavrákia,Irakleio,965,,,,,,,,,,,,,,,,,,
 71010201,Agios Myronas,Irakleio,569,,,,,,,,,,,,,,,,,,
 71010202,Áno Asítai,Irakleio,325,,,,,,,,,,,,,,,,,,
@@ -5208,12 +5208,12 @@ code,name,province,population,y1_min,y1_airport,y2_min,y2_airport,y3_min,y3_airp
 71010206,Pirgoú,Irakleio,267,,,,,,,,,,,,,,,,,,
 71010301,Néa Alikarnassós,Irakleio,13090,,,23,HER,23,HER,,,23,HER,23,HER,,,,,,
 71010302,Prasás,Irakleio,1534,,,71,HER,71,HER,,,71,HER,71,HER,,,,,,
-71010401,Veneráton,Irakleio,849,,,,,,,,,,,,,,,,,,
-71010402,Avyenikí,Irakleio,613,,,,,,,,,,,,,,,,,,
-71010403,Neo Venerato,Irakleio,257,,,,,,,,,,,,,,,,,,
-71010404,Síva,Irakleio,171,,,,,,,,,,,,,,,,,,
+71010401,Veneráton,Irakleio,849,,,129,HER,129,HER,,,129,HER,129,HER,,bus HERAKLION => MATALA,bus HERAKLION => MATALA,,bus HERAKLION => MATALA,bus HERAKLION => MATALA
+71010402,Avyenikí,Irakleio,613,,,128,HER,128,HER,,,128,HER,128,HER,,bus HERAKLION => MATALA,bus HERAKLION => MATALA,,bus HERAKLION => MATALA,bus HERAKLION => MATALA
+71010403,Neo Venerato,Irakleio,257,,,124,HER,124,HER,,,124,HER,124,HER,,bus HERAKLION => MATALA,bus HERAKLION => MATALA,,bus HERAKLION => MATALA,bus HERAKLION => MATALA
+71010404,Síva,Irakleio,171,,,121,HER,121,HER,,,121,HER,121,HER,,bus HERAKLION => MATALA,bus HERAKLION => MATALA,,bus HERAKLION => MATALA,bus HERAKLION => MATALA
 71010501,Profítis Ilías,Irakleio,1320,,,,,,,,,,,,,,,,,,
-71010502,Maládhes,Irakleio,1368,,,,,,,,,,,,,,,,,,
+71010502,Maládhes,Irakleio,1368,,,62,HER,62,HER,,,62,HER,62,HER,,bus 15. Finikia-Airport,bus 15. Finikia-Airport,,bus 15. Finikia-Airport,bus 15. Finikia-Airport
 71010503,Kipárissos,Irakleio,733,,,,,,,,,,,,,,,,,,
 71020101,Pezá,Irakleio,435,,,,,,,,,,,,,,,,,,
 71020102,Áyios Vasílios,Irakleio,386,,,,,,,,,,,,,,,,,,
@@ -5300,7 +5300,7 @@ code,name,province,population,y1_min,y1_airport,y2_min,y2_airport,y3_min,y3_airp
 71020113,Myrtiá,Irakleio,502,,,,,,,,,,,,,,,,,,
 71020114,Khoudhétsion,Irakleio,700,,,,,,,,,,,,,,,,,,
 71020201,Ano Arhanes,Irakleio,3901,,,,,,,,,,,,,,,,,,
-71020202,Patsídes,Irakleio,1163,,,,,,,,,,,,,,,,,,
+71020202,Patsídes,Irakleio,1163,,,81,HER,81,HER,,,81,HER,81,HER,,bus Heraklion - Archanes,bus Heraklion - Archanes,,bus Heraklion - Archanes,bus Heraklion - Archanes
 71020301,Pýrgos,Irakleio,981,,,,,,,,,,,,,,,,,,
 71020302,Kefalovrýsi,Irakleio,284,,,,,,,,,,,,,,,,,,
 71020303,Rotásion,Irakleio,261,,,,,,,,,,,,,,,,,,
@@ -5401,9 +5401,9 @@ code,name,province,population,y1_min,y1_airport,y2_min,y2_airport,y3_min,y3_airp
 71030014,Ano Kornias,Irakleio,194,,,,,,,,,,,,,,,,,,
 71030015,Tértsa,Irakleio,305,,,,,,,,,,,,,,,,,,
 71030016,Chondros,Irakleio,443,,,,,,,,,,,,,,,,,,
-71040101,Vourvoulítis,Irakleio,785,,,,,,,,,,,,,,,,,,
+71040101,Vourvoulítis,Irakleio,785,,,148,HER,148,HER,,,148,HER,148,HER,,bus HERAKLION => MATALA,bus HERAKLION => MATALA,,bus HERAKLION => MATALA,bus HERAKLION => MATALA
 71040102,Áyios Kírillos,Irakleio,139,,,,,,,,,,,,,,,,,,
-71040103,Ambeloúzos,Irakleio,265,,,,,,,,,,,,,,,,,,
+71040103,Ambeloúzos,Irakleio,265,,,150,HER,150,HER,,,150,HER,150,HER,,bus HERAKLION => MATALA,bus HERAKLION => MATALA,,bus HERAKLION => MATALA,bus HERAKLION => MATALA
 71040104,Apesokárion,Irakleio,76,,,,,,,,,,,,,,,,,,
 71040105,Vayioniá,Irakleio,742,,,,,,,,,,,,,,,,,,
 71040106,Vasilikí,Irakleio,163,,,,,,,,,,,,,,,,,,
@@ -5485,7 +5485,7 @@ code,name,province,population,y1_min,y1_airport,y2_min,y2_airport,y3_min,y3_airp
 71040111,Trypitá,Irakleio,207,,,,,,,,,,,,,,,,,,
 71040112,Plóra,Irakleio,194,,,,,,,,,,,,,,,,,,
 71040113,Choustoulianá,Irakleio,230,,,,,,,,,,,,,,,,,,
-71040201,Agía Varvára,Irakleio,2096,,,,,,,,,,,,,,,,,,
+71040201,Agía Varvára,Irakleio,2096,,,134,HER,134,HER,,,134,HER,134,HER,,bus HERAKLION => MATALA,bus HERAKLION => MATALA,,bus HERAKLION => MATALA,bus HERAKLION => MATALA
 71040202,Áyios Thomás,Irakleio,604,,,,,,,,,,,,,,,,,,
 71040203,Áno Moúlia,Irakleio,310,,,,,,,,,,,,,,,,,,
 71040204,Doúli,Irakleio,169,,,,,,,,,,,,,,,,,,
@@ -5580,16 +5580,16 @@ code,name,province,population,y1_min,y1_airport,y2_min,y2_airport,y3_min,y3_airp
 71050202,Korfaí,Irakleio,222,,,,,,,,,,,,,,,,,,
 71050203,Loutrákion,Irakleio,132,,,,,,,,,,,,,,,,,,
 71050204,Sárchos,Irakleio,116,,,,,,,,,,,,,,,,,,
-71050301,Tílisos,Irakleio,944,,,,,,,,,,,,,,,,,,
+71050301,Tílisos,Irakleio,944,,,130,HER,130,HER,,,130,HER,130,HER,,bus HERAKLION => ANOGIA,bus HERAKLION => ANOGIA,,bus HERAKLION => ANOGIA,bus HERAKLION => ANOGIA
 71050302,Aïdhonokhórion,Irakleio,34,,,,,,,,,,,,,,,,,,
 71050303,Kamarákion,Irakleio,197,,,,,,,,,,,,,,,,,,
-71050304,Goníai,Irakleio,206,,,,,,,,,,,,,,,,,,
+71050304,Goníai,Irakleio,206,,,139,HER,139,HER,,,139,HER,139,HER,,bus HERAKLION => ANOGIA,bus HERAKLION => ANOGIA,,bus HERAKLION => ANOGIA,bus HERAKLION => ANOGIA
 71050305,Dhamásta,Irakleio,115,,,,,,,,,,,,,,,,,,
 71050306,Kamárion,Irakleio,44,,,,,,,,,,,,,,,,,,
 71050307,Kamariótis,Irakleio,34,,,,,,,,,,,,,,,,,,
 71050308,Keramoútsion,Irakleio,249,,,,,,,,,,,,,,,,,,
 71050309,Márathos,Irakleio,222,,,,,,,,,,,,,,,,,,
-71050310,Moní,Irakleio,207,,,,,,,,,,,,,,,,,,
+71050310,Moní,Irakleio,207,,,130,HER,130,HER,,,130,HER,130,HER,,bus HERAKLION => ANOGIA,bus HERAKLION => ANOGIA,,bus HERAKLION => ANOGIA,bus HERAKLION => ANOGIA
 71060101,Kastélli,Irakleio,1285,,,,,,,,,,,,,,,,,,
 71060102,Amarianón,Irakleio,114,,,,,,,,,,,,,,,,,,
 71060103,Apóstoloi,Irakleio,278,,,,,,,,,,,,,,,,,,
@@ -5703,9 +5703,9 @@ code,name,province,population,y1_min,y1_airport,y2_min,y2_airport,y3_min,y3_airp
 43050307,Elíka,"Lakonia, Messinia",502,,,,,,,,,,,,,,,,,,
 43050308,Sgardeliánika,"Lakonia, Messinia",478,,,,,,,,,,,,,,,,,,
 43050309,Káto Kastaniá,"Lakonia, Messinia",127,,,,,,,,,,,,,,,,,,
-49050101,Lávrio,Anatoliki Attiki,10046,,,,,,,,,,,,,,,,,,
+49050101,Lávrio,Anatoliki Attiki,10046,114,ATH,114,ATH,114,ATH,114,ATH,114,ATH,114,ATH,bus Lavrio - Airport,bus Lavrio - Airport,bus Lavrio - Airport,bus Lavrio - Airport,bus Lavrio - Airport,bus Lavrio - Airport
 49050201,Ágios Konstantínos,Anatoliki Attiki,670,,,,,,,,,,,,,,,,,,
-49050301,Keratéa,Anatoliki Attiki,14483,,,,,,,,,,,,,,,,,,
+49050301,Keratéa,Anatoliki Attiki,14483,99,ATH,99,ATH,99,ATH,99,ATH,99,ATH,99,ATH,bus Lavrio - Airport,bus Lavrio - Airport,bus Lavrio - Airport,bus Lavrio - Airport,bus Lavrio - Airport,bus Lavrio - Airport
 49060101,Marathónas,Anatoliki Attiki,10063,105,ATH,105,ATH,105,ATH,105,ATH,105,ATH,105,ATH,,,,,,
 49060201,Varnávas,Anatoliki Attiki,1771,,,,,,,,,,,,,,,,,,
 49060301,Grammatikó,Anatoliki Attiki,1383,,,,,,,,,,,,,,,,,,
@@ -5748,11 +5748,11 @@ code,name,province,population,y1_min,y1_airport,y2_min,y2_airport,y3_min,y3_airp
 71060302,Vóni,Irakleio,347,,,,,,,,,,,,,,,,,,
 71060303,Zofóroi,Irakleio,219,,,,,,,,,,,,,,,,,,
 71060304,Sambás,Irakleio,66,,,,,,,,,,,,,,,,,,
-71070101,Moíres,Irakleio,6869,,,,,,,,,,,,,,,,,,
+71070101,Moíres,Irakleio,6869,,,160,HER,160,HER,,,160,HER,160,HER,,bus HERAKLION => MATALA,bus HERAKLION => MATALA,,bus HERAKLION => MATALA,bus HERAKLION => MATALA
 71070102,Alithiní,Irakleio,162,,,,,,,,,,,,,,,,,,
 71070103,Andiskárion,Irakleio,534,,,,,,,,,,,,,,,,,,
 71070104,Galiá,Irakleio,833,,,,,,,,,,,,,,,,,,
-71070105,Kastélli,Irakleio,252,,,,,,,,,,,,,,,,,,
+71070105,Kastélli,Irakleio,252,,,151,HER,151,HER,,,151,HER,151,HER,,bus HERAKLION => MATALA,bus HERAKLION => MATALA,,bus HERAKLION => MATALA,bus HERAKLION => MATALA
 71070106,Lístaros,Irakleio,115,,,,,,,,,,,,,,,,,,
 71070107,Péri,Irakleio,110,,,,,,,,,,,,,,,,,,
 71070108,Petrokefálion,Irakleio,813,,,,,,,,,,,,,,,,,,
@@ -5763,7 +5763,7 @@ code,name,province,population,y1_min,y1_airport,y2_min,y2_airport,y3_min,y3_airp
 71070201,Zarós,Irakleio,1756,,,,,,,,,,,,,,,,,,
 71070202,Vorízia,Irakleio,508,,,,,,,,,,,,,,,,,,
 71070203,Panayía,Irakleio,301,,,,,,,,,,,,,,,,,,
-71070301,Tympáki,Irakleio,5515,,,,,,,,,,,,,,,,,,
+71070301,Tympáki,Irakleio,5515,,,163,HER,163,HER,,,163,HER,163,HER,,bus HERAKLION => AGIA GALINI,bus HERAKLION => AGIA GALINI,,bus HERAKLION => AGIA GALINI,bus HERAKLION => AGIA GALINI
 71070302,Vóroi,Irakleio,729,,,,,,,,,,,,,,,,,,
 71070303,Grigoría,Irakleio,138,,,,,,,,,,,,,,,,,,
 71070304,Kamáres,Irakleio,280,,,,,,,,,,,,,,,,,,
@@ -5820,11 +5820,11 @@ code,name,province,population,y1_min,y1_airport,y2_min,y2_airport,y3_min,y3_airp
 71070306,Klíma,Irakleio,240,,,,,,,,,,,,,,,,,,
 71070307,Lagolío,Irakleio,100,,,,,,,,,,,,,,,,,,
 71070308,Magarikári,Irakleio,425,,,,,,,,,,,,,,,,,,
-71070309,Pitsídia,Irakleio,799,,,,,,,,,,,,,,,,,,
+71070309,Pitsídia,Irakleio,799,,,170,HER,170,HER,,,170,HER,170,HER,,bus HERAKLION => MATALA,bus HERAKLION => MATALA,,bus HERAKLION => MATALA,bus HERAKLION => MATALA
 71070310,Sívas,Irakleio,369,,,,,,,,,,,,,,,,,,
 71070311,Faneroméni,Irakleio,567,,,,,,,,,,,,,,,,,,
-71080101,Goúrnes,Irakleio,3875,,,,,,,,,,,,,,,,,,
-71080102,Káto Goúves,Irakleio,3487,,,,,,,,,,,,,,,,,,
+71080101,Goúrnes,Irakleio,3875,,,65,HER,65,HER,,,65,HER,65,HER,,bus HERAKLION => MALIA,bus HERAKLION => MALIA,,bus HERAKLION => MALIA,bus HERAKLION => MALIA
+71080102,Káto Goúves,Irakleio,3487,,,70,HER,70,HER,,,70,HER,70,HER,,bus HERAKLION => MALIA,bus HERAKLION => MALIA,,bus HERAKLION => MALIA,bus HERAKLION => MALIA
 71080103,Eliá,Irakleio,2309,,,,,,,,,,,,,,,,,,
 71080104,Epáno Vátheia,Irakleio,285,,,,,,,,,,,,,,,,,,
 71080105,Kaló Chorió,Irakleio,214,,,,,,,,,,,,,,,,,,
@@ -5836,7 +5836,7 @@ code,name,province,population,y1_min,y1_airport,y2_min,y2_airport,y3_min,y3_airp
 71080203,Galífa,Irakleio,200,,,,,,,,,,,,,,,,,,
 71080204,Kainoúryion Khoríon,Irakleio,234,,,,,,,,,,,,,,,,,,
 71080205,Sgourokefálion,Irakleio,432,,,,,,,,,,,,,,,,,,
-71080301,Mália,Irakleio,3522,,,,,,,,,,,,,,,,,,
+71080301,Mália,Irakleio,3522,,,91,HER,91,HER,,,91,HER,91,HER,,bus HERAKLION => MALIA,bus HERAKLION => MALIA,,bus HERAKLION => MALIA,bus HERAKLION => MALIA
 71080302,Krási,Irakleio,136,,,,,,,,,,,,,,,,,,
 71080303,Mokhós,Irakleio,1843,,,,,,,,,,,,,,,,,,
 71080401,Limín Khersonísou,Irakleio,3270,,,,,,,,,,,,,,,,,,
@@ -5868,7 +5868,7 @@ code,name,province,population,y1_min,y1_airport,y2_min,y2_airport,y3_min,y3_airp
 50030301,Erythrés,Dytiki Attiki,2567,172,ATH,172,ATH,172,ATH,172,ATH,172,ATH,172,ATH,,,,,,
 50030401,Oinói,Dytiki Attiki,376,134,ATH,134,ATH,134,ATH,134,ATH,134,ATH,134,ATH,,,,,,
 50040101,Mégara,Dytiki Attiki,29122,98,ATH,98,ATH,98,ATH,98,ATH,98,ATH,98,ATH,Mégara station,Mégara station,Mégara station,Mégara station,Mégara station,Mégara station
-50040102,Kinéta,Dytiki Attiki,1651,,,,,,,,,,,,,,,,,,
+50040102,Kinéta,Dytiki Attiki,1651,167,ATH,167,ATH,167,ATH,167,ATH,167,ATH,167,ATH,bus KTEL: IOANNINA → ATHENS,bus KTEL: IOANNINA → ATHENS,bus KTEL: IOANNINA → ATHENS,bus KTEL: IOANNINA → ATHENS,bus KTEL: IOANNINA → ATHENS,bus KTEL: IOANNINA → ATHENS
 50040201,Néa Péramos,Dytiki Attiki,7260,,,,,,,,,,,,,,,,,,
 50050101,Áno Liósia,Dytiki Attiki,35047,49,ATH,49,ATH,49,ATH,49,ATH,49,ATH,49,ATH,,,,,,
 50050201,Zefyri,Dytiki Attiki,9901,50,ATH,50,ATH,50,ATH,50,ATH,50,ATH,50,ATH,,,,,,
@@ -5897,22 +5897,22 @@ code,name,province,population,y1_min,y1_airport,y2_min,y2_airport,y3_min,y3_airp
 71080404,Kerá,Irakleio,86,,,,,,,,,,,,,,,,,,
 71080405,Sfendhílion,Irakleio,348,,,,,,,,,,,,,,,,,,
 71080406,Khersónisos,Irakleio,2985,,,,,,,,,,,,,,,,,,
-72010101,Ágios Nikólaos,Lasithi,13605,,,126,HER,126,HER,,,126,HER,126,HER,,,,,,
+72010101,Ágios Nikólaos,Lasithi,13605,,,126,HER,98,JSH,,,126,HER,98,JSH,,,bus AGIOS NIKOLAOS => SITIA,,,bus AGIOS NIKOLAOS => SITIA
 72010102,Vrouchás,Lasithi,170,,,,,,,,,,,,,,,,,,
-72010103,Eloúnda,Lasithi,2254,,,,,,,,,,,,,,,,,,
+72010103,Eloúnda,Lasithi,2254,,,174,HER,146,JSH,,,174,HER,146,JSH,,bus ELOUNDA => AGIOS NIKOLAOS,bus ELOUNDA => AGIOS NIKOLAOS,,bus ELOUNDA => AGIOS NIKOLAOS,bus ELOUNDA => AGIOS NIKOLAOS
 72010104,Éxo Lakkónia,Lasithi,254,,,,,,,,,,,,,,,,,,
 72010105,Éxo Potámoi,Lasithi,52,,,,,,,,,,,,,,,,,,
 72010106,Zénia,Lasithi,31,,,,,,,,,,,,,,,,,,
-72010107,Ístro,Lasithi,1197,,,,,,,,,,,,,,,,,,
-72010108,Kritsá,Lasithi,2630,,,,,,,,,,,,,,,,,,
-72010109,Kroústas,Lasithi,415,,,,,,,,,,,,,,,,,,
-72010110,Límnes,Lasithi,359,,,,,,,,,,,,,,,,,,
+72010107,Ístro,Lasithi,1197,,,166,HER,95,JSH,,,166,HER,95,JSH,,bus AGIOS NIKOLAOS => SITIA,bus AGIOS NIKOLAOS => SITIA,,bus AGIOS NIKOLAOS => SITIA,bus AGIOS NIKOLAOS => SITIA
+72010108,Kritsá,Lasithi,2630,,,168,HER,139,JSH,,,168,HER,139,JSH,,bus AGIOS NIKOLAOS => KRITSA,bus AGIOS NIKOLAOS => KRITSA,,bus AGIOS NIKOLAOS => KRITSA,bus AGIOS NIKOLAOS => KRITSA
+72010109,Kroústas,Lasithi,415,,,,,171,JSH,,,,,171,JSH,,,bus Agios Nikolaos - Kroustas,,,bus Agios Nikolaos - Kroustas
+72010110,Límnes,Lasithi,359,,,144,HER,144,HER,,,144,HER,144,HER,,bus AGIOS NIKOLAOS => MALIA,bus AGIOS NIKOLAOS => MALIA,,bus AGIOS NIKOLAOS => MALIA,bus AGIOS NIKOLAOS => MALIA
 72010111,Loúmas,Lasithi,45,,,,,,,,,,,,,,,,,,
 72010112,Flamourianá,Lasithi,396,,,,,,,,,,,,,,,,,,
-72010113,Prína,Lasithi,59,,,,,,,,,,,,,,,,,,
+72010113,Prína,Lasithi,59,,,,,149,JSH,,,,,149,JSH,,,bus Ierapetra - Kalamafka - Male,,,bus Ierapetra - Kalamafka - Male
 72010114,Skiniás,Lasithi,95,,,,,,,,,,,,,,,,,,
-72010201,Vrachási,Lasithi,1903,,,,,,,,,,,,,,,,,,
-72010301,Neápoli,Lasithi,2889,,,,,,,,,,,,,,,,,,
+72010201,Vrachási,Lasithi,1903,,,134,HER,134,HER,,,134,HER,134,HER,,bus AGIOS NIKOLAOS => MALIA,bus AGIOS NIKOLAOS => MALIA,,bus AGIOS NIKOLAOS => MALIA,bus AGIOS NIKOLAOS => MALIA
+72010301,Neápoli,Lasithi,2889,,,138,HER,138,HER,,,138,HER,138,HER,,bus MALIA => AGIOS NIKOLAOS,bus MALIA => AGIOS NIKOLAOS,,bus MALIA => AGIOS NIKOLAOS,bus MALIA => AGIOS NIKOLAOS
 72010302,Kounáli,Lasithi,22,,,,,,,,,,,,,,,,,,
 44010306,Pídima,"Lakonia, Messinia",262,,,,,,,,,,,,,,,,,,
 44010307,Platý,"Lakonia, Messinia",424,,,,,,,,,,,,,,,,,,
@@ -5963,7 +5963,7 @@ code,name,province,population,y1_min,y1_airport,y2_min,y2_airport,y3_min,y3_airp
 63020001,Kýthnos,"Andros, Thira, Kea - Kythnos, Milos, Mykonos, Naxos, Paros,  Syros, Tinos",714,,,,,,,,,,,,,,,,,,
 63020002,Dryopída,"Andros, Thira, Kea - Kythnos, Milos, Mykonos, Naxos, Paros,  Syros, Tinos",854,,,,,,,,,,,,,,,,,,
 64010101,Kos,"Kalymnos, Karpathos, Kasos, Kos, Rodos",21430,,,,,93,KGS,,,93,KGS,93,KGS,,,,,,
-64010201,Asfendioú,"Kalymnos, Karpathos, Kasos, Kos, Rodos",4746,,,,,,,,,,,,,,,,,,
+64010201,Asfendioú,"Kalymnos, Karpathos, Kasos, Kos, Rodos",4746,,,,,137,KGS,,,137,KGS,137,KGS,,,bus KTEL Kos: Kos - Zia,,bus KTEL Kos: Kos - Zia,bus KTEL Kos: Kos - Zia
 64010202,Pylí,"Kalymnos, Karpathos, Kasos, Kos, Rodos",3446,,,,,,,,,,,,,,,,,,
 64010301,Antimácheia,"Kalymnos, Karpathos, Kasos, Kos, Rodos",2622,,,,,65,KGS,,,65,KGS,65,KGS,,,,,,
 64010302,Kardámaina,"Kalymnos, Karpathos, Kasos, Kos, Rodos",2132,,,,,42,KGS,,,42,KGS,42,KGS,,,,,,
@@ -5972,28 +5972,28 @@ code,name,province,population,y1_min,y1_airport,y2_min,y2_airport,y3_min,y3_airp
 64020002,Emporeiós,"Kalymnos, Karpathos, Kasos, Kos, Rodos",215,,,,,,,,,,,,,,,,,,
 64020003,Nikiá,"Kalymnos, Karpathos, Kasos, Kos, Rodos",42,,,,,,,,,,,,,,,,,,
 65010001,Mílos,"Andros, Thira, Kea - Kythnos, Milos, Mykonos, Naxos, Paros,  Syros, Tinos",902,,,,,,,,,,,,,,,,,,
-72010303,Voulisméni,Lasithi,329,,,,,,,,,,,,,,,,,,
+72010303,Voulisméni,Lasithi,329,,,137,HER,137,HER,,,137,HER,137,HER,,bus AGIOS NIKOLAOS => MALIA,bus AGIOS NIKOLAOS => MALIA,,bus AGIOS NIKOLAOS => MALIA,bus AGIOS NIKOLAOS => MALIA
 72010304,Vryses,Lasithi,178,,,,,,,,,,,,,,,,,,
-72010305,Karýdi,Lasithi,89,,,,,,,,,,,,,,,,,,
-72010306,Kastélli,Lasithi,88,,,,,,,,,,,,,,,,,,
-72010307,Latsída,Lasithi,259,,,,,,,,,,,,,,,,,,
-72010308,Nikithianós,Lasithi,55,,,,,,,,,,,,,,,,,,
-72010309,Fourní,Lasithi,236,,,,,,,,,,,,,,,,,,
+72010305,Karýdi,Lasithi,89,,,177,HER,177,HER,,,177,HER,177,HER,,bus Neapolis - Fourni - Karidion,bus Neapolis - Fourni - Karidion,,bus Neapolis - Fourni - Karidion,bus Neapolis - Fourni - Karidion
+72010306,Kastélli,Lasithi,88,,,170,HER,170,HER,,,170,HER,170,HER,,bus Neapolis - Fourni - Karidion,bus Neapolis - Fourni - Karidion,,bus Neapolis - Fourni - Karidion,bus Neapolis - Fourni - Karidion
+72010307,Latsída,Lasithi,259,,,139,HER,139,HER,,,139,HER,139,HER,,bus AGIOS NIKOLAOS => MALIA,bus AGIOS NIKOLAOS => MALIA,,bus AGIOS NIKOLAOS => MALIA,bus AGIOS NIKOLAOS => MALIA
+72010308,Nikithianós,Lasithi,55,,,139,HER,139,HER,,,139,HER,139,HER,,bus AGIOS NIKOLAOS => MALIA,bus AGIOS NIKOLAOS => MALIA,,bus AGIOS NIKOLAOS => MALIA,bus AGIOS NIKOLAOS => MALIA
+72010309,Fourní,Lasithi,236,,,172,HER,172,HER,,,172,HER,172,HER,,bus Neapolis - Fourni - Karidion,bus Neapolis - Fourni - Karidion,,bus Neapolis - Fourni - Karidion,bus Neapolis - Fourni - Karidion
 72010310,Choumeriákos,Lasithi,175,,,,,,,,,,,,,,,,,,
-72020101,Ierápetra,Lasithi,17710,,,,,,,,,,,,,,,,,,
-72020102,Koutsounári,Lasithi,1154,,,,,,,,,,,,,,,,,,
-72020103,Anatolí,Lasithi,1584,,,,,,,,,,,,,,,,,,
+72020101,Ierápetra,Lasithi,17710,,,,,103,JSH,,,,,103,JSH,,,bus Ierapetra - Sitia,,,bus Ierapetra - Sitia
+72020102,Koutsounári,Lasithi,1154,,,,,97,JSH,,,,,97,JSH,,,bus Ierapetra - Sitia,,,bus Ierapetra - Sitia
+72020103,Anatolí,Lasithi,1584,,,,,148,JSH,,,,,148,JSH,,,bus Ierapetra - Kalamafka - Male,,,bus Ierapetra - Kalamafka - Male
 72020104,Gdóchia,Lasithi,30,,,,,,,,,,,,,,,,,,
-72020105,Kavoúsi,Lasithi,539,,,,,,,,,,,,,,,,,,
-72020106,Kalamáfka,Lasithi,383,,,,,,,,,,,,,,,,,,
-72020107,Káto Chorió,Lasithi,969,,,,,,,,,,,,,,,,,,
-72020108,Makryliá,Lasithi,120,,,,,,,,,,,,,,,,,,
-72020109,Máles,Lasithi,388,,,,,,,,,,,,,,,,,,
-72020110,Meseléroi,Lasithi,127,,,,,,,,,,,,,,,,,,
+72020105,Kavoúsi,Lasithi,539,,,178,HER,79,JSH,,,178,HER,79,JSH,,bus AGIOS NIKOLAOS => SITIA,bus AGIOS NIKOLAOS => SITIA,,bus AGIOS NIKOLAOS => SITIA,bus AGIOS NIKOLAOS => SITIA
+72020106,Kalamáfka,Lasithi,383,,,,,149,JSH,,,,,149,JSH,,,bus Ierapetra - Kalamafka - Male,,,bus Ierapetra - Kalamafka - Male
+72020107,Káto Chorió,Lasithi,969,,,,,121,JSH,,,,,121,JSH,,,bus Ierapetra - Kavousion,,,bus Ierapetra - Kavousion
+72020108,Makryliá,Lasithi,120,,,,,143,JSH,,,,,143,JSH,,,bus Ierapetra - Kalamafka - Male,,,bus Ierapetra - Kalamafka - Male
+72020109,Máles,Lasithi,388,,,,,158,JSH,,,,,158,JSH,,,bus Ierapetra - Kalamafka - Male,,,bus Ierapetra - Kalamafka - Male
+72020110,Meseléroi,Lasithi,127,,,,,149,JSH,,,,,149,JSH,,,bus Ierapetra - Kalamafka - Male,,,bus Ierapetra - Kalamafka - Male
 72020111,Metaxochóri,Lasithi,5,,,,,,,,,,,,,,,,,,
 72020112,Mourniés,Lasithi,74,,,,,,,,,,,,,,,,,,
 72020113,Mýthoi,Lasithi,128,,,,,,,,,,,,,,,,,,
-72020114,Mírtos,Lasithi,518,,,,,,,,,,,,,,,,,,
+72020114,Mírtos,Lasithi,518,,,,,158,JSH,,,,,158,JSH,,,bus Ierapetra - Mirtos,,,bus Ierapetra - Mirtos
 44020116,Rínglia,"Lakonia, Messinia",186,,,,,,,,,,,,,,,,,,
 44020117,Saïdóna,"Lakonia, Messinia",53,,,,,,,,,,,,,,,,,,
 44020118,Trakhíla,"Lakonia, Messinia",18,,,,,,,,,,,,,,,,,,

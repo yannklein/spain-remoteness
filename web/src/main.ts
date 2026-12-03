@@ -271,15 +271,16 @@ function valueKey(): string {
   return mode === 'cities' ? `t${tier}` : `${summer ? 's' : 'y'}${tier}`
 }
 
-/** Feature property set where the shown time is an estimate through a border station. */
+/** Feature property set where the shown time is an estimate (through a border station or along a bus line). */
 function viaKey(): string | null {
   if (mode === 'cities') return `v${tier}`
   if (mode === 'airports') return `v${summer ? 's' : 'y'}${tier}`
+  if (mode === 'hospitals') return `hv${tier}`
   return null
 }
 
-/** Hatch layer on top of municipalities whose value is an estimate (internet: nearby tests; cities and
- * airports: through a border station). */
+/** Hatch layer on top of municipalities whose value is an estimate (internet: nearby tests; cities, airports
+ * and hospitals: through a border station or along a bus line). */
 function applyEstimateLayer(map: maplibregl.Map) {
   if (!map.getLayer('muni-est')) return
   const via = viaKey()
@@ -559,12 +560,13 @@ function renderLegend() {
     return
   }
   const labels = ['< 30 min', '30–60', '60–90', '90 min–2 h', '2 h–2 h 30', '2 h 30–3 h', '3 h+ / no service']
-  const gateways = mode === 'cities' ? data?.gateways : mode === 'airports' ? airports?.gateways : undefined
+  const gateways = mode === 'cities' ? data?.gateways : mode === 'airports' ? airports?.gateways
+    : mode === 'hospitals' ? hospitals?.gateways : undefined
   $('#legend').innerHTML =
     COLORS.map((c, i) => item(c, labels[i])).join('') +
     (mode === 'cities' ? item(URBAN, 'City of the selected tier') : '') +
     (gateways?.length
-      ? `<div class="wide"><i class="hatched" style="background-color:${COLORS[3]}"></i>Hatched: ${country === 'gr' ? 'estimated through a rail or bus station (line missing from the data)' : 'across the border, estimated through a border station'}</div>`
+      ? `<div class="wide"><i class="hatched" style="background-color:${COLORS[3]}"></i>Hatched: ${country === 'gr' ? 'estimated along a bus line or through a station (missing from the data)' : 'across the border, estimated through a border station'}</div>`
       : '')
 }
 
@@ -997,7 +999,7 @@ function gemTooltip(p: Record<string, unknown>): string {
     if (c.crit === 'hosp' && f.hosp) {
       if (c.value === 0) return 'in town'
       const h = hospitals?.hospitals[p[`hi${f.hosp.tier}`] as number]
-      return h ? `to ${h[1]}` : ''
+      return h ? `to ${h[1]}${viaText(hospitals?.gateways, p[`hv${f.hosp.tier}`])}` : ''
     }
     return ''
   }
@@ -1240,7 +1242,7 @@ async function main() {
       data: geo!,
       promoteId: 'code',
       attribution:
-        'Travel times © <a href="https://traveltime.com">TravelTime</a> · Boundaries © IGN · Population © INE · Stops © OpenStreetMap · Speed tests © Ookla · Coverage © SETID / Arcep · Hospitals © Ministerio de Sanidad / FINESS, DREES · Communes © INSEE, Etalab · Housing © MIVAU, ANIL, DVF · Climate © Copernicus (C3S, ERA5) · Incentives © AEAT, regional governments, ANCT · Setting © ESA WorldCover, NASA MODIS, Copernicus DEM, Wikidata, Ministère de la Culture · Greece: communities © EuroGeographics (GISCO), ELSTAT · places © GeoNames · hospitals and traditional settlements © Wikipedia (CC BY-SA), OpenStreetMap · incentives © AADE, gov.gr · objective values © Ministry of National Economy and Finance',
+        'Travel times © <a href="https://traveltime.com">TravelTime</a> · Boundaries © IGN · Population © INE · Stops © OpenStreetMap · Speed tests © Ookla · Coverage © SETID / Arcep · Hospitals © Ministerio de Sanidad / FINESS, DREES · Communes © INSEE, Etalab · Housing © MIVAU, ANIL, DVF · Climate © Copernicus (C3S, ERA5) · Incentives © AEAT, regional governments, ANCT · Setting © ESA WorldCover, NASA MODIS, Copernicus DEM, Wikidata, Ministère de la Culture · Greece: communities © EuroGeographics (GISCO), ELSTAT · places © GeoNames · hospitals and traditional settlements © Wikipedia (CC BY-SA), OpenStreetMap · bus lines © OpenStreetMap · incentives © AADE, gov.gr · objective values © Ministry of National Economy and Finance',
     })
     map.addSource('provinces', { type: 'geojson', data: provincesGeo! })
     map.addSource('dests', { type: 'geojson', data: destGeoJSON() })

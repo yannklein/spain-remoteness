@@ -24,6 +24,7 @@ import time
 from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
+import buslines
 import common
 import crossborder
 from common import (CACHE_DIR, CITIES_CSV, OUTPUT_FILE, PLACES_FILE, HTTPStatusError, add_country_arg,
@@ -238,16 +239,19 @@ def aggregate(munis, dests, results):
     return cities, out
 
 
-def aggregate_with_border(munis, dests, results, xb):
+def aggregate_with_border(munis, dests, results, xb, bus_via=None, bus_ids=()):
     """aggregate(), with foreign cities estimated through border stations; also returns the via slots.
 
     Per tier, a border station inside a home city that already counts at that tier is not used: the
     trip passes through that city, so the foreign city is never the nearest one (Lille-Flandres -> Tournai).
+    bus_via ({dest: {muni: "bus:<id>"}}, buslines.apply) marks the bus estimates already in results; slots
+    index the gateways first, then bus_ids.
     """
-    ids = crossborder.gateway_ids(xb)
+    ids = crossborder.gateway_ids(xb) + list(bus_ids)
+    bus_via = bus_via or {}
     if not xb:
         cities, rows = aggregate(munis, dests, results)
-        return cities, rows, {m: None for m in rows}
+        return cities, rows, crossborder.via_slots(rows, cities, bus_via, ids)
     from geo import MuniIndex, load_municipalities
     tier_of = {m["code"]: m.get("tier") for m in munis}
     gw_tier = crossborder.gateway_city_tiers(xb, MuniIndex(load_municipalities(common.TOPO_FILE)).locate, tier_of.get)
@@ -257,7 +261,8 @@ def aggregate_with_border(munis, dests, results, xb):
     cities, rows, slots = None, None, {}
     for tier in TIERS:
         res = dict(results)  # apply_hops copies the per-destination dicts it changes
-        via = crossborder.apply_hops(res, crossborder.hops_for_tier(hops, gw_tier, tier), muni_codes, MAX_SECONDS)
+        via = buslines.merge_via(bus_via, crossborder.apply_hops(res, crossborder.hops_for_tier(hops, gw_tier, tier),
+                                                                 muni_codes, MAX_SECONDS))
         cities, rows_t = aggregate(munis, dests, res)
         slots_t = crossborder.via_slots(rows_t, cities, via, ids)
         if rows is None:
@@ -331,8 +336,14 @@ def main():
                      "Check TRAVELTIME_APP_ID / TRAVELTIME_API_KEY on https://account.traveltime.com")
         raise
 
-    cities, rows, slots = aggregate_with_border(munis, dests + foreign, results, xb)
+    # village buses missing from TravelTime (Greece), estimated along OpenStreetMap lines
+    lines, graph = (None, None) if args.limit else buslines.network(args.country, paths(args.country).bus_cache, munis)
+    bus_via = buslines.apply(results, dests + foreign + gateways, graph, MAX_SECONDS) if graph else {}
+    bus_gw = buslines.gateway_entries(lines, bus_via) if graph else []
+    cities, rows, slots = aggregate_with_border(munis, dests + foreign, results, xb, bus_via, [g[0] for g in bus_gw])
     notes = list(places["meta"].get("notes", []))
+    if graph:
+        notes.append(buslines.NOTE)
     if xb and getattr(xb, "NOTE", None):
         notes.append(xb.NOTE)
     elif xb:
@@ -355,8 +366,8 @@ def main():
         # [code, name, tier, lat, lng, metro, population]
         "cities": [[d["code"], d["name"], d["tier"], d["lat"], d["lng"], d.get("metro"), d.get("pop")]
                    for d in cities],
-        # border stations estimates go through: [id, name, lat, lng]
-        "gateways": crossborder.gateway_list(xb),
+        # stations and bus lines estimates go through: [id, name, lat, lng]
+        "gateways": crossborder.gateway_list(xb) + bus_gw,
         # code -> [t1_min, t1_city, t2_min, t2_city, t3_min, t3_city, urban, population, via]
         # via: null when every time is measured, else the gateway index per tier (-1 = measured)
         "m": {},

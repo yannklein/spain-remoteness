@@ -26,11 +26,14 @@ export function withCountry(name: string, iso: string | null | undefined): strin
   return iso && iso.toLowerCase() !== current && COUNTRY_NAMES[iso] ? `${name} (${COUNTRY_NAMES[iso]})` : name
 }
 
-/** Border station an estimate went through: [id, name, lat, lng]. */
+/** Station or bus line an estimate went through: [id, name, lat, lng]. */
 export type Gateway = [string, string, number, number]
 
+const esc = (s: string) => s.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]!)
+
+/** " via <name> (estimate)"; bus line names come from OpenStreetMap, so they are escaped. */
 export function viaText(gateways: Gateway[] | undefined, g: unknown): string {
-  return typeof g === 'number' && g >= 0 && gateways?.[g] ? ` <span class="muted">via ${gateways[g][1]} (estimate)</span>` : ''
+  return typeof g === 'number' && g >= 0 && gateways?.[g] ? ` <span class="muted">via ${esc(gateways[g][1])} (estimate)</span>` : ''
 }
 
 /** Google Maps search for a place by name and country, centred where it was clicked (tells namesakes apart). */

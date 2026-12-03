@@ -33,6 +33,13 @@ Views: Mainland, Crete, Aegean, Ionian.
   (Mégara, Kiato, Thiva: no route to Athens; Serres, Drama, Kozani: none to Thessaloniki). 18 stations patch trips into
   Athens, Thessaloniki and Athens airport through the border-station machinery (`gr_crossborder.py`, all times
   "verify"). Village buses stay unpatched: about 1,100 of 6,141 communities (78% of people) reach a city within 3 h.
+- **Village buses (revised 2026-12-03, "option 3"):** no KTEL publishes GTFS, and KTEL Heraklion-Lasithi's timetables give
+  departures only. OpenStreetMap maps 1,159 Greek bus lines (630 serving two communities or more). `buslines.py` fills
+  only the gaps: a community within 500 m of a line, with no measured time, is reached by shortest path through the
+  lines from every measured community (walk 15.6 min/km, 15 min wait per boarding, ride 10 min + 1.5 min per
+  straight-line km, calibrated on the 47 OSM lines tagged with a duration; median 10 min slower than TravelTime on
+  1,018 rural pairs). Hatched, "via bus <line>", in cities, airports and hospitals. Tier-2 cities within 3 h: 1,158 →
+  1,349 communities (78.8% → 80.4% of people). Mainland lines are rarely mapped, so the mainland gains little.
 - **Cross-border:** none. No foreign link is useful within 3 h, and TravelTime has none.
 - **Hospitals:** the Greek Wikipedia list (112 kept: 14 major, 92 public, 6 private), placed by article
   coordinates or Nominatim with a name and 25 km check; 25 at town level, 4 still unattached after nudging.

@@ -1,4 +1,4 @@
-import { dataUrl } from './country'
+import { dataUrl, viaText, type Gateway } from './country'
 import type { FeatureCollection } from 'geojson'
 import type { Tier } from './airports'
 
@@ -9,8 +9,10 @@ export interface HospitalsData {
   generated_at: string
   params: { arrival: string; max_minutes: number; source: string; population_year: number | null; notes: string[] }
   hospitals: Hospital[]
-  // code -> [t1, h1, t2, h2, t3, h3, population]; minutes (-1 = over the cap), hospital index (-1 = none)
-  m: Record<string, (number | null)[]>
+  gateways?: Gateway[] // Greece: bus lines estimates go through
+  // code -> [t1, h1, t2, h2, t3, h3, population, via?]; minutes (-1 = over the cap), hospital index (-1 = none);
+  // via (Greece): null when every time is measured, else the bus line index per tier (-1 = measured)
+  m: Record<string, (number | null | number[])[]>
 }
 
 export const HOSPITAL_TEXT: Record<Tier, { label: string; noun: string; help: string }> = {
@@ -38,12 +40,14 @@ export async function loadHospitals(): Promise<HospitalsData | null> {
   }
 }
 
-/** Feature properties hm1..hm3 (minutes) and hi1..hi3 (hospital index). */
-export function hospitalProps(row: (number | null)[]): Record<string, number> {
+/** Feature properties hm1..hm3 (minutes), hi1..hi3 (hospital index) and, for estimates, hv1..hv3 (bus line). */
+export function hospitalProps(row: (number | null | number[])[]): Record<string, number> {
   const p: Record<string, number> = {}
+  const via = Array.isArray(row[7]) ? row[7] : null
   for (let t = 1; t <= 3; t++) {
     p[`hm${t}`] = row[(t - 1) * 2] as number
     p[`hi${t}`] = row[(t - 1) * 2 + 1] as number
+    if (via && via[t - 1] >= 0) p[`hv${t}`] = via[t - 1]
   }
   return p
 }
@@ -89,7 +93,8 @@ export function hospitalTooltip(
     return `${head}<br><span class="big">In town</span><br>${kind[0].toUpperCase()}${kind.slice(1)} in this municipality: ${h[1]}`
   }
   const town = muniName(h[2])
-  return `${head}<br><span class="big">${fmt(t as number, max)}</span><br>to ${h[1]}${town ? ` (${town})` : ''}`
+  return `${head}<br><span class="big">${fmt(t as number, max)}</span><br>to ${h[1]}${town ? ` (${town})` : ''}` +
+    viaText(d.gateways, p[`hv${tier}`])
 }
 
 /** Share of all people more than HEADLINE_MINUTES from a hospital of this tier (population-weighted). */
@@ -98,7 +103,7 @@ export function hospitalHeadline(d: HospitalsData, tier: Tier): string | null {
   let total = 0
   let far = 0
   for (const r of Object.values(d.m)) {
-    const w = r[6] ?? 0
+    const w = (r[6] as number | null) ?? 0
     total += w
     const t = r[i] as number
     if (t < 0 || t > HEADLINE_MINUTES) far += w

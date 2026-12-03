@@ -16,6 +16,7 @@ import sys
 from datetime import datetime, timezone
 
 import airports as airport_list
+import buslines
 import common
 import crossborder
 from common import (AIRPORT_CACHE_DIR, AIRPORTS_CSV, AIRPORTS_OUTPUT_FILE, PLACES_FILE,
@@ -197,15 +198,21 @@ def main():
     xb = crossborder.config(args.country)
     gw_cdir = paths(args.country).times_cache / cache_dir(client).name
     results.update(compute_all(munis, crossborder.gateway_dests(xb), client, use_cache=not args.no_cache, cdir=gw_cdir))
+    # village buses missing from TravelTime (Greece), estimated along OpenStreetMap lines, before the hops
+    lines, graph = buslines.network(args.country, paths(args.country).bus_cache, munis)
+    bus_via = buslines.apply(results, dests + crossborder.gateway_dests(xb), graph, MAX_SECONDS) if graph else {}
+    bus_gw = buslines.gateway_entries(lines, bus_via) if graph else []
     codes = {d["code"] for d in dests}
-    via = crossborder.apply_hops(results, [h for h in (xb.HOPS if xb else []) if h[1] in codes],
-                                 {m["code"] for m in munis}, MAX_SECONDS)
+    via = buslines.merge_via(bus_via, crossborder.apply_hops(
+        results, [h for h in (xb.HOPS if xb else []) if h[1] in codes], {m["code"] for m in munis}, MAX_SECONDS))
     aps, rows = aggregate_airports(munis, dests, results)
     output = build_output(places, aps, rows, results)
-    slots = crossborder.via_slots(rows, aps, via, crossborder.gateway_ids(xb))
-    # border stations estimates go through: [id, name, lat, lng]; each m row ends with via:
+    if graph:
+        output["params"]["notes"].append(buslines.NOTE)
+    slots = crossborder.via_slots(rows, aps, via, crossborder.gateway_ids(xb) + [g[0] for g in bus_gw])
+    # stations and bus lines estimates go through: [id, name, lat, lng]; each m row ends with via:
     # null when every time is measured, else the gateway index per slot (y1..y3, s1..s3; -1 = measured)
-    output["gateways"] = crossborder.gateway_list(xb)
+    output["gateways"] = crossborder.gateway_list(xb) + bus_gw
     output["m"] = {c: r + [slots[c]] for c, r in output["m"].items()}
     dump_json(output, AIRPORTS_OUTPUT_FILE, compact=True)
     write_csv(AIRPORTS_CSV, *airports_csv_rows(output, munis))

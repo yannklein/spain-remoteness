@@ -27,6 +27,7 @@ def paths(cc):
         incentives_json=out / "incentives.json", incentives_csv=out / "incentives.csv", incentives_cache=cache / "incentives",
         climate_json=out / "climate.json", climate_csv=out / "climate.csv", climate_cache=cache / "climate",
         housing_json=out / "housing.json", housing_csv=out / "housing.csv", housing_cache=cache / "housing",
+        bus_cache=cache / "bus",
         hospitals_placed=data / "hospitals.json", hospital_overrides=data / "hospital_overrides.json",
     )
 
