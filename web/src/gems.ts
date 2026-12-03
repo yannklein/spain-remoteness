@@ -341,31 +341,70 @@ const FIELDS: Field[] = [
   },
 ]
 
-/** The filter as a short URL-safe code (values off the choice lists snap to the nearest choice). */
-export function encodeGems(f: GemFilters): string {
+// Codes with the map view start with "2" and put it in the lowest digits, so a filter with most
+// settings off still gives a short code: the centre on a fixed 0.001° grid over Europe (not the
+// country's bounds: those may change) and the zoom in half levels. About 37 bits: 6 characters.
+export interface View { lng: number; lat: number; zoom: number }
+const WITH_VIEW = '2'
+const GRID = { lng: [-32, 45], lat: [25, 72], zoom: [2, 16] }
+const NLNG = (GRID.lng[1] - GRID.lng[0]) * 1000 + 1
+const NLAT = (GRID.lat[1] - GRID.lat[0]) * 1000 + 1
+const NZOOM = (GRID.zoom[1] - GRID.zoom[0]) * 2 + 1
+const VIEWS = BigInt(NLNG) * BigInt(NLAT) * BigInt(NZOOM)
+const clamp = (v: number, [lo, hi]: number[]) => Math.min(hi, Math.max(lo, v))
+
+function viewIndex(v: View): bigint {
+  const x = Math.round((clamp(v.lng, GRID.lng) - GRID.lng[0]) * 1000)
+  const y = Math.round((clamp(v.lat, GRID.lat) - GRID.lat[0]) * 1000)
+  const z = Math.round((clamp(v.zoom, GRID.zoom) - GRID.zoom[0]) * 2)
+  return (BigInt(z) * BigInt(NLAT) + BigInt(y)) * BigInt(NLNG) + BigInt(x)
+}
+
+/** The filter (and the map view, if given) as a short URL-safe code; values off the choice lists snap
+ * to the nearest choice. */
+export function encodeGems(f: GemFilters, view?: View | null): string {
   let n = 0n
   for (const field of [...FIELDS].reverse()) n = n * BigInt(field.radix) + BigInt(field.put(f as unknown as F))
+  if (view) n = n * VIEWS + viewIndex(view)
   let out = ''
   do {
     out = B64[Number(n % 64n)] + out
     n /= 64n
   } while (n > 0n)
-  return VERSION + out
+  return (view ? WITH_VIEW : VERSION) + out
 }
 
-/** The filter of a short code, or null when the code is not one. */
-export function decodeGems(code: string): GemFilters | null {
-  if (code[0] !== VERSION || code.length < 2 || code.length > 16) return null
+function unpack(code: string): { f: GemFilters; view: View | null } | null {
+  if ((code[0] !== VERSION && code[0] !== WITH_VIEW) || code.length < 2 || code.length > 20) return null
   let n = 0n
   for (const ch of code.slice(1)) {
     const d = B64.indexOf(ch)
     if (d < 0) return null
     n = n * 64n + BigInt(d)
   }
+  let view: View | null = null
+  if (code[0] === WITH_VIEW) {
+    const i = Number(n % VIEWS)
+    n /= VIEWS
+    const x = i % NLNG
+    const y = Math.floor(i / NLNG) % NLAT
+    const z = Math.floor(i / NLNG / NLAT)
+    view = { lng: (GRID.lng[0] * 1000 + x) / 1000, lat: (GRID.lat[0] * 1000 + y) / 1000, zoom: GRID.zoom[0] + z / 2 }
+  }
   const f = { ...DEFAULTS } as unknown as F
   for (const field of FIELDS) {
     field.take(Number(n % BigInt(field.radix)), f)
     n /= BigInt(field.radix)
   }
-  return n === 0n ? (f as unknown as GemFilters) : null
+  return n === 0n ? { f: f as unknown as GemFilters, view } : null
+}
+
+/** The filter of a short code, or null when the code is not one. */
+export function decodeGems(code: string): GemFilters | null {
+  return unpack(code)?.f ?? null
+}
+
+/** The map view of a short code, or null (no view, or not a code). */
+export function decodeView(code: string): View | null {
+  return unpack(code)?.view ?? null
 }

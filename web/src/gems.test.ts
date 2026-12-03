@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { DEFAULTS, decodeGems, encodeGems, formatHash, judge, parseHash, type GemFilters } from './gems'
+import { DEFAULTS, decodeGems, decodeView, encodeGems, formatHash, judge, parseHash, type GemFilters } from './gems'
 
 const PINNED_DEFAULTS_CODE = '1IfMQ' // never update this: links already shared use it
 
@@ -263,6 +263,33 @@ describe('short code', () => {
     expect(decodeGems('')).toBeNull()
     expect(decodeGems('1a b')).toBeNull()
     expect(decodeGems('9' + encodeGems(DEFAULTS).slice(1))).toBeNull()
-    expect(decodeGems(encodeGems(DEFAULTS) + 'AAAAAAAA')).toBeNull()
+    expect(decodeGems(encodeGems(DEFAULTS) + 'A'.repeat(20))).toBeNull()
+  })
+})
+
+describe('short code with the map view', () => {
+  const view = { lng: -3.7032, lat: 40.4168, zoom: 8.3 }
+  it('carries the centre to 0.001° and the zoom to half a level', () => {
+    expect(decodeView(encodeGems(DEFAULTS, view))).toEqual({ lng: -3.703, lat: 40.417, zoom: 8.5 })
+  })
+  it('keeps the filter', () => {
+    const f2 = { ...DEFAULTS, pop: 5000, must: ['air' as const, 'water' as const], water: true }
+    expect(decodeGems(encodeGems(f2, view))).toEqual(f2)
+  })
+  it('adds about 6 characters', () => {
+    expect(encodeGems(DEFAULTS, view).length).toBeLessThanOrEqual(12)
+    expect(encodeGems({ ...DEFAULTS, must: ['net', 'water'] }, { lng: 44.9, lat: 71.9, zoom: 16 }).length).toBeLessThanOrEqual(19)
+  })
+  it('has no view in a code made without one, including the links already shared', () => {
+    expect(decodeView(encodeGems(DEFAULTS))).toBeNull()
+    expect(decodeView(PINNED_DEFAULTS_CODE)).toBeNull()
+  })
+  it('clamps a view outside the grid', () => {
+    expect(decodeView(encodeGems(DEFAULTS, { lng: -80, lat: 10, zoom: 30 }))).toEqual({ lng: -32, lat: 25, zoom: 16 })
+  })
+  it('works in Greece and the Canaries', () => {
+    for (const v of [{ lng: 25.479, lat: 36.399, zoom: 10 }, { lng: -17.9, lat: 28.1, zoom: 5.5 }]) {
+      expect(decodeView(encodeGems(DEFAULTS, v))).toEqual(v)
+    }
   })
 })

@@ -100,6 +100,7 @@ import {
   POP_CHOICES,
   TIME_CHOICES,
   decodeGems,
+  decodeView,
   encodeGems,
   formatHash,
   judge,
@@ -229,6 +230,7 @@ let country: Country = hashCountry === 'fr' || hashCountry === 'gr' ? hashCountr
 setDataCountry(country)
 let mode: Mode = hashMode === 'g' ? 'gems' : MODES.find((m) => m === hashMode) ?? 'cities'
 const tiers: Record<Mode, Tier> = { cities: 2, airports: 2, internet: 1, hospitals: 2, housing: 1, climate: 1, incentives: 1, setting: 1, gems: 2 }
+const sharedView = hashMode === 'g' ? decodeView(hashCode) : null
 let gemFilters: GemFilters =
   hashMode === 'g' ? decodeGems(hashCode) ?? { ...GEM_DEFAULTS } : mode === 'gems' ? parseHash(hashQuery) : { ...GEM_DEFAULTS }
 let tier: Tier = tiers[mode]
@@ -1187,7 +1189,8 @@ async function main() {
     zoom: 4.5,
     attributionControl: { compact: true },
   })
-  map.fitBounds(VIEWS[country][0].bounds, { padding: padding(), animate: false })
+  if (sharedView) map.jumpTo({ center: [sharedView.lng, sharedView.lat], zoom: sharedView.zoom })
+  else map.fitBounds(VIEWS[country][0].bounds, { padding: padding(), animate: false })
   map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right')
 
   map.on('load', () => {
@@ -1347,7 +1350,8 @@ async function main() {
   })
   $('#g-share').addEventListener('click', async () => {
     const button = $('#g-share')
-    const url = `${location.origin}${location.pathname}#${country}/g/${encodeGems(readGemControls())}`
+    const c = map.getCenter()
+    const url = `${location.origin}${location.pathname}#${country}/g/${encodeGems(readGemControls(), { lng: c.lng, lat: c.lat, zoom: map.getZoom() })}`
     try {
       await navigator.clipboard.writeText(url)
       button.textContent = 'Link copied'
