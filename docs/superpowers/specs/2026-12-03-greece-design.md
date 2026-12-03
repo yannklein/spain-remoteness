@@ -41,3 +41,6 @@ Views: Mainland, Crete, Aegean, Ionian.
 - **Incentives:** ENFIA cut in small settlements, island VAT, relocation grant (11 border regional units). Art. 5C
   income tax break is nationwide, so it is not mapped.
 - **Character:** 772 traditional settlements (731 located, 547 communities) and Wikidata monuments.
+- **Regional hubs (revised 2026-12-03):** GeoNames codes only the old prefecture capitals as seats, so island towns that
+  became regional-unit capitals in 2011 (Kos, Kalymnos, Naxos…) were missing. A regional unit (code[:2]) without a hub
+  now gets its largest town as one, from 5,000 inhabitants: 9 more hubs.

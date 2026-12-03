@@ -39,6 +39,17 @@ def test_tiers():
     assert bg.tiers(comms) == {"A": 1, "B": 2, "C": 2, "D": 2, "E": 2}
 
 
+def test_main_town_of_each_regional_unit_without_a_hub():
+    """Regional units (code[:2]) since 2011: one without a hub gets its largest town, from 5,000 inhabitants."""
+    c = lambda code, pop, seat=None: {"code": code, "pop": pop, "province": "Dodecanese", "seat": seat,  # noqa: E731
+                                      "tier1": False}
+    comms = [c("69010101", 56000, "PPLA2"),   # Rhodes: the province's seat
+             c("64010101", 21000), c("64020101", 3000),   # Kos unit: Kos town becomes a hub
+             c("56010101", 6000, "PPLA2"), c("56020101", 7000),   # Samos unit has its seat: Karlovasi stays
+             c("62010101", 3000)]   # Karpathos: under 5,000
+    assert bg.tiers(comms) == {"69010101": 2, "64010101": 2, "56010101": 2}
+
+
 def test_gateway_hops_reach_known_destinations():
     """Greece's gateways patch rail and bus lines missing from TravelTime: every hop starts at a listed
     station and ends at Athens, Thessaloniki or Athens airport, within the 3 h cap."""

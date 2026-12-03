@@ -4,7 +4,8 @@
 - Village centre and name: the main GeoNames populated place inside each community (seat codes first, then the
   name that matches the community's, then population), else the polygon's representative point.
 - Province: the NUTS-3 region containing the centre (Eurostat GISCO NUTS 2024, 52 regions).
-- City tiers (nested): 1 Athens and Thessaloniki; 2 + regional and regional-unit seats (GeoNames PPLC/PPLA/PPLA2),
+- City tiers (nested): 1 Athens and Thessaloniki; 2 + regional and prefecture seats (GeoNames PPLC/PPLA/PPLA2),
+  the main town (5,000+) of every regional unit without one,
   the largest community of a NUTS-3 region that has no seat, and communities over 100k; 3 + communities over 50k.
 
 Usage: python pipeline/build_places_gr.py
@@ -26,6 +27,7 @@ P = paths("gr")
 LAU_URL = "https://gisco-services.ec.europa.eu/distribution/v2/lau/geojson/LAU_RG_01M_2024_4326.geojson"
 NUTS_URL = "https://gisco-services.ec.europa.eu/distribution/v2/nuts/geojson/NUTS_RG_01M_2024_4326_LEVL_3.geojson"
 GEONAMES_URL = "https://download.geonames.org/export/dump/GR.zip"
+RU_HUB_MIN_POP = 5000   # main town of a regional unit without a seat: a hub from this size
 SEATS = {"PPLC": 5, "PPLA": 4, "PPLA2": 3, "PPLA3": 2}
 NO_RESIDENTS = {"99010000"}   # Mount Athos: a self-governing monastic area nobody can settle in
 PREFIXES = ("δημοτικη κοινοτητα ", "τοπικη κοινοτητα ")
@@ -73,6 +75,15 @@ def tiers(comms):
             out[c["code"]] = 2
         elif c["pop"] > 50_000:
             out[c["code"]] = 3
+    # Regional units (code[:2], since 2011) without a hub: their main town is one (Kos, Naxos, Ierapetra...)
+    hubs = {code[:2] for code, t in out.items() if t <= 2}
+    main_town = {}
+    for c in comms:
+        ru = c["code"][:2]
+        if ru not in hubs and c["pop"] >= RU_HUB_MIN_POP and c["pop"] > main_town.get(ru, {"pop": 0})["pop"]:
+            main_town[ru] = c
+    for c in main_town.values():
+        out[c["code"]] = 2
     return out
 
 

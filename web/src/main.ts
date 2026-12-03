@@ -148,7 +148,7 @@ const CITY_TEXT: Record<Country, TierText> = {
   },
   gr: {
     1: { label: 'Metros', noun: 'metro', help: 'Athens and Thessaloniki.' },
-    2: { label: 'Regional hubs', noun: 'regional hub', help: 'Regional and prefecture capitals plus every community over 100k.' },
+    2: { label: 'Regional hubs', noun: 'regional hub', help: 'Regional and prefecture capitals, the main town (5,000+) of every regional unit without one (Kos, Naxos, Mykonos…), plus every community over 100k.' },
     3: { label: 'All urban', noun: 'urban area', help: 'Regional hubs plus every community over 50k.' },
   },
 }
