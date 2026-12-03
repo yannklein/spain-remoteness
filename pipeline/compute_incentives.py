@@ -3,7 +3,7 @@
 Spain: the offers' coverage comes from population rules or the official lists the tax agency links to
 (PDFs read with `pdftotext -layout`, from poppler), Valencia's open data and Orden PRE/1/2025 for Cantabria.
 France: the ministry's FRR / FRR+ commune list.
-Usage: python pipeline/compute_incentives.py --country es|fr
+Usage: python pipeline/compute_incentives.py --country es|fr|gr
 """
 
 import argparse
@@ -235,6 +235,25 @@ def run_fr(p, places, cfg):
     return cover
 
 
+def run_gr(p, places, cfg):
+    from geo import load_municipalities
+    munis = places["municipalities"]
+    pops = {m["code"]: m.get("pop") for m in munis}
+    cover = {o["id"]: {} for o in cfg.OFFERS}
+    vat_codes = [c for c in pops if cfg.vat_island(c, 0)]
+    island = cfg.island_population(load_municipalities(p.topo), vat_codes, pops)
+    for m in munis:
+        c, pop = m["code"], m.get("pop") or 0
+        limit = cfg.enfia_limit(c)
+        if limit and pop <= limit:
+            cover["enfia"][c] = None
+        if cfg.in_relocation_area(c):
+            cover["relocation"][c] = None
+        if c in island and cfg.vat_island(c, island[c]):
+            cover["vat_islands"][c] = None
+    return cover
+
+
 def main():
     ap = argparse.ArgumentParser()
     add_country_arg(ap)
@@ -242,8 +261,8 @@ def main():
     p = paths(args.country)
     places = load_json(p.places)
     cfg = importlib.import_module(f"countries.{args.country}_incentives")
-    cover = (run_es if args.country == "es" else run_fr)(p, places, cfg)
-    out = build_output(places, cfg.OFFERS, cover, {"checked": "2026-11", "notes": (cfg.__doc__ or "").strip().split("\n\n")[0]})
+    cover = {"es": run_es, "fr": run_fr, "gr": run_gr}[args.country](p, places, cfg)
+    out = build_output(places, cfg.OFFERS, cover, {"checked": "2026-12" if args.country == "gr" else "2026-11", "notes": (cfg.__doc__ or "").strip().split("\n\n")[0]})
     dump_json(out, p.incentives_json, compact=True)
     write_csv(p.incentives_csv, *incentives_csv_rows(out, places["municipalities"]))
     counts = {o["id"]: len(cover.get(o["id"], {})) for o in cfg.OFFERS}
