@@ -6,11 +6,11 @@ nearest **main city by public transport**, taking the best connection of a weekd
 The question "what is a main city?" has no single answer, so the map lets you
 switch between three definitions:
 
-| Tier | Definition | Why |
-|---|---|---|
-| **Metros** | The 6 municipalities over 500k people: Madrid, Barcelona, València, Sevilla, Zaragoza, Málaga | "How far from a big city?" |
+| Tier                              | Definition                                                                                                  | Why                                                                                                                   |
+| --------------------------------- | ----------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| **Metros**                  | The 6 municipalities over 500k people: Madrid, Barcelona, València, Sevilla, Zaragoza, Málaga             | "How far from a big city?"                                                                                            |
 | **Regional hubs** (default) | The 50 provincial capitals + Ceuta, Melilla, Mérida, Santiago de Compostela + every municipality over 100k | Where hospitals, universities, courts and administration are. Teruel (36k) counts because it serves a whole province. |
-| **All urban** | Regional hubs + every municipality over 50k | 50k is the core-city threshold Eurostat uses for Functional Urban Areas |
+| **All urban**               | Regional hubs + every municipality over 50k                                                                 | 50k is the core-city threshold Eurostat uses for Functional Urban Areas                                               |
 
 Tiers are nested, so a municipality's time can only drop as the definition widens.
 Main-city municipalities themselves are shown in grey; everything else gets a colour.
@@ -68,11 +68,11 @@ The same page has an **Airports** view (`#airports`): public transport time from
 municipality to the nearest airport, with the same method as the cities map (best of
 08:30 / 11:30 / 14:30 Tuesday arrivals, 3 h cap, islands on their own).
 
-| Category | Rule |
-|---|---|
+| Category                   | Rule                                                                     |
+| -------------------------- | ------------------------------------------------------------------------ |
 | **Intercontinental** | at least one scheduled route longer than 4,000 km (Americas, Gulf, Asia) |
-| **Europe** (default) | at least one scheduled route to another European country |
-| **Any airport** | any scheduled passenger flight, domestic included |
+| **Europe** (default) | at least one scheduled route to another European country                 |
+| **Any airport**      | any scheduled passenger flight, domestic included                        |
 
 Categories are nested. Each airport has two of them: counting **year-round** routes only, or
 also **seasonal** ones (summer-only, or winter-only in the Canaries). The page's
@@ -164,11 +164,11 @@ Quarter extracts for Spain are cached in `.cache/internet/`.
 The **Hospitals** view (`#hospitals`) answers "if I work remotely here and need a hospital, how far is it?",
 with the same public transport method as the cities and airports maps.
 
-| Category | Rule (Catálogo Nacional de Hospitales 2025, Ministerio de Sanidad) |
-|---|---|
-| **Major** | public general hospital with a cardiac cath lab (`HEM` > 0) and ≥ 100 beds |
+| Category                   | Rule (Catálogo Nacional de Hospitales 2025, Ministerio de Sanidad)                                                                                                            |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Major**            | public general hospital with a cardiac cath lab (`HEM` > 0) and ≥ 100 beds                                                                                                  |
 | **Public** (default) | public general hospital: run by a public body, or in the public network by agreement ("Red de utilización pública", "Concierto sustitutorio": e.g. Figueres, Olot, Palamós) |
-| **Any** | any general hospital, private clinics included |
+| **Any**              | any general hospital, private clinics included                                                                                                                                 |
 
 Specialised, long-stay, mental-health and other inpatient centres are left out. Currently 106 major,
 321 public and 549 general hospitals.
@@ -214,13 +214,13 @@ web/public/data/es/  web/public/data/fr/   outputs: remoteness / airports / inte
 
 Every pipeline takes `--country es|fr` (default `es`); Spain's outputs are checked to regenerate byte for byte.
 
-| Map | France specifics |
-|---|---|
-| Base | ~34,700 communes from geo.api.gouv.fr (INSEE populations légales); origin = town hall (*mairie*); Etalab 2026 commune boundaries, simplified. Corsica is its own zone. |
-| Cities | 1 central communes of the 22 *métropoles* · 2 + every *préfecture* + communes > 100k · 3 + communes > 50k |
-| Airports | `pipeline/countries/fr_airports.py`, same rules as Spain. Points snapped to the airport's stop (`place_airports.py`, `data/fr/airport_points.json`). Cross-border links (Geneva, Luxembourg…) are mostly missing from TravelTime; 10 regional airports have no transit in the data. |
-| Internet | Ookla as for Spain; official coverage from Arcep *Ma connexion internet* (share of premises ≥ 100 Mbps / 1 Gbps; no 5G per commune). |
-| Hospitals | Only sites with a general emergency department (DREES SAE, table URGENCES2), positioned with FINESS coordinates (Lambert-93) and snapped to stops. 1 CHU/CHR · 2 public (incl. ESPIC, army hospitals) · 3 any. Search radius 150 km (300 km for CHU/CHR). |
+| Map       | France specifics                                                                                                                                                                                                                                                                           |
+| --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Base      | ~34,700 communes from geo.api.gouv.fr (INSEE populations légales); origin = town hall (*mairie*); Etalab 2026 commune boundaries, simplified. Corsica is its own zone.                                                                                                                  |
+| Cities    | 1 central communes of the 22 *métropoles* · 2 + every *préfecture* + communes > 100k · 3 + communes > 50k                                                                                                                                                                          |
+| Airports  | `pipeline/countries/fr_airports.py`, same rules as Spain. Points snapped to the airport's stop (`place_airports.py`, `data/fr/airport_points.json`). Cross-border links (Geneva, Luxembourg…) are mostly missing from TravelTime; 10 regional airports have no transit in the data. |
+| Internet  | Ookla as for Spain; official coverage from Arcep *Ma connexion internet* (share of premises ≥ 100 Mbps / 1 Gbps; no 5G per commune).                                                                                                                                                    |
+| Hospitals | Only sites with a general emergency department (DREES SAE, table URGENCES2), positioned with FINESS coordinates (Lambert-93) and snapped to stops. 1 CHU/CHR · 2 public (incl. ESPIC, army hospitals) · 3 any. Search radius 150 km (300 km for CHU/CHR).                                |
 
 ```bash
 python3 pipeline/build_places_fr.py                       # communes, city tiers, boundaries (npx mapshaper)
@@ -239,15 +239,15 @@ python3 pipeline/nudge_hospitals.py --country fr          # then compute_hospita
 Every map also exists for Greece: pick **Greece** at the top of the panel (`#gr/cities`, `#gr/gems`…). Folders follow
 the same pattern (`data/gr/`, `web/public/data/gr/`, `.cache/gr/`); arrival times are local (Europe/Athens).
 
-| Map | Greece specifics |
-|---|---|
-| Base | The 6,141 local communities (Eurostat GISCO LAU 2024, 2021 census population; Mount Athos left out). Village centre and Latin name from GeoNames (seat first, then population); province = NUTS-3. One zone: TravelTime routes the ferries. Cities: 1 Athens, Thessaloniki · 2 + regional and regional-unit seats, communities > 100k · 3 + > 50k. |
+| Map              | Greece specifics                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Base             | The 6,141 local communities (Eurostat GISCO LAU 2024, 2021 census population; Mount Athos left out). Village centre and Latin name from GeoNames (seat first, then population); province = NUTS-3. One zone: TravelTime routes the ferries. Cities: 1 Athens, Thessaloniki · 2 + regional and regional-unit seats, communities > 100k · 3 + > 50k.                                                                                                                                                                                                                                                              |
 | Cities, airports | **TravelTime misses much of the Greek network** (Dec 2026 probe): the Proastiakos suburban rail and many KTEL intercity and village buses. Trips into Athens, Thessaloniki and Athens airport are also estimated through 18 stations of those lines (`pipeline/countries/gr_crossborder.py`, same machinery as border stations, hatched). Village buses to regional capitals are not patched, so rural Greece looks more cut off than it is. Airports: `countries/gr_airports.py` (39; most island airports are international in summer only); 18 small island airports have no bus at all in the data. |
-| Internet | Ookla only: Greece publishes no open coverage per community. |
-| Hospitals | `pipeline/hospitals_gr.py`: the Greek Wikipedia list of hospitals (no open register with coordinates), placed from article coordinates, else Nominatim (name and town checked), else the town. 1 university and main referral hospitals · 2 ESY general hospitals · 3 + private general clinics. Specialised and military hospitals left out. |
-| Housing | None: Greece publishes no rent or price figures below regional indices. |
-| Incentives | `countries/gr_incentives.py`: ENFIA (property tax) −50% in 2026 and abolished from 2027 for main homes in settlements up to 1,500 inhabitants (1,700 in Western Macedonia and Evros; not mainland Attica) · VAT 30% lower on North Aegean and Dodecanese islands up to 20,000 inhabitants and Samothraki · €10,000 relocation grant in 11 border regional units. The nationwide 50% income-tax break for new residents (art. 5C) is not mapped. |
-| Setting | Nature and relief as elsewhere. Character: the designated traditional settlements of the Greek Wikipedia list (772, located through each article) and Wikidata monuments (protected buildings, archaeological sites, ancient monuments). |
+| Internet         | Ookla only: Greece publishes no open coverage per community.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| Hospitals        | `pipeline/hospitals_gr.py`: the Greek Wikipedia list of hospitals (no open register with coordinates), placed from article coordinates, else Nominatim (name and town checked), else the town. 1 university and main referral hospitals · 2 ESY general hospitals · 3 + private general clinics. Specialised and military hospitals left out.                                                                                                                                                                                                                                                                 |
+| Housing          | None: Greece publishes no rent or price figures below regional indices.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| Incentives       | `countries/gr_incentives.py`: ENFIA (property tax) −50% in 2026 and abolished from 2027 for main homes in settlements up to 1,500 inhabitants (1,700 in Western Macedonia and Evros; not mainland Attica) · VAT 30% lower on North Aegean and Dodecanese islands up to 20,000 inhabitants and Samothraki · €10,000 relocation grant in 11 border regional units. The nationwide 50% income-tax break for new residents (art. 5C) is not mapped.                                                                                                                                                             |
+| Setting          | Nature and relief as elsewhere. Character: the designated traditional settlements of the Greek Wikipedia list (772, located through each article) and Wikidata monuments (protected buildings, archaeological sites, ancient monuments).                                                                                                                                                                                                                                                                                                                                                                          |
 
 ```bash
 python3 pipeline/build_places_gr.py                       # communities, tiers, boundaries (npx mapshaper)
@@ -267,10 +267,10 @@ python3 pipeline/compute_incentives.py --country gr
 
 Rent and purchase prices per m² per municipality (`pipeline/compute_housing.py --country es|fr`, no API key):
 
-| | Rent (per month) | Buy |
-|---|---|---|
-| Spain | SERPAVI (Ministry of Housing): median of declared leases, houses and flats, latest of 2022–2024 (≥ 10 leases) | Coarse: Ministry appraisal value for towns over 25,000, the province average elsewhere (no open per-village sale prices; the notaries' portal forbids redistribution) |
-| France | ANIL "carte des loyers" 2025: advertised rents incl. charges; area-model predictions are marked | DVF statistics (Etalab): median €/m² of sales over 5 years (≥ 5 sales). None in Alsace-Moselle |
+|        | Rent (per month)                                                                                                | Buy                                                                                                                                                                   |
+| ------ | --------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Spain  | SERPAVI (Ministry of Housing): median of declared leases, houses and flats, latest of 2022–2024 (≥ 10 leases) | Coarse: Ministry appraisal value for towns over 25,000, the province average elsewhere (no open per-village sale prices; the notaries' portal forbids redistribution) |
+| France | ANIL "carte des loyers" 2025: advertised rents incl. charges; area-model predictions are marked                 | DVF statistics (Etalab): median €/m² of sales over 5 years (≥ 5 sales). None in Alsace-Moselle                                                                     |
 
 A municipality without its own figure gets the count-weighted mean of those within 10 km, marked "nearby". Every
 figure carries its scope (own / nearby / province / area); anything but "own" is hatched on the map. Rents are not
@@ -344,7 +344,7 @@ so foreign destinations are reached through **border stations** ("gateways"):
 Gateways, foreign cities (with tiers by each country's rule) and hops live in
 `pipeline/countries/{es,fr}_crossborder.py`; "verify" marks ride times taken from general knowledge of the line
 rather than a timetable checked in November 2026. Gateway results are cached without a position check: after
-moving a gateway, delete its `GW:<id>.json` in `.cache/<cc>/times/…`. Estimated times are hatched on the map, say "via <station>" in
+moving a gateway, delete its `GW:<id>.json` in `.cache/<cc>/times/…`. Estimated times are hatched on the map, say "via <station></station>" in
 the tooltip, and fill the `*_via` columns of the CSVs. Gateway results share the cities cache, so
 `compute_airports.py` reuses them.
 
@@ -356,7 +356,6 @@ Both datasets come as a flat CSV, one row per municipality, next to the JSON:
   urban area, `t*_city` its INE code.
 - `web/public/data/es/airports.csv`: `y1_min`..`y3_min` (year-round) and `s1_min`..`s3_min` (with seasonal
   routes) minutes to the nearest intercontinental / Europe / any airport, `*_airport` its IATA code.
-
 - `web/public/data/es/hospitals.csv`: `t1_min`..`t3_min` minutes to the nearest major / public / any hospital,
   `t*_hospital` its catalogue code (CODCNH, see `data/es/hospitals.json`).
 - `web/public/data/es/internet.csv`: `fixed_down_mbps`, `fixed_up_mbps`, `fixed_latency_ms`, `fixed_tests`,
