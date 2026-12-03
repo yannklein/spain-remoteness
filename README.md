@@ -245,7 +245,7 @@ the same pattern (`data/gr/`, `web/public/data/gr/`, `.cache/gr/`); arrival time
 | Cities, airports | **TravelTime misses much of the Greek network** (Dec 2026 probe): the Proastiakos suburban rail and many KTEL intercity and village buses. Trips into Athens, Thessaloniki and Athens airport are also estimated through 18 stations of those lines (`pipeline/countries/gr_crossborder.py`, same machinery as border stations, hatched). Village buses to regional capitals are not patched, so rural Greece looks more cut off than it is. Airports: `countries/gr_airports.py` (39; most island airports are international in summer only); 18 small island airports have no bus at all in the data. |
 | Internet         | Ookla only: Greece publishes no open coverage per community.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
 | Hospitals        | `pipeline/hospitals_gr.py`: the Greek Wikipedia list of hospitals (no open register with coordinates), placed from article coordinates, else Nominatim (name and town checked), else the town. 1 university and main referral hospitals · 2 ESY general hospitals · 3 + private general clinics. Specialised and military hospitals left out.                                                                                                                                                                                                                                                                 |
-| Housing          | None: Greece publishes no rent or price figures below regional indices.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| Housing          | Buy only: the official objective values (tax value per zone, 2021), median per community. No rent figures exist. |
 | Incentives       | `countries/gr_incentives.py`: ENFIA (property tax) −50% in 2026 and abolished from 2027 for main homes in settlements up to 1,500 inhabitants (1,700 in Western Macedonia and Evros; not mainland Attica) · VAT 30% lower on North Aegean and Dodecanese islands up to 20,000 inhabitants and Samothraki · €10,000 relocation grant in 11 border regional units. The nationwide 50% income-tax break for new residents (art. 5C) is not mapped.                                                                                                                                                             |
 | Setting          | Nature and relief as elsewhere. Character: the designated traditional settlements of the Greek Wikipedia list (772, located through each article) and Wikidata monuments (protected buildings, archaeological sites, ancient monuments).                                                                                                                                                                                                                                                                                                                                                                          |
 
@@ -265,18 +265,26 @@ python3 pipeline/compute_incentives.py --country gr
 
 ## Housing map
 
-Rent and purchase prices per m² per municipality (`pipeline/compute_housing.py --country es|fr`, no API key):
+Rent and purchase prices per m² per municipality (`pipeline/compute_housing.py --country es|fr|gr`, no API key):
 
 |        | Rent (per month)                                                                                                | Buy                                                                                                                                                                   |
 | ------ | --------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Spain  | SERPAVI (Ministry of Housing): median of declared leases, houses and flats, latest of 2022–2024 (≥ 10 leases) | Coarse: Ministry appraisal value for towns over 25,000, the province average elsewhere (no open per-village sale prices; the notaries' portal forbids redistribution) |
 | France | ANIL "carte des loyers" 2025: advertised rents incl. charges; area-model predictions are marked                 | DVF statistics (Etalab): median €/m² of sales over 5 years (≥ 5 sales). None in Alsace-Moselle                                                                     |
+| Greece | None (no rent figures per area are published)                                                                   | Objective values: the state's tax value per m² of every zone (decision 57732 ΕΞ 2021, ΦΕΚ Β' 2375/2021, in force since 2022), median of the community's zones. Tax values, below market prices: they rank places |
 
 A municipality without its own figure gets the count-weighted mean of those within 10 km, marked "nearby". Every
 figure carries its scope (own / nearby / province / area); anything but "own" is hatched on the map. Rents are not
 comparable between the countries (declared leases vs listings with charges), so the colour bins are per country.
 `housing.csv`: `rent_house`, `rent_flat`, `buy_house`, `buy_flat` (€/m²), `*_source` (own, nearby, province, area)
-and `*_n` (leases, listings or sales behind the figure).
+and `*_n` (leases, listings, sales or zones behind the figure).
+
+Greece: `pipeline/housing_gr.py` downloads the decision (a 4,614-page PDF, 62 MB), reads its Annex A with
+`pdftotext -layout` (poppler) and matches each zone row to a community: by name within the regional unit, the
+municipality telling namesakes apart; city districts go to the city. 13,724 of the 13,808 zones match, giving
+5,663 communities their own value (97% of people); 464 more are estimated from communities within 10 km (many
+villages entered the system only in 2025). The colour steps are Greece's own (€450–1,000), because tax values sit
+well below Spanish and French prices.
 
 ## Climate map
 

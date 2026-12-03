@@ -9,11 +9,14 @@ France
   rent  ANIL "carte des loyers" 2025: advertised rents incl. charges predicted for every commune; a
         prediction pooled over an area, with R² < 0.5 or < 30 listings counts as an area model.
   buy   DVF statistics (Etalab), 10 half-years: median €/m² of house / flat sales. None in Alsace-Moselle.
+Greece
+  buy   official objective values (tax value per zone, decision of 2021, in force since 2022): median of
+        the community's zones; see housing_gr.py. Tax values, below market prices. No rent.
 A municipality without its own figure gets the count-weighted mean of municipalities within 10 km
-(>= 10 leases or 5 sales in total), marked "nearby".
+(>= 10 leases, 5 sales or 3 zones in total), marked "nearby".
 
 Scopes: 0 own, 1 nearby, 2 province average, 3 area model.
-Usage: python pipeline/compute_housing.py --country es|fr
+Usage: python pipeline/compute_housing.py --country es|fr|gr
 """
 
 import argparse
@@ -366,13 +369,42 @@ def run_fr(p, places):
     return values, {"sources": ["Carte des loyers 2025 (ANIL)", "DVF statistics (Etalab)"], "notes": notes}
 
 
+MIN_ZONES = 3
+
+
+def run_gr(p, places):
+    import housing_gr
+    munis = places["municipalities"]
+    pdf = download(housing_gr.DECISION_URL, p.housing_cache / "objective_values_2021.pdf")
+    txt = p.housing_cache / "objective_values_2021.txt"
+    if not txt.exists():
+        txt.write_text(housing_gr.pdf_text(pdf), encoding="utf-8")
+    zones = housing_gr.parse_zones(txt.read_text(encoding="utf-8"))
+    matched, missed = housing_gr.match(zones, munis)
+    own = housing_gr.community_values(matched)
+    pts = {m["code"]: (m["lng"], m["lat"]) for m in munis}
+    values = {}
+    for key in ("bh", "bf"):
+        merge(values, key, own, 0)
+        merge(values, key, pool_nearby(pts, own, MIN_ZONES), 1)
+    print(f"{len(zones)} zones, {len(zones) - len(missed)} matched to {len(own)} communities")
+    notes = ["Buy: the official objective value (tax value per m²) of the community's zones, median; set in 2021 "
+             "and in force since 2022. Tax values are below market prices, far below in Athens and on the popular "
+             "islands: use them to compare places, not as prices. Hatched: no zone in the community (many "
+             "villages entered the system only in 2025), estimated from communities within 10 km.",
+             "Rent: Greece publishes no rent figures per area."]
+    return values, {"sources": [housing_gr.SOURCE], "buy_all_dwellings": True, "buy_tax_value": True,
+                    "buy_period": "2021 (in force since 2022)", "notes": notes, "zones": len(zones),
+                    "zones_matched": len(zones) - len(missed)}
+
+
 def main():
     ap = argparse.ArgumentParser()
     add_country_arg(ap)
     args = ap.parse_args()
     p = paths(args.country)
     places = load_json(p.places)
-    values, params = (run_es if args.country == "es" else run_fr)(p, places)
+    values, params = {"es": run_es, "fr": run_fr, "gr": run_gr}[args.country](p, places)
     out = build_output(places, values, params)
     dump_json(out, p.housing_json, compact=True)
     write_csv(p.housing_csv, *housing_csv_rows(out, places["municipalities"]))

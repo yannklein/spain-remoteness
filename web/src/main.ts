@@ -593,7 +593,9 @@ function refresh(map: maplibregl.Map) {
     airports: AIRPORT_TEXT,
     internet: METRICS,
     hospitals: HOSPITAL_TEXTS[country],
-    housing: HOUSING_TEXT,
+    housing: country === 'gr'
+      ? { ...HOUSING_TEXT, 2: { ...HOUSING_TEXT[2], help: 'Official tax value per m² (objective value), any home.' } }
+      : HOUSING_TEXT,
     climate: CLIMATE_TEXT,
     incentives: country === 'gr'
       ? { ...INCENTIVE_TEXT, 1: { ...INCENTIVE_TEXT[1], help: 'Tax cuts for living here: property tax (ENFIA) on your main home, lower VAT on small islands.' } }
@@ -651,7 +653,9 @@ function refresh(map: maplibregl.Map) {
       ? `<strong>${CLIMATE_TEXT[tier].label}</strong> a year at each town, averaged over ${climate?.params.period ?? '2015–2024'} (Copernicus, ~25 km grid).`
       : mode === 'housing'
       ? country === 'gr'
-        ? 'No <strong>housing</strong> figures for Greece: see below.'
+        ? tier === 1
+          ? 'Greece publishes no <strong>rent</strong> figures per area: see Buy.'
+          : 'Official <strong>tax value</strong> per m² (objective value, 2021). It ranks places; market prices are higher.'
         : country === 'es'
         ? tier === 1
           ? 'Median <strong>rent</strong> per m² a month from declared leases (Ministry of Housing).'
@@ -717,7 +721,7 @@ function refresh(map: maplibregl.Map) {
     internet: 'Internet speeds have not been computed yet. Run <code>python3 pipeline/compute_internet.py</code>.',
     hospitals: 'Hospital travel times have not been computed yet. Run <code>python3 pipeline/compute_hospitals.py</code>.',
     housing: country === 'gr'
-      ? 'Greece publishes no rent or price figures per community or district (only regional price indices), so there is no housing map for Greece.'
+      ? 'Housing values have not been computed yet. Run <code>python3 pipeline/compute_housing.py --country gr</code>.'
       : 'Housing prices have not been computed yet. Run <code>python3 pipeline/compute_housing.py</code>.',
     climate: 'Climate has not been computed yet. Run <code>python3 pipeline/compute_climate.py</code>.',
     incentives: 'Incentives have not been computed yet. Run <code>python3 pipeline/compute_incentives.py</code>.',
@@ -1024,7 +1028,7 @@ function gemTooltip(p: Record<string, unknown>): string {
       const fmt = (v: number) => (rent ? `€${v.toFixed(1)}` : `€${Math.round(v).toLocaleString('en')}`)
       value = c.value === null
         ? 'no figure'
-        : `${c.scope ? '≈ ' : ''}${fmt(c.value)}/m²${rent ? ' a month' : ''}, ${!rent && housing?.params.buy_all_dwellings ? 'any home' : lp.kind}${c.scope ? ` (${SCOPE_TEXT[c.scope]})` : ''}`
+        : `${c.scope ? '≈ ' : ''}${fmt(c.value)}/m²${rent ? ' a month' : ''}, ${!rent && housing?.params.buy_tax_value ? 'tax value' : !rent && housing?.params.buy_all_dwellings ? 'any home' : lp.kind}${c.scope ? ` (${SCOPE_TEXT[c.scope]})` : ''}`
       limit = `≤ ${fmt(lp.max)}`
     } else {
       const l = f[c.crit]!
@@ -1122,7 +1126,7 @@ function setTier(map: maplibregl.Map, t: Tier) {
 
 async function setMode(map: maplibregl.Map, m: Mode) {
   mode = m
-  tier = tiers[m]
+  tier = m === 'housing' && country === 'gr' ? 2 : tiers[m] // Greece: no rent figures, open on Buy
   writeHash()
   if (loading) return refresh(map) // the country's data will apply this mode when it arrives
   if (m === 'airports') await ensureAirports(map)
@@ -1142,7 +1146,7 @@ async function setMode(map: maplibregl.Map, m: Mode) {
 
 function tooltipHTML(p: Record<string, unknown>, at?: [number, number]): string {
   if (mode === 'gems') return gemTooltip(p)
-  if (mode === 'housing') return housingTooltip(p, !!housing?.params.buy_all_dwellings)
+  if (mode === 'housing') return housingTooltip(p, !!housing?.params.buy_all_dwellings, !!housing?.params.buy_tax_value)
   if (mode === 'climate') return climateTooltip(p, climate?.params.period ?? '')
   if (mode === 'incentives') return incentiveTooltip(p, incentives, young, country)
   if (mode === 'setting') return settingTooltip(p)
@@ -1236,7 +1240,7 @@ async function main() {
       data: geo!,
       promoteId: 'code',
       attribution:
-        'Travel times © <a href="https://traveltime.com">TravelTime</a> · Boundaries © IGN · Population © INE · Stops © OpenStreetMap · Speed tests © Ookla · Coverage © SETID / Arcep · Hospitals © Ministerio de Sanidad / FINESS, DREES · Communes © INSEE, Etalab · Housing © MIVAU, ANIL, DVF · Climate © Copernicus (C3S, ERA5) · Incentives © AEAT, regional governments, ANCT · Setting © ESA WorldCover, NASA MODIS, Copernicus DEM, Wikidata, Ministère de la Culture · Greece: communities © EuroGeographics (GISCO), ELSTAT · places © GeoNames · hospitals and traditional settlements © Wikipedia (CC BY-SA), OpenStreetMap · incentives © AADE, gov.gr',
+        'Travel times © <a href="https://traveltime.com">TravelTime</a> · Boundaries © IGN · Population © INE · Stops © OpenStreetMap · Speed tests © Ookla · Coverage © SETID / Arcep · Hospitals © Ministerio de Sanidad / FINESS, DREES · Communes © INSEE, Etalab · Housing © MIVAU, ANIL, DVF · Climate © Copernicus (C3S, ERA5) · Incentives © AEAT, regional governments, ANCT · Setting © ESA WorldCover, NASA MODIS, Copernicus DEM, Wikidata, Ministère de la Culture · Greece: communities © EuroGeographics (GISCO), ELSTAT · places © GeoNames · hospitals and traditional settlements © Wikipedia (CC BY-SA), OpenStreetMap · incentives © AADE, gov.gr · objective values © Ministry of National Economy and Finance',
     })
     map.addSource('provinces', { type: 'geojson', data: provincesGeo! })
     map.addSource('dests', { type: 'geojson', data: destGeoJSON() })

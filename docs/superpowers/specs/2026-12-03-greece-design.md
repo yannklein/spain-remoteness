@@ -37,7 +37,9 @@ Views: Mainland, Crete, Aegean, Ionian.
 - **Hospitals:** the Greek Wikipedia list (112 kept: 14 major, 92 public, 6 private), placed by article
   coordinates or Nominatim with a name and 25 km check; 25 at town level, 4 still unattached after nudging.
 - **Airports:** 39 curated; 18 small island airports have no public transport in the data.
-- **Housing:** no map (no open per-area figures).
+- **Housing (revised 2026-12-03):** buy only, from the official objective values (tax value per zone, 2021 decision
+  ΦΕΚ Β' 2375/2021): median of the community's zones, labelled as a tax value below market prices. No rent source exists
+  (Spitogatos publishes regional asking rents only, and sells its data).
 - **Incentives:** ENFIA cut in small settlements, island VAT, relocation grant (11 border regional units). Art. 5C
   income tax break is nationwide, so it is not mapped.
 - **Character:** 772 traditional settlements (731 located, 547 communities) and Wikidata monuments.
