@@ -145,6 +145,11 @@ const CITY_TEXT: Record<Country, TierText> = {
     2: { label: 'Hubs', noun: 'regional hub', help: 'Métropoles plus every préfecture and every commune over 100k.' },
     3: { label: 'All urban', noun: 'urban area', help: 'Regional hubs plus every commune over 50k.' },
   },
+  gr: {
+    1: { label: 'Metros', noun: 'metro', help: 'Athens and Thessaloniki.' },
+    2: { label: 'Regional hubs', noun: 'regional hub', help: 'Regional and prefecture capitals plus every community over 100k.' },
+    3: { label: 'All urban', noun: 'urban area', help: 'Regional hubs plus every community over 50k.' },
+  },
 }
 
 /** France counts only hospitals with a general emergency department (DREES SAE). */
@@ -154,7 +159,7 @@ const HOSPITAL_TEXT_FR: TierText = {
   3: { label: 'Any', noun: 'a hospital', help: 'Any hospital with an emergency department, private clinics included.' },
 }
 
-const COUNTRY_NAME: Record<Country, string> = { es: 'Spain', fr: 'France' }
+const COUNTRY_NAME: Record<Country, string> = { es: 'Spain', fr: 'France', gr: 'Greece' }
 
 function title(m: Mode): string {
   const where = `rural ${COUNTRY_NAME[country]}`
@@ -183,6 +188,12 @@ const VIEWS: Record<Country, { id: string; label: string; bounds: Bounds }[]> = 
     { id: 'metropole', label: 'Métropole', bounds: [[-5.3, 41.3], [9.6, 51.15]] },
     { id: 'corse', label: 'Corse', bounds: [[8.5, 41.3], [9.6, 43.1]] },
   ],
+  gr: [
+    { id: 'mainland', label: 'Mainland', bounds: [[19.3, 36.2], [26.7, 41.8]] },
+    { id: 'crete', label: 'Crete', bounds: [[23.4, 34.8], [26.4, 35.7]] },
+    { id: 'aegean', label: 'Aegean', bounds: [[23.0, 35.3], [29.7, 40.5]] },
+    { id: 'ionian', label: 'Ionian', bounds: [[19.3, 36.6], [21.3, 39.9]] },
+  ],
 }
 
 const BASE_STYLE = 'https://tiles.openfreemap.org/styles/positron'
@@ -198,7 +209,7 @@ const MODES: Mode[] = ['cities', 'airports', 'internet', 'hospitals', 'housing',
 // hash: "#fr/hospitals", "#es/airports", "#fr/gems?pop=20000&…"; old links ("#airports") mean Spain
 const [hashPath, hashQuery = ''] = location.hash.slice(1).split('?')
 const [hashCountry, hashMode] = hashPath.includes('/') ? hashPath.split('/') : ['es', hashPath]
-let country: Country = hashCountry === 'fr' ? 'fr' : 'es'
+let country: Country = hashCountry === 'fr' || hashCountry === 'gr' ? hashCountry : 'es'
 setDataCountry(country)
 let mode: Mode = MODES.find((m) => m === hashMode) ?? 'cities'
 const tiers: Record<Mode, Tier> = { cities: 2, airports: 2, internet: 1, hospitals: 2, housing: 1, climate: 1, incentives: 1, setting: 1, gems: 2 }
@@ -583,7 +594,7 @@ function refresh(map: maplibregl.Map) {
   })
   $('#summer-wrap').hidden = mode !== 'airports'
   $('#summer-note').textContent =
-    country === 'fr' ? '(summer-only, or winter-only ski routes)' : '(summer-only, or winter-only in Canarias)'
+    country === 'fr' ? '(summer-only, or winter-only ski routes)' : country === 'gr' ? '(summer-only: most island routes)' : '(summer-only, or winter-only in Canarias)'
   $('#mobile-wrap').hidden = mode !== 'internet'
   // Spain's price to buy covers any home: the flats switch would change nothing there
   $('#young-wrap').hidden = mode !== 'incentives'
@@ -767,7 +778,7 @@ function paintGems(map: maplibregl.Map, r: GemResult) {
 
 function gemHeadline(r: GemResult): string {
   const n = (x: number) => x.toLocaleString('en')
-  const places = country === 'fr' ? 'communes' : 'municipalities'
+  const places = country === 'fr' ? 'communes' : country === 'gr' ? 'communities' : 'municipalities'
   const among = gemFilters.pop === null
     ? `all ${n(r.small)} ${places}`
     : `the ${n(r.small)} ${places} under ${n(gemFilters.pop)} inhabitants`

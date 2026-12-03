@@ -406,6 +406,68 @@ def character_fr(p, munis, locate):
                  "heritage": "Mérimée (Ministère de la Culture); sites patrimoniaux remarquables (Géoportail de l'Urbanisme)"}
 
 
+def parse_traditional(wikitext):
+    """Article titles of the settlements listed under each prefecture ("== Νομός ... ==") of the Greek Wikipedia list."""
+    out, inside = [], False
+    for line in wikitext.split("\n"):
+        if line.startswith("=="):
+            inside = line.strip("= ").startswith("Νομός")
+            continue
+        if inside and line.lstrip().startswith("*"):
+            for title in re.findall(r"\[\[([^\]|#]+)(?:\|[^\]]*)?\]\]", line):
+                if ":" not in title:
+                    out.append(title.strip())
+    return out
+
+
+def wiki_coordinates(titles):
+    """{title: (lat, lng)} from the Greek Wikipedia, 50 titles a request, following redirects."""
+    out = {}
+    for i in range(0, len(titles), 50):
+        batch = titles[i:i + 50]
+        url = "https://el.wikipedia.org/w/api.php?" + urllib.parse.urlencode(
+            {"action": "query", "prop": "coordinates", "titles": "|".join(batch), "redirects": 1, "format": "json",
+             "colimit": "max"})
+        with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=120) as r:
+            q = json.load(r)["query"]
+        back = {x["to"]: x["from"] for x in q.get("redirects", []) + q.get("normalized", [])}
+        for page in q.get("pages", {}).values():
+            if page.get("coordinates"):
+                c = page["coordinates"][0]
+                out[back.get(page["title"], page["title"])] = (c["lat"], c["lon"])
+    return out
+
+
+def character_gr(p, munis, locate):
+    """Greece: no beautiful-village label; designated traditional settlements (Greek Wikipedia list, located through
+    each article's coordinates) count as protected historic settlements; listed monuments from Wikidata."""
+    codes = {m["code"] for m in munis}
+    wiki_f = p.setting_cache / "traditional.json"
+    if not wiki_f.exists():
+        url = "https://el.wikipedia.org/w/api.php?" + urllib.parse.urlencode(
+            {"action": "parse", "page": "Κατάλογος παραδοσιακών οικισμών της Ελλάδας", "prop": "wikitext", "format": "json"})
+        with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=120) as r:
+            titles = parse_traditional(json.load(r)["parse"]["wikitext"]["*"])
+        dump_json({t: list(c) for t, c in wiki_coordinates(titles).items()} | {"_titles": titles}, wiki_f)
+    got = load_json(wiki_f)
+    titles = got.pop("_titles")
+    historic = {c for c in (locate(lng, lat) for lat, lng in got.values()) if c in codes}
+    f = p.setting_cache / "wikidata_monuments.json"
+    if not f.exists():
+        dump_json(sparql("SELECT DISTINCT ?i ?lat ?lon WHERE { VALUES ?d { wd:Q29048696 wd:Q29048715 wd:Q115796077 } "
+                         "?i wdt:P1435 ?d ; wdt:P17 wd:Q41 ; p:P625/psv:P625 [wikibase:geoLatitude ?lat ; "
+                         "wikibase:geoLongitude ?lon] }"), f, compact=True)
+    listed = {}
+    for b in load_json(f):
+        c = locate(float(b["lon"]["value"]), float(b["lat"]["value"]))
+        if c in codes:
+            listed[c] = listed.get(c, 0) + 1
+    out = {c: {"label": None, "historic": 1 if c in historic else 0, "listed": listed.get(c, 0)} for c in codes}
+    return out, {"labels": f"Traditional settlements (Greek Wikipedia list: {len(titles)} entries, {len(got)} located, "
+                           f"{len(historic)} communities)",
+                 "heritage": "Wikidata (CC0): protected buildings, archaeological sites and ancient monuments of Greece"}
+
+
 # ---- output -------------------------------------------------------------------------------------------------------
 
 FIELDS = ("nature", "water", "built", "ndvi", "relief", "elev", "label", "historic", "listed")
@@ -490,7 +552,8 @@ def main():
     stage("relief", heights)
     stage("ndvi", green)
     index = MuniIndex(load_municipalities(p.topo))
-    char, char_params = (character_es(p, munis) if args.country == "es" else character_fr(p, munis, index.locate))
+    char, char_params = (character_es(p, munis) if args.country == "es" else
+                         character_fr(p, munis, index.locate) if args.country == "fr" else character_gr(p, munis, index.locate))
     for c, v in char.items():
         values[c].update(v)
     params = dict(char_params, sources=["ESA WorldCover 2021 (CC BY 4.0)", "MODIS MOD13A1/MYD13A1 NDVI (NASA), 2021-2025",

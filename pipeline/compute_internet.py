@@ -317,6 +317,9 @@ def configure(cc):
     if cc == "fr":
         from countries import fr
         BBOX, COVERAGE_SOURCE = fr.BBOX, ARCEP_SOURCE
+    elif cc == "gr":
+        from countries import gr
+        BBOX, COVERAGE_SOURCE = gr.BBOX, None   # no official coverage figures per community
     else:
         BBOX, COVERAGE_SOURCE = (-18.5, 27.4, 4.5, 44.0), "Ministerio para la Transformación Digital y de la Función Pública (SETID)"
     common.TOPO_FILE, common.PLACES_FILE = p.topo, p.places
@@ -360,6 +363,8 @@ def main():
     est = estimate(tiles, located, centres, need)
     if COUNTRY == "fr":
         cov_year, coverage = read_coverage_arcep(fetch_arcep())
+    elif COUNTRY == "gr":
+        cov_year, coverage = None, {}
     else:
         cov_year, coverage = read_coverage(fetch_coverage())
     output = build_output(places, agg, quarters, est=est, coverage=coverage, coverage_year=cov_year)

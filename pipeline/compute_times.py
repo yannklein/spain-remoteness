@@ -37,6 +37,8 @@ SEARCHES_PER_REQUEST = 10
 CHUNK = 1999                     # regular endpoint: 2,000 ids per search, minus the arrival location
 SECONDS_PER_SEARCH = 0.55        # free keys allow ~120 searches/min; each search is a "hit"
 TIERS = (1, 2, 3)
+TIMEZONE = "Europe/Madrid"       # arrival times are local: France shares it, Greece is an hour ahead
+COUNTRY_TIMEZONES = {"es": "Europe/Madrid", "fr": "Europe/Paris", "gr": "Europe/Athens"}
 
 
 def headers():
@@ -48,7 +50,7 @@ def headers():
 
 
 def next_tuesday():
-    tz = ZoneInfo("Europe/Madrid")
+    tz = ZoneInfo(TIMEZONE)
     d = datetime.now(tz) + timedelta(days=1)
     while d.weekday() != 1:
         d += timedelta(days=1)
@@ -57,7 +59,7 @@ def next_tuesday():
 
 def arrival_times(times=ARRIVAL_TIMES):
     """Next Tuesday at each local time, as UTC ISO strings."""
-    tz = ZoneInfo("Europe/Madrid")
+    tz = ZoneInfo(TIMEZONE)
     day = next_tuesday()
     out = []
     for t in times:
@@ -288,8 +290,9 @@ def cities_csv_rows(output, munis):
 
 def configure(cc):
     """Point this module (and common) at a country's folders."""
-    global CACHE_DIR, OUTPUT_FILE, CITIES_CSV, PLACES_FILE
+    global CACHE_DIR, OUTPUT_FILE, CITIES_CSV, PLACES_FILE, TIMEZONE
     p = paths(cc)
+    TIMEZONE = COUNTRY_TIMEZONES[cc]
     CACHE_DIR, OUTPUT_FILE, CITIES_CSV, PLACES_FILE = p.times_cache, p.cities_json, p.cities_csv, p.places
     common.TOPO_FILE, common.PLACES_FILE = p.topo, p.places
 

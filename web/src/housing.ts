@@ -30,6 +30,7 @@ const KEYS = ['rh', 'rf', 'bh', 'bf'] as const
 const BINS: Record<string, Record<'r' | 'b', number[]>> = {
   es: { r: [3, 4, 5, 6, 8], b: [800, 1200, 1600, 2200, 3000] },
   fr: { r: [7, 8, 9, 10, 12], b: [800, 1200, 1600, 2200, 3000] },
+  gr: { r: [4, 6, 8, 10, 12], b: [800, 1200, 1600, 2200, 3000] },
 }
 const bins = (tier: Tier) => BINS[dataCountry()][tier === 1 ? 'r' : 'b']
 export const SCOPE_TEXT: Record<number, string> = {

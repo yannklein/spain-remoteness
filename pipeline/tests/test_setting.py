@@ -108,3 +108,18 @@ def test_historic_centre_contains_the_town_centre():
     munis = [{"code": "A", "lat": 43.05, "lng": 5.05}, {"code": "B", "lat": 43.05, "lng": 6.05},
              {"code": "C", "lat": 43.05, "lng": 5.5}]
     assert cs.centres_inside([square], munis) == {"A", "B"}   # every part counts; C is outside
+
+
+def test_greek_traditional_settlements_list():
+    wiki = """intro [[Αρχείο:Map.png|right]] text
+== Νομός Αιτωλοκαρνανίας ==
+*[[Ναύπακτος]]<ref>x</ref>
+
+== Νομός Αργολίδας ==
+*[[Άργος]] ''τμήμα πόλης''
+*[[Ερμιόνη Αργολίδας|Ερμιόνη]] (παραλία)
+* [[Ναύπλιο]], [[Τολό]]
+== Δείτε επίσης ==
+*[[Παραδοσιακός οικισμός]]
+"""
+    assert cs.parse_traditional(wiki) == ["Ναύπακτος", "Άργος", "Ερμιόνη Αργολίδας", "Ναύπλιο", "Τολό"]

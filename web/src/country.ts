@@ -1,5 +1,5 @@
 /** The selected country's data folder: every dataset of a country lives in ./data/<cc>/ (self-contained). */
-export type Country = 'es' | 'fr'
+export type Country = 'es' | 'fr' | 'gr'
 
 let current: Country = 'es'
 

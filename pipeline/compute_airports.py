@@ -126,6 +126,8 @@ def print_border_checks(munis, results):
 
 
 def configure(cc):
+    import compute_times
+    compute_times.TIMEZONE = compute_times.COUNTRY_TIMEZONES[cc]   # local arrival times
     global AIRPORT_CACHE_DIR, AIRPORTS_CSV, AIRPORTS_OUTPUT_FILE, PLACES_FILE, airport_list
     p = paths(cc)
     AIRPORT_CACHE_DIR, AIRPORTS_CSV, AIRPORTS_OUTPUT_FILE, PLACES_FILE = (

@@ -139,6 +139,8 @@ RADIUS_KM = None
 
 
 def configure(cc):
+    import compute_times
+    compute_times.TIMEZONE = compute_times.COUNTRY_TIMEZONES[cc]   # local arrival times
     global PLACED_FILE, OUTPUT_FILE, CSV_FILE, CACHE_DIR, PLACES_FILE, RADIUS_KM, SOURCE
     p = paths(cc)
     SOURCE = SOURCES[cc]
