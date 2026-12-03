@@ -64,69 +64,89 @@
         <div class="g-row">
           <span class="g-name">Size</span>
           <span>under <select id="g-pop" aria-label="Largest population"></select> inhabitants</span>
+          <span class="g-must-head" title="Tick a criterion's box to make it a must: a place that fails it is never a near miss">must</span>
         </div>
         <div class="g-row">
           <label class="g-name"><input type="checkbox" id="g-net-on" autocomplete="off" /> Internet</label>
           <span>≥ <select id="g-net-min" aria-label="Minimum download speed"></select> Mbps <select id="g-net-kind" aria-label="Connection type">
             <option value="fixed">fixed</option><option value="mobile">mobile</option><option value="either">fixed or mobile</option>
           </select></span>
+          <input type="checkbox" class="g-must" data-must="net" autocomplete="off" title="Must: a place that fails this is never a near miss" aria-label="net is a must" />
         </div>
         <label class="g-sub"><input type="checkbox" id="g-est" autocomplete="off" /> count estimates from nearby speed tests</label>
         <div class="g-row">
           <label class="g-name"><input type="checkbox" id="g-city-on" autocomplete="off" /> City</label>
           <span><select id="g-city-tier" aria-label="City category"></select> within <select id="g-city-max" aria-label="Longest time to a city"></select></span>
+          <input type="checkbox" class="g-must" data-must="city" autocomplete="off" title="Must: a place that fails this is never a near miss" aria-label="city is a must" />
         </div>
         <div class="g-row">
           <label class="g-name"><input type="checkbox" id="g-air-on" autocomplete="off" /> Airport</label>
           <span><select id="g-air-tier" aria-label="Airport category"></select> within <select id="g-air-max" aria-label="Longest time to an airport"></select></span>
+          <input type="checkbox" class="g-must" data-must="air" autocomplete="off" title="Must: a place that fails this is never a near miss" aria-label="air is a must" />
         </div>
         <label class="g-sub"><input type="checkbox" id="g-summer" autocomplete="off" /> count seasonal flights</label>
         <div class="g-row">
           <label class="g-name"><input type="checkbox" id="g-hosp-on" autocomplete="off" /> Hospital</label>
           <span><select id="g-hosp-tier" aria-label="Hospital category"></select> within <select id="g-hosp-max" aria-label="Longest time to a hospital"></select></span>
+          <input type="checkbox" class="g-must" data-must="hosp" autocomplete="off" title="Must: a place that fails this is never a near miss" aria-label="hosp is a must" />
         </div>
         <div class="g-row">
           <label class="g-name"><input type="checkbox" id="g-rent-on" autocomplete="off" /> Rent</label>
           <span><select id="g-rent-kind" aria-label="Home type for rent"><option value="house">house</option><option value="flat">flat</option></select>
             ≤ <select id="g-rent-max" aria-label="Highest rent per m² a month"></select>/m²</span>
+          <input type="checkbox" class="g-must" data-must="rent" autocomplete="off" title="Must: a place that fails this is never a near miss" aria-label="rent is a must" />
         </div>
         <div class="g-row">
           <label class="g-name"><input type="checkbox" id="g-buy-on" autocomplete="off" /> Buy</label>
           <span><select id="g-buy-kind" aria-label="Home type to buy"><option value="house">house</option><option value="flat">flat</option></select>
             ≤ <select id="g-buy-max" aria-label="Highest price per m²"></select>/m²</span>
+          <input type="checkbox" class="g-must" data-must="buy" autocomplete="off" title="Must: a place that fails this is never a near miss" aria-label="buy is a must" />
         </div>
         <div class="g-row">
           <label class="g-name"><input type="checkbox" id="g-heat-on" autocomplete="off" /> Heat</label>
           <span>≤ <select id="g-heat-max" aria-label="Most days a year at 35 °C or more"></select> days ≥ 35 °C a year</span>
+          <input type="checkbox" class="g-must" data-must="heat" autocomplete="off" title="Must: a place that fails this is never a near miss" aria-label="heat is a must" />
         </div>
         <div class="g-row">
           <label class="g-name"><input type="checkbox" id="g-frost-on" autocomplete="off" /> Frost</label>
           <span>≤ <select id="g-frost-max" aria-label="Most frost days a year"></select> frost days a year</span>
+          <input type="checkbox" class="g-must" data-must="frost" autocomplete="off" title="Must: a place that fails this is never a near miss" aria-label="frost is a must" />
         </div>
         <div class="g-row">
           <label class="g-name"><input type="checkbox" id="g-incent-on" autocomplete="off" /> Incentive</label>
           <span>at least one <select id="g-incent-kind" aria-label="Kind of incentive">
             <option value="tax">tax break</option><option value="grant">grant</option><option value="business">business incentive</option><option value="any">offer of any kind</option>
           </select></span>
+          <input type="checkbox" class="g-must" data-must="incent" autocomplete="off" title="Must: a place that fails this is never a near miss" aria-label="incent is a must" />
         </div>
         <div class="g-row">
           <label class="g-name"><input type="checkbox" id="g-nature-on" autocomplete="off" /> Wild nature</label>
           <span>≥ <select id="g-nature-min" aria-label="Least wild nature within 3 km"></select> of the land, 3 km</span>
+          <input type="checkbox" class="g-must" data-must="nature" autocomplete="off" title="Must: a place that fails this is never a near miss" aria-label="nature is a must" />
         </div>
         <div class="g-row">
           <label class="g-name"><input type="checkbox" id="g-rural-on" autocomplete="off" /> Countryside</label>
           <span>≥ <select id="g-rural-min" aria-label="Least countryside within 3 km"></select> not built-up, 3 km</span>
+          <input type="checkbox" class="g-must" data-must="rural" autocomplete="off" title="Must: a place that fails this is never a near miss" aria-label="rural is a must" />
         </div>
         <div class="g-row">
           <label class="g-name"><input type="checkbox" id="g-green-on" autocomplete="off" /> Lush in July</label>
           <span>vegetation index ≥ <select id="g-green-min" aria-label="Least July greenness"></select></span>
+          <input type="checkbox" class="g-must" data-must="green" autocomplete="off" title="Must: a place that fails this is never a near miss" aria-label="green is a must" />
         </div>
         <div class="g-row">
           <label class="g-name"><input type="checkbox" id="g-relief-on" autocomplete="off" /> Relief</label>
           <span>≥ <select id="g-relief-min" aria-label="Least height difference within 5 km"></select> within 5 km</span>
+          <input type="checkbox" class="g-must" data-must="relief" autocomplete="off" title="Must: a place that fails this is never a near miss" aria-label="relief is a must" />
         </div>
-        <label class="g-sub g-check"><input type="checkbox" id="g-char-on" autocomplete="off" /> <span id="g-char-text">Character: a beautiful-village label or a protected historic centre</span></label>
-        <label class="g-sub g-check"><input type="checkbox" id="g-water-on" autocomplete="off" /> Water nearby: a lake, wide river or the sea within 3 km</label>
+        <div class="g-row g-wide">
+          <label class="g-sub g-check"><input type="checkbox" id="g-char-on" autocomplete="off" /> <span id="g-char-text">Character: a beautiful-village label or a protected historic centre</span></label>
+          <input type="checkbox" class="g-must" data-must="char" autocomplete="off" title="Must: a place that fails this is never a near miss" aria-label="char is a must" />
+        </div>
+        <div class="g-row g-wide">
+          <label class="g-sub g-check"><input type="checkbox" id="g-water-on" autocomplete="off" /> Water nearby: a lake, wide river or the sea within 3 km</label>
+          <input type="checkbox" class="g-must" data-must="water" autocomplete="off" title="Must: a place that fails this is never a near miss" aria-label="water is a must" />
+        </div>
         <button type="button" id="g-reset" class="g-reset">Reset to defaults</button>
       </form>
 
@@ -181,7 +201,7 @@
           <li>Speedtest® by Ookla® Global Fixed and Mobile Network Performance Maps, CC BY-NC-SA 4.0. The internet data derived here is shared under the same licence.</li>
         </ul>
         <ul data-for="gems" hidden>
-          <li>Gems combine the four other maps: a municipality is a <b>gem</b> when it is under the size limit and meets every criterion that is ticked; a <b>near miss</b> fails exactly one. Places over the size limit are grey: they can be the city you travel to, never the gem.</li>
+          <li>Gems combine the four other maps: a municipality is a <b>gem</b> when it is under the size limit and meets every criterion that is ticked; a <b>near miss</b> fails exactly one, unless that one is ticked <b>must</b>: then the place counts as a miss. Places over the size limit are grey: they can be the city you travel to, never the gem.</li>
           <li>Times are the same public transport times as on the other maps (best weekday connection, capped at 3 hours); a place that is itself a city of the chosen category counts as being there, and a hospital in town counts as 0 min.</li>
           <li>Internet is the average download speed from Speedtest by Ookla, measured in the municipality or, if ticked, estimated from tests within 10 km. A place with no speed data, or with no connection within 3 hours, fails that criterion.</li>
           <li>Incentives count offers open to all ages (see the Incentives map).</li>

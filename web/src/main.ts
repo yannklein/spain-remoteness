@@ -104,6 +104,7 @@ import {
   neededData,
   parseHash,
   type Check,
+  type Crit,
   type GemFilters,
   type HomeKind,
   type IncentiveKind,
@@ -546,7 +547,7 @@ function renderLegend() {
   if (mode === 'gems') {
     $('#legend').innerHTML =
       item(GEM_COLORS.gem, 'Gem: meets everything') + item(GEM_COLORS.near, 'Near miss: one short') +
-      item(GEM_COLORS.other, 'Misses two or more') + item(GEM_COLORS.big, 'Over the size limit')
+      item(GEM_COLORS.other, gemFilters.must.length ? 'Misses two or more, or a must' : 'Misses two or more') + item(GEM_COLORS.big, 'Over the size limit')
     return
   }
   const labels = ['< 30 min', '30–60', '60–90', '90 min–2 h', '2 h–2 h 30', '2 h 30–3 h', '3 h+ / no service']
@@ -619,7 +620,7 @@ function refresh(map: maplibregl.Map) {
   const noun = `<strong>${text[tier].noun.replace(/^an? /, '')}</strong>`
   $('#lead').innerHTML =
     mode === 'gems'
-      ? 'Small places that meet <strong>all</strong> your needs (gold) or miss just one (pale). Tune the thresholds below.'
+      ? 'Small places that meet <strong>all</strong> your needs (gold) or miss just one (pale). Tune the thresholds below; tick <b>must</b> for a need that cannot be missed.'
       : mode === 'setting'
       ? tier === 1
         ? natureMeasure === 'july'
@@ -906,6 +907,9 @@ function renderGemControls() {
     ? 'Character: a designated traditional settlement'
     : 'Character: a beautiful-village label or a protected historic centre'
   inp('#g-water-on').checked = f.water
+  for (const box of document.querySelectorAll<HTMLInputElement>('#gems-controls [data-must]')) {
+    box.checked = f.must.includes(box.dataset.must as Crit)
+  }
   inp('#g-incent-on').checked = f.incent !== null
   if (f.incent) sel('#g-incent-kind').value = f.incent
   for (const [on, row] of [['#g-net-on', 'net'], ['#g-city-on', 'city'], ['#g-air-on', 'air'], ['#g-hosp-on', 'hosp'],
@@ -913,6 +917,7 @@ function renderGemControls() {
     ['#g-incent-on', 'incent'], ['#g-nature-on', 'nature'], ['#g-rural-on', 'rural'], ['#g-green-on', 'green'], ['#g-relief-on', 'relief']] as const) {
     inp(on).closest('.g-row')!.classList.toggle('off', f[row] === null)
   }
+  for (const key of ['char', 'water'] as const) inp(`#g-${key}-on`).closest('.g-row')!.classList.toggle('off', !f[key])
 }
 
 /** A value from the hash that is not one of the choices snaps to the nearest one. */
@@ -946,6 +951,7 @@ function readGemControls(): GemFilters {
     char: inp('#g-char-on').checked,
     relief: inp('#g-relief-on').checked ? Number(val('#g-relief-min')) : null,
     water: inp('#g-water-on').checked,
+    must: [...document.querySelectorAll<HTMLInputElement>('#gems-controls [data-must]:checked')].map((b) => b.dataset.must as Crit),
   }
 }
 
@@ -963,7 +969,7 @@ function gemTooltip(p: Record<string, unknown>): string {
     v.cls === 3 ? `Over ${gemFilters.pop!.toLocaleString('en')} inhabitants: not a gem`
       : v.cls === 2 ? '<b>Gem</b>: meets everything'
         : v.cls === 1 ? `<b>Near miss</b>: ${label[failed[0].crit].toLowerCase()}`
-          : `Misses ${failed.map((c) => label[c.crit].toLowerCase()).join(', ')}`
+          : `Misses ${failed.map((c) => label[c.crit].toLowerCase() + (gemFilters.must.includes(c.crit) ? ' (a must)' : '')).join(', ')}`
   const dest = (c: Check): string => {
     const f = gemFilters
     if (c.crit === 'city' && f.city) {

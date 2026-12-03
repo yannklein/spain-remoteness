@@ -30,6 +30,7 @@ export interface GemFilters {
   char: boolean // a beautiful-village label or a protected historic centre
   relief: number | null // at least this many metres between the highest and lowest point within 5 km
   water: boolean // a lake, wide river or the sea within 3 km (at least 1% water)
+  must: Crit[] // failing one of these discards a place: never a near miss
 }
 
 export const DEFAULTS: GemFilters = {
@@ -51,6 +52,7 @@ export const DEFAULTS: GemFilters = {
   char: false,
   relief: null,
   water: false,
+  must: [],
 }
 
 export const POP_CHOICES = [1000, 2000, 5000, 10000, 20000, 50000]
@@ -66,10 +68,11 @@ export const RURAL_CHOICES = [70, 80, 90, 95]
 export const GREEN_CHOICES = [0.3, 0.4, 0.5, 0.6, 0.7]
 export const RELIEF_CHOICES = [100, 200, 300, 500, 800]
 
-export type Crit = 'net' | 'city' | 'air' | 'hosp' | 'rent' | 'buy' | 'heat' | 'frost' | 'incent' | 'nature' | 'rural' | 'green' | 'char' | 'relief' | 'water'
+export const CRITS = ['net', 'city', 'air', 'hosp', 'rent', 'buy', 'heat', 'frost', 'incent', 'nature', 'rural', 'green', 'char', 'relief', 'water'] as const
+export type Crit = (typeof CRITS)[number]
 /** scope (housing): 0 own figure, 1 nearby estimate, 2 province average, 3 area model */
 export interface Check { crit: Crit; value: number | null; ok: boolean; est?: boolean; scope?: number }
-/** 0 other, 1 near miss (exactly one criterion missed), 2 gem, 3 too big to be a gem. */
+/** 0 other, 1 near miss (exactly one criterion missed, not a must), 2 gem, 3 too big to be a gem. */
 export type GemClass = 0 | 1 | 2 | 3
 export interface Verdict { cls: GemClass; checks: Check[] }
 
@@ -141,8 +144,9 @@ export function judge(p: Record<string, unknown>, f: GemFilters): Verdict {
 
   const pop = num(p.pop)
   if (f.pop !== null && pop !== null && pop > f.pop) return { cls: 3, checks }
-  const fails = checks.filter((c) => !c.ok).length
-  return { cls: fails === 0 ? 2 : fails === 1 ? 1 : 0, checks }
+  const failed = checks.filter((c) => !c.ok)
+  if (failed.some((c) => f.must.includes(c.crit))) return { cls: 0, checks }
+  return { cls: failed.length === 0 ? 2 : failed.length === 1 ? 1 : 0, checks }
 }
 
 const limitText = (l: Limit | null) => (l ? `${l.tier}:${l.max}` : 'off')
@@ -168,6 +172,7 @@ export function formatHash(f: GemFilters): string {
     `char=${f.char ? 1 : 0}`,
     `relief=${f.relief ?? 'off'}`,
     `water=${f.water ? 1 : 0}`,
+    ...(f.must.length ? [`must=${f.must.join(',')}`] : []),
   ].join('&')
 }
 
@@ -240,6 +245,7 @@ export function parseHash(query: string): GemFilters {
     char: parseBool(q.get('char'), d.char),
     relief: parseDays(q.get('relief'), d.relief),
     water: parseBool(q.get('water'), d.water),
+    must: (q.get('must') ?? '').split(',').filter((c): c is Crit => (CRITS as readonly string[]).includes(c)),
   }
 }
 

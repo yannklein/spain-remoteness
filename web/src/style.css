@@ -126,7 +126,11 @@ details a { color: var(--accent); }
 /* gems */
 #panel[data-mode='gems'] .tiers, #panel[data-mode='gems'] #tier-help { display: none; }
 .gems { display: grid; gap: 6px; margin: 0 0 12px; font-size: 13px; }
-.gems .g-row { display: grid; grid-template-columns: 80px 1fr; align-items: center; gap: 4px; }
+.gems .g-row { display: grid; grid-template-columns: 80px 1fr auto; align-items: center; gap: 4px; }
+.gems .g-row.g-wide { grid-template-columns: 1fr auto; }
+.gems .g-must { margin: 0 0 0 2px; cursor: pointer; }
+.gems .g-must-head { font-size: 11px; color: var(--muted); cursor: help; }
+.gems .g-row.off .g-must { opacity: 0.4; }
 .gems .g-row > span { white-space: nowrap; }
 .gems .g-name { font-weight: 600; display: flex; align-items: center; gap: 5px; cursor: pointer; }
 .gems .g-sub { margin-left: 84px; font-size: 12px; color: var(--ink-2); cursor: pointer; margin-top: -3px; }

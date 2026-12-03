@@ -89,6 +89,26 @@ describe('judge', () => {
   })
 })
 
+describe('must criteria', () => {
+  it('are none by default', () => {
+    expect(DEFAULTS.must).toEqual([])
+  })
+  it('discard a place that fails one, instead of a near miss', () => {
+    const p = { ...good(), y2: 110 }
+    expect(judge(p, f({ must: ['air'] })).cls).toBe(0)
+    expect(judge(p, f({ must: ['hosp'] })).cls).toBe(1)
+  })
+  it('leave a gem a gem', () => {
+    expect(judge(good(), f({ must: ['net', 'city', 'air', 'hosp'] })).cls).toBe(2)
+  })
+  it('are ignored for a criterion that is off', () => {
+    expect(judge({ ...good(), y2: -1 }, f({ air: null, must: ['air'] })).cls).toBe(2)
+  })
+  it('do not change the size limit', () => {
+    expect(judge({ ...good(), pop: 25000, y2: 110 }, f({ must: ['air'] })).cls).toBe(3)
+  })
+})
+
 describe('housing criteria', () => {
   it('passes rent at or under the limit for the chosen kind', () => {
     // off by default: a missing figure would otherwise exclude the smallest villages
@@ -181,16 +201,20 @@ describe('hash', () => {
     const x: GemFilters = {
       pop: null, net: null, est: false, city: { tier: 3, max: 30 }, air: null, summer: true, hosp: { tier: 1, max: 120 },
       rent: null, buy: { kind: 'flat', max: 2000 }, heat: 5, frost: null, incent: 'grant',
-      nature: 50, rural: 90, green: null, char: true, relief: null, water: false,
+      nature: 50, rural: 90, green: null, char: true, relief: null, water: false, must: ['hosp', 'char'],
     }
-    expect(formatHash(x)).toBe('pop=any&net=off&est=0&city=3:30&air=off&summer=1&hosp=1:120&rent=off&buy=flat:2000&heat=5&frost=off&incent=grant&nature=50&rural=90&green=off&char=1&relief=off&water=0')
+    expect(formatHash(x)).toBe('pop=any&net=off&est=0&city=3:30&air=off&summer=1&hosp=1:120&rent=off&buy=flat:2000&heat=5&frost=off&incent=grant&nature=50&rural=90&green=off&char=1&relief=off&water=0&must=hosp,char')
     expect(parseHash(formatHash(x))).toEqual(x)
   })
   it('falls back to the defaults on garbage', () => {
-    expect(parseHash('pop=lots&net=fast:x&city=9:60&air=2&hosp=2:-5&summer=maybe&est=2&rent=castle:9&buy=house:&heat=-1&frost=lots&incent=money&nature=-3&rural=all&green=x&char=2&relief=high&water=maybe')).toEqual(DEFAULTS)
+    expect(parseHash('pop=lots&net=fast:x&city=9:60&air=2&hosp=2:-5&summer=maybe&est=2&rent=castle:9&buy=house:&heat=-1&frost=lots&incent=money&nature=-3&rural=all&green=x&char=2&relief=high&water=maybe&must=everything')).toEqual(DEFAULTS)
   })
   it('keeps old links working: no rent/buy means the defaults', () => {
     expect(parseHash('pop=20000&net=fixed:100&est=1&city=2:60&air=2:90&summer=0&hosp=2:45')).toEqual(DEFAULTS)
+  })
+  it('reads the must list, skipping unknown criteria', () => {
+    expect(parseHash('must=net,castle,water').must).toEqual(['net', 'water'])
+    expect(formatHash(DEFAULTS)).not.toContain('must')
   })
   it('fills missing keys with the defaults', () => {
     expect(parseHash('pop=5000')).toEqual({ ...DEFAULTS, pop: 5000 })
