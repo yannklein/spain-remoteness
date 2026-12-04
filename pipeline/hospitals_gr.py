@@ -60,6 +60,9 @@ def parse_list(wikitext):
             rest = re.sub(r"\[\[[^\]]*\]\]", "", cells[0])
             name = text if title else re.sub(r"\s*\(.*?\)\s*", " ", cells[0]).strip()
             name = re.sub(r"\s*\((?:ιδιωτικό|υπό ανέγερση)\)", "", name).strip()
+            unit = re.search(r"Νοσηλευτική μονάδα (\S+)", rest, re.I) if title else None
+            if unit:   # units of one regional hospital share its article: keep them apart
+                name += f" - Νοσηλευτική Μονάδα {unit.group(1)}"
             town, _ = _link(cells[1])
             out.append({"section": section, "title": title, "name": name, "town": town or cells[1].strip(),
                         "private": "ιδιωτικ" in (section + rest + text).lower(),
@@ -172,6 +175,8 @@ def place(rows, coords, locate, places, geocache):
         muni = locate(lng, lat)
         if not muni:   # on the coast, just outside the simplified outline
             muni = min(by, key=lambda c: (by[c]["lat"] - lat) ** 2 + (by[c]["lng"] - lng) ** 2)
+        if any(h["codcnh"] == code_of(r["name"]) for h in out):   # ids key the caches and the overrides
+            raise ValueError(f"two hospitals share one id: {r['name']}")
         out.append({"codcnh": code_of(r["name"]), "name": r["name"], "muni": muni, "beds": None,
                     "public": not r["private"], "cath_lab": False, "tier": t, "lat": round(lat, 6),
                     "lng": round(lng, 6), "point_source": source, "osm_id": None, "stop_name": None})

@@ -116,3 +116,32 @@ def test_overrides_keep_nudged_points():
     got = hg.apply_overrides(hs, ov)
     assert (got[0]["lat"], got[0]["lng"], got[0]["point_source"]) == (1.001, 2.002, "osm+nudged200")
     assert (got[1]["lat"], got[1]["lng"], got[1]["point_source"]) == (3.0, 4.0, "commune")
+
+
+UNITS = """== Δυτική Ελλάδα ==
+{| class="wikitable"
+|-
+|[[Γενικό Νοσοκομείο Αγρινίου|Γενικό Νοσοκομείο Αιτωλοακαρνανίας]] - Νοσηλευτική μονάδα Αγρινίου
+|[[Αγρίνιο]]
+|-
+|[[Γενικό Νοσοκομείο Αιτωλοακαρνανίας]] - Νοσηλευτική μονάδα Μεσολογγίου
+|[[Μεσολόγγι]]
+|}
+"""
+
+
+def test_units_of_one_regional_hospital_keep_their_own_name_and_id():
+    rows = hg.parse_list(UNITS)
+    assert [r["name"] for r in rows] == [
+        "Γενικό Νοσοκομείο Αιτωλοακαρνανίας - Νοσηλευτική Μονάδα Αγρινίου",
+        "Γενικό Νοσοκομείο Αιτωλοακαρνανίας - Νοσηλευτική Μονάδα Μεσολογγίου"]
+    assert hg.code_of(rows[0]["name"]) != hg.code_of(rows[1]["name"])
+
+
+def test_place_refuses_two_hospitals_with_one_id():
+    import pytest
+    rows = [{"title": None, "name": "Γενικό Νοσοκομείο Χ", "town": t, "private": False} for t in ("Α", "Β")]
+    coords = {"Α": (38.0, 21.0), "Β": (38.5, 21.5)}
+    places = [{"code": "1", "lat": 38.0, "lng": 21.0}]
+    with pytest.raises(ValueError, match="Γενικό Νοσοκομείο Χ"):
+        hg.place(rows, coords, lambda lng, lat: "1", places, {"Γενικό Νοσοκομείο Χ": []})
